@@ -1179,45 +1179,45 @@ def main():
     )
 
     doc.add_styled_table(
-        headers=["File / Folder in Google Drive", "Trim / Assembled Size", "Bleed / Flat Size", "CMYK Artwork Layer", "Dieline Layer (TURN OFF FOR PLATE)"],
+        headers=["Path in 'Graphics + Cards + Info' Zip", "Trim / Assembled Size", "Bleed / Flat Size", "CMYK Artwork Layer", "Dieline Layer (TURN OFF FOR PLATE)"],
         rows=[
             [
-                "Booster Box Template - GlimmerFall AWK.pdf",
+                "Booster Boxes/PDF Booster Box Template - GlimmerFall AWK.pdf",
                 "125 × 144 × 67 mm",
                 "Exact Green Bleed (+3mm)",
                 "DESIGN (300 DPI CMYK)",
                 "图层 1 (Cut/Fold/Safe) & 角线图层",
             ],
             [
-                "Booster Pack 72x125 - Emberwing Courier.pdf",
+                "Booster Packs/PDF Booster Pack 72x125 - Emberwing Courier.pdf",
                 "72 × 125 mm Sealed",
                 "176 × 131 mm (170×125 +3mm)",
                 "图层 2 (450 DPI CMYK)",
                 "图层 1 (Fin/Crimp/Dimensions)",
             ],
             [
-                "Booster Pack 72x125 - Reality Fracture.pdf",
+                "Booster Packs/PDF Booster Pack 72x125 - Reality Fracture.pdf",
                 "72 × 125 mm Sealed",
                 "176 × 131 mm (170×125 +3mm)",
                 "图层 2 (450 DPI CMYK)",
                 "图层 1 (Fin/Crimp/Dimensions)",
             ],
             [
-                "TuckInBox - Solar Singularity / Graveglass / Fractured / Gaia's Loop (4 PDFs)",
+                "TuckInBoxes/PDF TuckInBox - Solar / Graveglass / Fractured / Gaia_s Loop (4 PDFs)",
                 "65 × 90 × 15 mm (40 Cards)",
                 "Exact +3.0mm Contour Bleed",
                 "DESIGN (300 DPI CMYK)",
                 "图层 1 (Cut/Fold + 63×88 Ref)",
             ],
             [
-                "cards_cmyk/AWK_000_Official_Card_Back...pdf",
+                "Cards 1-322 AWK/AWK_000_Official_Card_Back_PRINT_CMYK_69x94mm.pdf",
                 "63 × 88 mm (R3)",
                 "69 × 94 mm (+3mm all sides)",
                 "图层 1 & 图层 2",
                 "图层 3 (Red R3 Cut Line)",
             ],
             [
-                "cards_cmyk/AWK_001 ... AWK_322 (322 PDFs)",
+                "Cards 1-322 AWK/AWK_001 ... AWK_322 (322 Robot-Verified PDFs)",
                 "63 × 88 mm (R3)",
                 "69 × 94 mm (+3mm all sides)",
                 "图层 1 & 图层 2 (300 DPI CMYK)",
