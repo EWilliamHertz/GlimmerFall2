@@ -17,14 +17,16 @@ import {
 } from "lucide-react";
 
 export const UNIVERSE_ASSETS = {
-  logo: "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/logos/glimmerfall-logo.png",
+  logo: "/glimmerfall-logo-256.png",
+  logoFallback:
+    "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/logos/glimmerfall-logo-256.png",
   backdrop:
     "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/static/hero_bg-LEXvPiF25DW4GwYAIML7yqFaTveuiz.png",
   factions: [
-    { name: "Solari", src: "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/factions/solari_nobg.png" },
-    { name: "Umbri", src: "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/factions/umbri_nobg.png" },
-    { name: "Terra", src: "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/factions/terra_nobg.png" },
-    { name: "Aether", src: "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/factions/aether_nobg.png" },
+    { name: "Solari", src: "/solari_nobg.png" },
+    { name: "Umbri", src: "/umbri_nobg.png" },
+    { name: "Terra", src: "/terra_nobg.png" },
+    { name: "Aether", src: "/aether_nobg.png" },
   ],
 };
 
@@ -444,7 +446,7 @@ export function UniverseShowcaseSection() {
   );
 }
 
-export function UniversePortalPage() {
+export function UniversePortalPage({ onEnterApp } = {}) {
   const navigate = useNavigate();
   const [step, setStep] = useState("screen1");
   const [controlMode, setControlMode] = useState(() => readUniverseControlMode());
@@ -458,12 +460,20 @@ export function UniversePortalPage() {
         "glimmerfall_tcg_config",
         JSON.stringify({ siteId: "tcg", controlMode, audioEnabled })
       );
+      sessionStorage.setItem("glimmerfall_tcg_portal_entered", "1");
     } catch {}
-    navigate("/");
+    if (typeof onEnterApp === "function") {
+      onEnterApp({ siteId: "tcg", controlMode, audioEnabled });
+    } else {
+      navigate("/");
+    }
   };
 
   return (
-    <div className="relative min-h-[calc(100dvh-4rem)] w-full overflow-hidden bg-[#07080D] text-slate-100 select-none flex flex-col items-center justify-center px-4 py-8">
+    <div
+      data-testid="tcg-binding-splash"
+      className="relative min-h-[100dvh] w-full overflow-hidden bg-[#07080D] text-slate-100 select-none flex flex-col items-center justify-center px-4 py-8"
+    >
       <div
         className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-30 scale-105"
         style={{ backgroundImage: `url(${UNIVERSE_ASSETS.backdrop})` }}
@@ -481,7 +491,7 @@ export function UniversePortalPage() {
             transition={{ duration: 0.35, ease: "easeOut" }}
             className="relative z-10 flex w-full max-w-3xl flex-col items-center text-center"
           >
-            <div className="mb-5 flex items-center gap-5">
+            <div className="mb-4 flex items-center gap-5">
               {UNIVERSE_ASSETS.factions.map((f) => (
                 <img key={f.name} src={f.src} alt={f.name} className="h-8 w-8 object-contain opacity-85" />
               ))}
@@ -489,11 +499,19 @@ export function UniversePortalPage() {
 
             <img
               src={UNIVERSE_ASSETS.logo}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = UNIVERSE_ASSETS.logoFallback;
+              }}
               alt="GlimmerFall"
-              className="mb-4 w-64 sm:w-80 md:w-96 object-contain drop-shadow-[0_0_30px_rgba(242,169,0,0.28)]"
+              className="mb-3 w-28 h-28 sm:w-36 sm:h-36 object-contain drop-shadow-[0_0_28px_rgba(242,169,0,0.38)]"
             />
 
-            <p className="mb-8 text-xs sm:text-sm uppercase tracking-[0.28em] text-[#F2A900]/90 font-medium">
+            <h1 className="font-display text-3xl sm:text-5xl font-black tracking-[0.14em] text-white mb-2">
+              GLIMMER<span className="text-[#F2A900]">FALL</span>
+            </h1>
+
+            <p className="mb-7 text-xs sm:text-sm uppercase tracking-[0.28em] text-[#F2A900]/90 font-medium">
               One Fractured Nexus · Six Worlds
             </p>
 
@@ -501,6 +519,7 @@ export function UniversePortalPage() {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => setStep("screen2")}
+              data-testid="splash-enter-nexus"
               className="group inline-flex items-center gap-3 rounded-xl border border-[#F2A900]/60 bg-gradient-to-b from-[#F2A900]/25 to-[#F2A900]/10 px-9 py-4 text-sm sm:text-base font-semibold tracking-[0.18em] uppercase text-[#FCE39D] shadow-[0_0_35px_rgba(242,169,0,0.22)] backdrop-blur-md transition hover:border-[#F2A900] hover:bg-[#F2A900]/25 cursor-pointer"
             >
               <Sparkles className="h-4 w-4 text-[#F2A900]" />
@@ -508,7 +527,7 @@ export function UniversePortalPage() {
               <ChevronRight className="h-4 w-4 text-[#F2A900] transition-transform group-hover:translate-x-1" />
             </motion.button>
 
-            <div className="mt-10 w-full border-t border-white/10 pt-5">
+            <div className="mt-9 w-full border-t border-white/10 pt-5">
               <p className="mb-3 text-[11px] uppercase tracking-[0.2em] text-slate-400">
                 GlimmerFall Universe Network
               </p>
@@ -516,7 +535,13 @@ export function UniversePortalPage() {
                 {UNIVERSE_SITES.map((site) => (
                   <a
                     key={site.id}
-                    href={site.id === "tcg" ? "/" : buildUniverseHref(site.url, controlMode)}
+                    href={site.id === "tcg" ? "#enter" : buildUniverseHref(site.url, controlMode)}
+                    onClick={(e) => {
+                      if (site.id === "tcg") {
+                        e.preventDefault();
+                        setStep("screen2");
+                      }
+                    }}
                     className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs backdrop-blur-sm transition ${
                       site.id === "tcg"
                         ? "border-[#F2A900]/60 bg-[#F2A900]/15 text-[#FCE39D]"

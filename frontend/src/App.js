@@ -54,6 +54,16 @@ function ScrollToTop() {
 function Shell() {
   const { pathname } = useLocation();
   const [inActiveMatch, setInActiveMatch] = useState(false);
+  const [showSplash, setShowSplash] = useState(() => {
+    if (typeof window === "undefined" || process.env.NODE_ENV === "test") return false;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("autostart") === "1") return false;
+      return sessionStorage.getItem("glimmerfall_tcg_portal_entered") !== "1";
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     const onMatchMode = (e) => setInActiveMatch(Boolean(e?.detail?.active));
@@ -64,6 +74,15 @@ function Shell() {
   useEffect(() => {
     if (pathname !== "/play") setInActiveMatch(false);
   }, [pathname]);
+
+  if ((pathname === "/" && showSplash) || pathname === "/nexus") {
+    return (
+      <div className="dark App min-h-[100dvh] text-foreground bg-[#07080D]">
+        <UniversePortalPage onEnterApp={() => setShowSplash(false)} />
+        <Toaster theme="dark" position="top-center" richColors />
+      </div>
+    );
+  }
 
   const isPrint = pathname === "/print" || pathname === "/print-all";
   const hideChrome = isPrint || pathname === "/sandbox" || (pathname === "/play" && inActiveMatch);
