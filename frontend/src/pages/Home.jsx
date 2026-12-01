@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { api } from "@/lib/api";
 import CardTemplate from "@/components/CardTemplate";
+import { UniverseShowcaseSection } from "@/components/UniverseNexus";
 
 const HERO_BG =
   "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/static/hero_bg-LEXvPiF25DW4GwYAIML7yqFaTveuiz.png";
@@ -227,6 +228,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* UNIVERSE NEXUS SHOWCASE */}
+      <UniverseShowcaseSection />
 
       {/* THE FOUR FACTIONS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">

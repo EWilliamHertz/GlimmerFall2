@@ -26,6 +26,7 @@ import UpcomingCards from "@/pages/UpcomingCards";
 import DesignerReference from "@/pages/DesignerReference";
 import Designer from "@/pages/Designer";
 import Results from "@/pages/Results";
+import { UniversePortalPage } from "@/components/UniverseNexus";
 import { AuthProvider } from "@/lib/auth";
 import { Analytics } from "@vercel/analytics/react";
 import { useEffect, useState } from "react";
@@ -75,6 +76,7 @@ function Shell() {
       <main className={hideChrome ? "" : "pt-14 md:pt-16"}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/nexus" element={<UniversePortalPage />} />
           <Route path="/play" element={<Arena />} />
           <Route path="/sandbox" element={<TutorialSandbox />} />
           <Route path="/learn" element={<Learn />} />

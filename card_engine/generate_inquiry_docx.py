@@ -14,6 +14,7 @@ import html
 import io
 import math
 import shutil
+import urllib.request
 import zipfile
 from pathlib import Path
 from typing import List, Optional, Tuple
@@ -28,6 +29,7 @@ FONT_DIR = ENGINE_DIR / "fonts"
 RESULTS_DIR = PROJECT_ROOT / "frontend" / "public" / "results"
 CREST_PATH = PROJECT_ROOT / "frontend" / "public" / "glimmerfall-logo.png"
 TMP_BUILD = Path("/tmp/kenzi_docx_build")
+BLOB_EXISTING_DOCX = "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-packaging/InquiryForKenzi.docx"
 
 EMU_PER_INCH = 914400
 
@@ -828,6 +830,182 @@ class DocxBuilder:
 
 
 # ---------------------------------------------------------------------------
+# FIGURE 8: Plastic-Wrapped Top-Loader Boxes & Stretch-Wrapped Shipping Pallet
+# ---------------------------------------------------------------------------
+def build_fig_08_pallet_and_shrinkwrap(out_png: Path) -> Tuple[int, int]:
+    W, H = 1300, 520
+    bg = make_grad(W, H, (12, 16, 28), (7, 10, 18)).convert("RGBA")
+    dr = ImageDraw.Draw(bg)
+
+    f_hdr = load_font("Cinzel-Variable.ttf", 24, weight=800)
+    f_sub = load_font("Outfit-Variable.ttf", 14, weight=600)
+    f_card_h = load_font("Cinzel-Variable.ttf", 17, weight=800)
+    f_lbl = load_font("Outfit-Variable.ttf", 13, weight=800)
+    f_body = load_font("Outfit-Variable.ttf", 13, weight=500)
+    f_tag = load_font("Rajdhani-Bold.ttf", 21)
+
+    dr.rounded_rectangle((8, 8, W - 9, H - 9), radius=18, outline=(242, 169, 0, 175), width=2)
+    dr.text(
+        (32, 22),
+        "RETAIL PLASTIC SHRINK-WRAP (TOP-LOADER / DISPLAY / DECK BOXES)  &  SHIPPING PALLET SPEC",
+        font=f_hdr,
+        fill=(248, 250, 255, 255),
+    )
+    dr.text(
+        (32, 56),
+        "Mandatory Protective Plastic Film on Individual Collector Boxes + Multi-Layer Waterproof Stretch Wrap on ISPM-15 Export Pallet",
+        font=f_sub,
+        fill=(182, 196, 218, 255),
+    )
+
+    # LEFT PANEL: Individual Crystal-Clear POF Plastic Shrink-Wrap
+    lx0, ly0, lx1, ly1 = 30, 92, 632, 492
+    dr.rounded_rectangle((lx0, ly0, lx1, ly1), radius=14, fill=(17, 23, 38, 245), outline=(36, 204, 255, 190), width=2)
+    dr.text((lx0 + 22, ly0 + 16), "STAGE 1 — INDIVIDUAL POF PLASTIC SHRINK-WRAP", font=f_card_h, fill=(84, 218, 255, 255))
+
+    retail_boxes = [
+        (
+            "TOP-LOADER BOXES",
+            "Collector & Merch Top-Loaders",
+            "• Tight crystal-clear POF plastic wrap\n• Scuff-free & tamper-evident retail seal\n• Clean heat-sealed seams (no burn marks)",
+            (242, 169, 0),
+        ),
+        (
+            "30-PACK BOOSTER BOX",
+            "125 × 144 × 67 mm Display Box",
+            "• 350g C1S + W9 flute, Matte Lamination\n• Individually sealed in clear POF film\n• Contains 30 foil packs × 12 AWK cards",
+            (36, 204, 255),
+        ),
+        (
+            "4 × STARTER DECK BOXES",
+            "65 × 90 × 15 mm Tuck-In Boxes",
+            "• 40 robot-verified cards (incl. 1 Holo Foil)\n• Individually wrapped in clear plastic film\n• Ready for investor & retail shelf display",
+            (46, 218, 128),
+        ),
+    ]
+    for idx, (b_title, b_dim, b_bullets, acc) in enumerate(retail_boxes):
+        by = ly0 + 56 + idx * 112
+        dr.rounded_rectangle((lx0 + 20, by, lx1 - 20, by + 100), radius=10, fill=(11, 15, 26, 250), outline=(*acc, 205), width=2)
+        # Illustrated 3D box icon with glossy plastic film sheen lines
+        ix0, iy0, ix1, iy1 = lx0 + 34, by + 14, lx0 + 124, by + 86
+        dr.rounded_rectangle((ix0, iy0, ix1, iy1), radius=7, fill=(24, 32, 52, 255), outline=(*acc, 240), width=2)
+        dr.line((ix0 + 12, iy1 - 8, ix1 - 28, iy0 + 8), fill=(255, 255, 255, 135), width=2)
+        dr.line((ix0 + 28, iy1 - 8, ix1 - 12, iy0 + 8), fill=(180, 235, 255, 110), width=1)
+        dr.text((ix0 + 13, iy0 + 26), "POF FILM", font=f_lbl, fill=(255, 255, 255, 235))
+
+        dr.text((lx0 + 142, by + 10), b_title, font=f_tag, fill=(*acc, 255))
+        dr.text((lx0 + 345, by + 14), b_dim, font=f_lbl, fill=(198, 208, 226, 255))
+        for li, line in enumerate(b_bullets.split("\n")):
+            dr.text((lx0 + 142, by + 38 + li * 19), line, font=f_body, fill=(224, 232, 245, 255))
+
+    # RIGHT PANEL: Export Shipping Pallet ("Shipping Pall") Wrapping Specification
+    rx0, ry0, rx1, ry1 = 656, 92, 1270, 492
+    dr.rounded_rectangle((rx0, ry0, rx1, ry1), radius=14, fill=(17, 23, 38, 245), outline=(242, 169, 0, 205), width=2)
+    dr.text((rx0 + 22, ry0 + 16), "STAGE 2 — WRAPPED ON THE SHIPPING PALLET", font=f_card_h, fill=(255, 214, 102, 255))
+
+    # Draw visual pallet diagram on left half of right panel
+    px0, py0, px1, py1 = rx0 + 26, ry0 + 62, rx0 + 276, ry1 - 24
+    dr.rounded_rectangle((px0, py0, px1, py1), radius=10, fill=(10, 14, 24, 255), outline=(72, 86, 112, 180), width=1)
+
+    # Pallet wooden deck base at bottom
+    pal_y0, pal_y1 = py1 - 44, py1 - 14
+    dr.rectangle((px0 + 18, pal_y0, px1 - 18, pal_y1), fill=(146, 98, 42, 255), outline=(232, 178, 96, 255), width=2)
+    for bx in (px0 + 28, (px0 + px1) // 2 - 14, px1 - 56):
+        dr.rectangle((bx, pal_y0 + 7, bx + 28, pal_y1 - 5), fill=(72, 46, 18, 255))
+    dr.text((px0 + 42, pal_y1 + 1), "ISPM-15 SHIPPING PALLET", font=f_lbl, fill=(242, 195, 108, 255))
+
+    # Stacked master cartons (3 rows x 2 cols, flush inside pallet footprint)
+    ctn_x0, ctn_x1 = px0 + 26, px1 - 26
+    ctn_mid = (ctn_x0 + ctn_x1) // 2
+    ctn_top = py0 + 36
+    ctn_bot = pal_y0 - 2
+    row_h = (ctn_bot - ctn_top) // 3
+    for r in range(3):
+        cy0 = ctn_top + r * row_h
+        cy1 = cy0 + row_h - 3
+        dr.rectangle((ctn_x0, cy0, ctn_mid - 2, cy1), fill=(96, 74, 48, 245), outline=(210, 174, 120, 220), width=1)
+        dr.rectangle((ctn_mid + 2, cy0, ctn_x1, cy1), fill=(96, 74, 48, 245), outline=(210, 174, 120, 220), width=1)
+
+    # Top waterproof cap + 4 corner protectors
+    dr.rectangle((ctn_x0 - 4, ctn_top - 10, ctn_x1 + 4, ctn_top), fill=(36, 204, 255, 220), outline=(170, 242, 255, 255), width=1)
+    dr.rectangle((ctn_x0 - 4, ctn_top - 6, ctn_x0 + 5, ctn_bot), fill=(242, 169, 0, 235))
+    dr.rectangle((ctn_x1 - 5, ctn_top - 6, ctn_x1 + 4, ctn_bot), fill=(242, 169, 0, 235))
+
+    # Translucent multi-layer LLDPE stretch-wrap bands overlapping cartons + pallet base!
+    wrap_overlay = Image.new("RGBA", bg.size, (0, 0, 0, 0))
+    wd = ImageDraw.Draw(wrap_overlay)
+    wd.rounded_rectangle((ctn_x0 - 8, ctn_top - 12, ctn_x1 + 8, pal_y0 + 14), radius=6, fill=(120, 220, 255, 48), outline=(145, 235, 255, 215), width=2)
+    for wy in range(ctn_top, pal_y0 + 10, 22):
+        wd.line((ctn_x0 - 7, wy, ctn_x1 + 7, wy - 10), fill=(215, 248, 255, 125), width=2)
+    bg.alpha_composite(wrap_overlay)
+    dr = ImageDraw.Draw(bg)
+    dr.text((px0 + 32, py0 + 10), "5× STRETCH PLASTIC WRAP", font=f_lbl, fill=(132, 232, 255, 255))
+
+    # Spec checklist on right half of right panel
+    spec_lines = [
+        ("1. Flush ISPM-15 Pallet Base", "1200×800 mm EUR (or 1200×1000 mm); zero carton overhang."),
+        ("2. Double-Wall Master Cartons", "Inner moisture polybag liner + EPE foam corner padding."),
+        ("3. Rigid Edge & Top Cap Armor", "4 vertical cardboard corner boards + waterproof top cap."),
+        ("4. PET Strapping + Stretch Film", "5+ tight overlapping layers of heavy-duty LLDPE plastic wrap."),
+        ("5. Anchored to Pallet Deck", "Plastic wrap must bind cartons + pallet base into 1 unit."),
+        ("6. Applies to All Shipments", "Mandatory for all GlimmerFall TCG boxes, decks & merch."),
+    ]
+    sy = ry0 + 62
+    for s_head, s_desc in spec_lines:
+        dr.text((rx0 + 294, sy), s_head, font=f_lbl, fill=(255, 222, 132, 255))
+        dr.text((rx0 + 294, sy + 19), s_desc, font=f_body, fill=(214, 224, 240, 255))
+        sy += 54
+
+    bg.convert("RGB").save(out_png, "PNG", optimize=True)
+    return W, H
+
+
+def fetch_or_build_core_media(
+    gif1: Path,
+    gif2: Path,
+    gif3: Path,
+    fig_box: Path,
+    fig_packs: Path,
+    fig_tucks: Path,
+    fig_cards: Path,
+) -> Tuple[Tuple[int, int], Tuple[int, int], Tuple[int, int], Tuple[int, int], Tuple[int, int], Tuple[int, int], Tuple[int, int]]:
+    local_ready = (
+        (PRINT_DIR / "Booster Box Template - GlimmerFall AWK Preview.webp").exists()
+        and (RESULTS_DIR / "GlimmerFall_AWK_Sample_Contact_Sheet.webp").exists()
+    )
+    if local_ready:
+        print("[1/3] Rendering 3 animated prepress & collation GIFs from local print masters...")
+        s_gif1 = build_anim_01_hero(gif1)
+        s_gif2 = build_anim_02_pack_collation(gif2)
+        s_gif3 = build_anim_03_box_stacking(gif3)
+        print("[2/3] Rendering 4 high-resolution static prepress proof figures...")
+        s_box, s_packs, s_tucks, s_cards = build_static_figures(fig_box, fig_packs, fig_tucks, fig_cards)
+        return s_gif1, s_gif2, s_gif3, s_box, s_packs, s_tucks, s_cards
+
+    print("[1/3] Fetching verified prepress GIFs & proofs from GlimmerFall CDN mirror...")
+    req = urllib.request.Request(BLOB_EXISTING_DOCX, headers={"User-Agent": "GlimmerFall-Prepress/2.0"})
+    raw = urllib.request.urlopen(req, timeout=30).read()
+    mapping = [
+        ("word/media/image1.gif", gif1),
+        ("word/media/image2.png", fig_box),
+        ("word/media/image3.png", fig_packs),
+        ("word/media/image4.png", fig_tucks),
+        ("word/media/image5.png", fig_cards),
+        ("word/media/image6.gif", gif2),
+        ("word/media/image7.gif", gif3),
+    ]
+    with zipfile.ZipFile(io.BytesIO(raw)) as zf:
+        for member, dest in mapping:
+            dest.write_bytes(zf.read(member))
+
+    def _sz(p: Path) -> Tuple[int, int]:
+        with Image.open(p) as im:
+            return im.size
+
+    return _sz(gif1), _sz(gif2), _sz(gif3), _sz(fig_box), _sz(fig_packs), _sz(fig_tucks), _sz(fig_cards)
+
+
+# ---------------------------------------------------------------------------
 # MAIN DOCUMENT ASSEMBLY
 # ---------------------------------------------------------------------------
 def main():
@@ -836,20 +1014,20 @@ def main():
     TMP_BUILD.mkdir(parents=True, exist_ok=True)
     PRINT_DIR.mkdir(parents=True, exist_ok=True)
 
-    print("[1/3] Rendering 3 animated prepress & collation GIFs...")
     gif1 = TMP_BUILD / "anim_01_hero_showcase.gif"
     gif2 = TMP_BUILD / "anim_02_pack_collation.gif"
     gif3 = TMP_BUILD / "anim_03_box_stacking.gif"
-    s_gif1 = build_anim_01_hero(gif1)
-    s_gif2 = build_anim_02_pack_collation(gif2)
-    s_gif3 = build_anim_03_box_stacking(gif3)
-
-    print("[2/3] Rendering 4 high-resolution static prepress proof figures...")
     fig_box = TMP_BUILD / "fig_04_booster_box.png"
     fig_packs = TMP_BUILD / "fig_05_booster_packs.png"
     fig_tucks = TMP_BUILD / "fig_06_tuckboxes.png"
     fig_cards = TMP_BUILD / "fig_07_sample_cards.png"
-    s_box, s_packs, s_tucks, s_cards = build_static_figures(fig_box, fig_packs, fig_tucks, fig_cards)
+    fig_pallet = TMP_BUILD / "fig_08_pallet_and_shrinkwrap.png"
+
+    s_gif1, s_gif2, s_gif3, s_box, s_packs, s_tucks, s_cards = fetch_or_build_core_media(
+        gif1, gif2, gif3, fig_box, fig_packs, fig_tucks, fig_cards
+    )
+    print("[2/3] Rendering Figure 8 (Plastic-Wrapped Top-Loader Boxes & Shipping Pallet Spec)...")
+    s_pallet = build_fig_08_pallet_and_shrinkwrap(fig_pallet)
 
     print("[3/3] Assembling stylized OOXML InquiryForKenzi.docx...")
     doc = DocxBuilder()
@@ -859,17 +1037,17 @@ def main():
         gif1,
         s_gif1,
         width_inches=6.75,
-        caption="Live Overview: GlimmerFall TCG First Edition (AWK) — 500 Display Boxes × 30 Booster Packs (2 Designs) × 12 Cards (incl. 1 Holographic Foil/Pack).",
+        caption="Live Overview: GlimmerFall TCG First Edition (AWK) — Booster Display Boxes × 30 Foil Booster Packs (2 Designs) × 12 Robot-Verified Cards + 4 Starter Decks & Plastic-Wrapped Top-Loader Boxes.",
     )
 
-    # --- INQUIRY GREETING & QUOTE UPDATE CALLOUT ---
+    # --- INQUIRY GREETING & INVESTOR SAMPLE PRIORITY CALLOUT ---
     doc.add_callout_banner(
-        "PRODUCTION INQUIRY & FINAL PREPRESS HANDOFF — ATTN: KENZI ZHAO",
+        "INVESTOR PRE-PRODUCTION SAMPLE & BULK ORDER INQUIRY — ATTN: KENZI ZHAO",
         [
             ("To: Kenzi Zhao, Sales Manager — Super Board Game Manufacturing (Guangming, Shenzhen, CN | kenzi@superboardgame.com)", True),
-            ("From: ErnstWilliam Hertz — GlimmerFall TCG (https://GlimmerFallTCG.com)  |  Ref: Previous Quote Dated 2026/07/21", True),
+            ("From: ErnstWilliam Hertz — GlimmerFall TCG (https://www.glimmerfalltcg.com)  |  Ref: Previous Quote Dated 2026/07/21", True),
             (
-                "Dear Kenzi — All 100% press-ready CMYK PDFs for GlimmerFall TCG First Edition: The Awakening (AWK) are now uploaded in this shared Google Drive folder (322 Card Fronts + 1 Official Card Back + 1 Display Box + 2 Booster Pack Wrappers). Please review the updated final specification below (12 cards per pack using your official 72×125mm pack and 125×144×67mm box templates) and send your updated Proforma Invoice & pre-production sample timeline.",
+                "Dear Kenzi — All 100% robot-verified, press-ready CMYK files (including our complete 'Graphics + Cards' full print .zip archive, 322 Card Fronts, Official Card Back, 30-Pack Display Box, 2 Foil Booster Pack Wrappers, and 4 newly designed 40-Card Starter Decks) are ready with ZERO human layout, bleed, or collation errors. We have an active investor presentation to unlock funding for a large bulk order of Booster Display Boxes and Starter Decks — please prioritize quoting our Investor Showcase Sample Kit + plastic-wrapped Top-Loader Boxes + stretch-wrapped shipping pallet freight below!",
                 False,
             ),
         ],
@@ -877,6 +1055,46 @@ def main():
         accent_hex="F2A900",
         title_color="F2A900",
         text_color="F0F3FA",
+    )
+
+    # --- URGENT INVESTOR SAMPLE KIT SECTION ---
+    doc.add_section_heading("00", "URGENT INVESTOR SHOWCASE SAMPLE REQUEST (PRIOR TO BULK PO)")
+    doc.add_paragraph(
+        [
+            (
+                "We are presenting physical production samples directly to an investor financing our bulk purchase of Booster Display Boxes, Foil Booster Packs, Top-Loader Boxes, and Starter Decks. Every sample must reflect final retail foil pop and tight protective plastic wrapping:",
+                "Outfit",
+                10.0,
+                "2A3347",
+                False,
+                False,
+            )
+        ]
+    )
+    doc.add_styled_table(
+        headers=["Sample Kit Item", "Robot-Verified Specification", "Mandatory Plastic Wrapping & Finish", "Sample Qty"],
+        rows=[
+            [
+                "30-Pack Booster Display Box + Foil Packs",
+                "125×144×67mm Display Box loaded with 72×125mm 0.6mm Foil Packs (Emberwing Courier & Reality Fracture, 12 cards/pack: 11×300g Regular + 1×300g Holo Foil)",
+                "Matte laminated Display Box tightly sealed in crystal-clear POF plastic shrink-wrap; heat-sealed foil packs",
+                "1–2 Full Boxes",
+            ],
+            [
+                "4 Newly Designed 40-Card Starter Decks",
+                "Solar Singularity, The Graveglass Veil, Fractured Continuum & Gaia's Loop (65×90×15mm tuck boxes + exact 39 Regular + 1 Holo Foil decklists)",
+                "Each of the 4 newly designed deck boxes individually sealed in clear protective POF plastic film",
+                "1–2 Sets (4 Decks)",
+            ],
+            [
+                "Collector Top-Loader Boxes",
+                "Rigid / retail Top-Loader Collector & Deck Boxes matching 63×88mm sleeved/top-loaded GlimmerFall cards",
+                "CRITICAL: Every Top-Loader Box MUST be individually wrapped in tight, crystal-clear plastic shrink film",
+                "1–2 Samples",
+            ],
+        ],
+        col_pcts=[24, 38, 26, 12],
+        aligns=["left", "left", "left", "right"],
     )
 
     # --- SECTION 1: MASTER ORDER QUANTITIES & DELTA FROM PRELIMINARY QUOTE ---
@@ -1183,17 +1401,23 @@ def main():
         highlight_last_row=True,
     )
 
-    # --- SECTION 5: 30-PACK DISPLAY BOX PACKING & EXPORT CARTONS ---
-    doc.add_section_heading("05", "30-PACK DISPLAY BOX PACKING (2×15 COLUMNS) & EXPORT CARTONS")
+    # --- SECTION 5: DISPLAY BOX PACKING, PLASTIC-WRAPPED TOP-LOADERS & SHIPPING PALLET SPEC ---
+    doc.add_section_heading("05", "DISPLAY BOX PACKING, PLASTIC-WRAPPED TOP-LOADERS & SHIPPING PALLET SPEC")
     doc.add_image(
         gif3,
         s_gif3,
         width_inches=6.75,
         caption="Animated Assembly Guide: 2 Side-by-Side Columns × 15 Stacked Packs (72mm + 72mm = 144mm Width × 125mm Depth × 67mm Height).",
     )
+    doc.add_image(
+        fig_pallet,
+        s_pallet,
+        width_inches=6.75,
+        caption="Mandatory Retail & Freight Protection: Individual POF Plastic Shrink-Wrap on All Top-Loader, Display & Starter Deck Boxes + 5× Overlapping Stretch-Plastic Wrap on ISPM-15 Export Shipping Pallet.",
+    )
 
     doc.add_styled_table(
-        headers=["Packaging / Logistics Item", "Specification & Orientation Requirement"],
+        headers=["Packaging / Logistics Item", "Mandatory Specification & Orientation Requirement"],
         rows=[
             [
                 "2 × 15 Column Fit (30 Packs/Box)",
@@ -1204,31 +1428,36 @@ def main():
                 "All packs lie FACE-UP (front art facing Top Lid) with TOP CRIMP pointing toward BACK HINGE [Wall 00], so packs face customers right-side-up when the retail U-Crown is popped open.",
             ],
             [
-                "Individual Box Tamper Seal",
-                "Each of the 500 assembled Display Boxes must be sealed in crystal-clear POF shrink film.",
+                "Plastic-Wrapped Top-Loader, Display & Deck Boxes",
+                "MANDATORY: Every Top-Loader Box, 30-Pack Booster Display Box, and 40-Card Starter Deck Tuck-In Box MUST be individually sealed in tight, crystal-clear POF plastic shrink-wrap (scuff-free, tamper-evident, clean heat seams).",
             ],
             [
                 "EAN-13 Barcodes on Artwork",
-                "Box: 2002026003018 (GF-AWK-BB01)  |  Pack A: 2002026000116 (GF-AWK-BP01)  |  Pack B: 2002026000123 (GF-AWK-BP02).",
+                "Box: 2002026003018 (GF-AWK-BB01)  |  Pack A: 2002026000116 (GF-AWK-BP01)  |  Pack B: 2002026000123 (GF-AWK-BP02)  |  Decks: 200202600401–404.",
             ],
             [
-                "Master Export Cartons (42 CTNs)",
-                "Cartons 01–41: 41 × 12 Display Boxes = 492 Boxes  |  Carton 42: 1 × 8 Display Boxes (padded snugly with EPE foam) = 500 Boxes total.",
+                "Master Export Cartons",
+                "Double-wall export cartons with internal waterproof polybag liner + snug EPE foam corner padding (12 Display Boxes/Carton; zero rattling or corner crush).",
+            ],
+            [
+                "Wrapped on the Shipping Pallet (All Merch & TCG)",
+                "MANDATORY FOR ALL MERCHANDISE & GLIMMERFALL TRADING CARDS: Stack cartons flush (zero overhang) on ISPM-15 heat-treated export pallets (1200×800mm EUR / 1200×1000mm), reinforce with 4 vertical cardboard corner/angle boards + waterproof top cap + PET strapping, and heavily wrap the entire load in 5+ overlapping layers of waterproof LLDPE stretch-plastic film anchored tightly to the shipping pallet base.",
             ],
         ],
         col_pcts=[28, 72],
     )
 
     # --- SECTION 6: QUOTATION & SAMPLE CONFIRMATION QUESTIONS FOR KENZI ---
-    doc.add_section_heading("06", "QUOTATION & PRODUCTION CHECKLIST FOR KENZI ZHAO")
+    doc.add_section_heading("06", "INVESTOR SAMPLE & BULK QUOTATION CHECKLIST FOR KENZI ZHAO")
     doc.add_callout_banner(
-        "PLEASE CONFIRM THESE 5 ITEMS IN YOUR REPLY / UPDATED PROFORMA INVOICE",
+        "PLEASE CONFIRM THESE 6 ITEMS IN YOUR REPLY / PROFORMA INVOICE",
         [
-            ("1. Updated Unit & Total Price for 12 Cards/Pack: Confirm revised pricing for 500 Display Boxes × 30 Packs × 12 Cards (165,000 × 300gsm Regular Cards + 15,000 × 300gsm Holographic Foil Cards = 180,000 Cards total).", True),
-            ("2. Two Booster Foil Bag Designs (7,500 + 7,500): Confirm cylinder/plate setup cost for printing 7,500 bags of Emberwing Courier + 7,500 bags of Reality Fracture on 72×125mm 0.6mm aluminum foil.", True),
-            ("3. Automated 12-Card Hopper Collation: Confirm your collation line will assemble Slots 01–07 (7C), Slots 08–10 (3U), Slot 11 (80% R / 20% E), and Slot 12 (100% Holographic Foil: 50% C / 30% U / 13.33% R / 6.67% E) with zero duplicate non-foils per pack.", True),
-            ("4. Prepress Preflight & 4 Starter Deck Tuck-In Boxes: Confirm all 330 CMYK PDFs (`Booster Box`, `2 Booster Packs`, `4 Starter Deck Tuck-In Boxes`, `322 Card Fronts`, `1 Official Card Back`) pass your prepress RIP preflight cleanly with dieline OCGs switched off, and quote tier pricing for the 4 Starter Deck Tuck-In Boxes (40 cards: 39 regular + 1 holo foil each).", True),
-            ("5. Physical Pre-Production Sample & DDP Shipping: Confirm sample cost & 5–7 day lead time for 1 complete pre-production sample set (assembled Display Box + sealed Foil Packs + Regular & Holo cards), plus updated DDP Sea vs. DDP Air shipping quote to Sweden.", True),
+            ("1. Urgent Investor Sample Kit & Express Lead Time: Quote fastest DHL/FedEx air-express sample cost & days to Sweden for 1–2 complete Investor Sample Sets (POF shrink-wrapped 30-Pack Display Box + sealed 12-card Foil Booster Packs + all 4 newly designed 40-Card Starter Decks + plastic-wrapped Top-Loader Box sample).", True),
+            ("2. Robot-Verified Prepress Preflight ('Graphics + Cards' Master Zip & CMYK PDFs): Confirm our automated, zero-human-error CMYK PDFs (`Booster Box`, `2 Booster Packs`, `4 Starter Deck Tuck-In Boxes`, `322 Card Fronts`, `1 Official Card Back`) pass RIP preflight cleanly with dieline OCG layers toggled OFF.", True),
+            ("3. Plastic Shrink-Wrapping on Top-Loader, Display & Deck Boxes: Confirm individual crystal-clear POF plastic shrink-wrapping is included on all Top-Loader Boxes, Booster Display Boxes, and Starter Deck Boxes.", True),
+            ("4. Investor Bulk Scaling Tiers (500 / 1,000 / 2,500 Units): Provide tiered unit & total pricing at 500, 1,000, and 2,500 Booster Display Boxes (30 packs × 12 cards: 11×300gsm regular + 1×300gsm holo foil) and 500 / 1,000 / 2,500 sets of the 4 Starter Decks & Top-Loader Boxes so we can lock our investor's bulk PO.", True),
+            ("5. Automated 12-Card Hopper Collation & Twin Foil Bags: Confirm 50/50 printing of Emberwing Courier & Reality Fracture 72×125mm 0.6mm foil bags and exact 12-card collation (7C + 3U + 1 R/E Hit + 1 Guaranteed Holo Foil) with zero duplicate non-foils per pack.", True),
+            ("6. Palletized Stretch-Wrap Freight Quote (DDP Sea & DDP Air to Sweden): Confirm all merchandise & trading card shipments will be strapped, corner-protected, and stretch-wrapped in waterproof plastic directly onto ISPM-15 shipping pallets, with updated DDP Sweden freight pricing.", True),
         ],
         bg_hex="0F1626",
         accent_hex="F2A900",

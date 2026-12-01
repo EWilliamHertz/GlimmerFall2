@@ -19,6 +19,7 @@ import { useAuth } from "@/lib/auth";
 import AuthModal from "@/components/AuthModal";
 import GlimmerPurse from "@/components/GlimmerPurse";
 import TutorialModal from "@/components/TutorialModal";
+import { NexusSwitcherButton } from "@/components/UniverseNexus";
 
 const NAV_GROUPS = [
   {
@@ -176,6 +177,7 @@ export const Navbar = ({ inActiveMatch = false }) => {
 
             {/* Desktop CTA */}
             <div className="hidden md:flex items-center gap-2.5">
+              <NexusSwitcherButton currentSiteId="tcg" />
               <Link
                 to="/sandbox"
                 className="px-3.5 py-1.5 rounded-full font-head text-xs font-semibold text-[#00BFFF] bg-[#00BFFF]/10 hover:bg-[#00BFFF]/20 transition-colors border border-[#00BFFF]/30 flex items-center gap-1.5"
@@ -209,6 +211,7 @@ export const Navbar = ({ inActiveMatch = false }) => {
 
             {/* Mobile Header Right Controls */}
             <div className="flex md:hidden items-center gap-2">
+              <NexusSwitcherButton currentSiteId="tcg" compact />
               {user ? (
                 <GlimmerPurse />
               ) : (
