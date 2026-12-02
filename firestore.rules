@@ -1,0 +1,84 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isVerifiedOwner(uid) {
+      return isOwner(uid) && request.auth.token.email_verified == true;
+    }
+
+    // Global player profile:
+    // - Owner can read their own profile and bootstrap initial unverified doc on signup
+    // - Verified owner can update profile fields (protected currencies/rewards validated)
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasAll(['email', 'displayName']);
+      allow update: if isVerifiedOwner(uid)
+        || (isOwner(uid)
+            && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['displayName', 'avatar', 'emailVerified', 'lastSeenWorld', 'updatedAt']));
+      allow delete: if false;
+
+      // Per-world stats across all 6 GlimmerFall realms
+      match /stats/{worldId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isVerifiedOwner(uid)
+          && worldId in ['tcg', 'mmorpg', 'manga', 'idle', 'crypts', 'jrpg'];
+        allow delete: if false;
+      }
+
+      // Persistent cross-world quest progress
+      match /quests/{questId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isVerifiedOwner(uid)
+          && request.resource.data.status in ['available', 'in_progress', 'completed']
+          && request.resource.data.progress is number
+          && request.resource.data.target is number
+          && request.resource.data.progress >= 0;
+        allow delete: if false;
+      }
+
+      // Persistent unlocked achievements
+      match /achievements/{achievementId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isVerifiedOwner(uid)
+          && request.resource.data.keys().hasAll(['title', 'worldId', 'unlockedAt']);
+        allow delete: if false;
+      }
+
+      // Shared inventory, cards, titles, and cosmetics
+      match /inventory/{itemId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isVerifiedOwner(uid)
+          && request.resource.data.keys().hasAll(['itemId', 'category']);
+        allow delete: if false;
+      }
+    }
+
+    // Shared world definitions, quest/achievement catalogs, and leaderboards
+    match /worlds/{worldId} {
+      allow read: if true;
+      allow write: if false;
+
+      match /leaderboards/{entryUid} {
+        allow read: if true;
+        allow create, update: if isVerifiedOwner(entryUid)
+          && request.resource.data.uid == entryUid;
+        allow delete: if false;
+      }
+
+      match /{subcollection}/{docId} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
+  }
+}

@@ -31,8 +31,10 @@ import Redeem from "@/pages/Redeem";
 import Tournaments from "@/pages/Tournaments";
 import Telemetry from "@/pages/Telemetry";
 import GlimmerPassDrawer from "@/components/GlimmerPassDrawer";
+import FirebaseAuthModal from "@/components/FirebaseAuthModal";
 import { UniversePortalPage } from "@/components/UniverseNexus";
 import { AuthProvider } from "@/lib/auth";
+import { FirebaseAuthProvider } from "@/lib/firebase";
 import { Analytics } from "@vercel/analytics/react";
 import { useEffect, useState } from "react";
 
@@ -132,6 +134,7 @@ function Shell() {
         </Routes>
       </main>
       {!isPrint && <GlimmerPassDrawer />}
+      {!isPrint && <FirebaseAuthModal />}
       {!hideFooter && <Footer />}
       <Toaster theme="dark" position="top-center" richColors />
     </div>
@@ -140,12 +143,14 @@ function Shell() {
 
 function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Shell />
-      </BrowserRouter>
-      <Analytics />
-    </AuthProvider>
+    <FirebaseAuthProvider worldId="tcg">
+      <AuthProvider>
+        <BrowserRouter>
+          <Shell />
+        </BrowserRouter>
+        <Analytics />
+      </AuthProvider>
+    </FirebaseAuthProvider>
   );
 }
 

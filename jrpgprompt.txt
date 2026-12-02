@@ -1,0 +1,87 @@
+================================================================================
+GLIMMERFALL CHRONICLES (FF-STYLE JRPG) — GOOGLE AI STUDIO BUILD MASTER PROMPT
+Target Live Site: https://www.jrpg.glimmerfall.online
+================================================================================
+
+Keep everything strictly in English (do not add multi-language translations) and NEVER expose or print private repository names or GitHub URLs anywhere in code, UI, or comments—refer only to the 6 official public domains:
+- https://www.glimmerfalltcg.com
+- https://www.glimmerfall.online
+- https://www.manga.glimmerfall.online
+- https://www.idle.glimmerfall.online
+- https://www.crypts.glimmerfall.online
+- https://www.jrpg.glimmerfall.online
+
+CRITICAL TECHNICAL CONSTRAINTS (PRESERVE INTACT):
+- Use `motion/react` for animations (do NOT import `framer-motion`).
+- Preserve the existing Twin-Chevron (^ / v) binding landing splash (`src/components/GlimmerFallLanding.tsx`), `NexusSwitcherButton`, `GlimmerPassWidget` (`src/components/GlimmerPassWidget.tsx` & `src/utils/glimmerPass.ts`), `gf_controls` Equipment vs. Touchscreen cookie, and `TouchControls.tsx`.
+- Keep existing player saves 100% backward-compatible in `src/utils/saveSystem.ts` (safely default any newly added fields when loading older saves).
+
+Perform a major Final Fantasy VI / X / Octopath-caliber content, combat, visual, and franchise-integration expansion of GlimmerFall Chronicles across the following 5 pillars:
+
+--------------------------------------------------------------------------------
+1. STORY EXPANSION (CHAPTERS 11–12 + 2 NEW MYTHIC SUPERBOSS RAIDS + SIDE QUESTS)
+--------------------------------------------------------------------------------
+Expand `src/data/chapters.ts`, `src/data/fieldMaps.ts`, `src/data/quests.ts`, `src/data/outposts.ts`, `src/engine/endgame.ts`, and `src/components/DialogueScene.tsx`:
+- Add **2 new full playable Story Chapters** extending the canonical 10-chapter arc into the Season 2 bridge:
+  - **Chapter 11 — Echoes of the Sunforge** (Region: *Sunken Sunforge · Solari/Terra Border*, Recommended Lv. 24): Investigate awakened brass titans, navigate a new walkable molten-forge field map with environmental ember grates and hidden chests, and battle **Ignis, Forgemaster of the Sunspire**.
+  - **Chapter 12 — The Astral Convergence** (Region: *Fractured Nexus Crown · All 4 Factions*, Recommended Lv. 28): Unite the four faction banners across Sanctuary Haven, traverse the sky-bridged Convergence Citadel, and confront the multi-phase **Nexus Sovereign** climax!
+- Enhance `DialogueScene.tsx` with **meaningful branching dialogue choices** (2–3 choices at key story beats) that award bonus Faction Reputation, extra Glimmer Motes, or rare Awakening Card drops—and add a crisp dialogue history / skip-read toggle.
+- Expand `MYTHIC_CRYPTS` & `src/engine/endgame.ts` with **2 new Endgame Mythic Superboss Raids** (*The Fractured Chronarch* and *Eclipse Sovereign*) plus Mythic Keystone scaling (+1 to +15) with exclusive gilded relic and card-socket rewards.
+- Add **8 new Side Quests & Wanted Bounty Hunts** in `src/data/quests.ts` (trackable in `QuestLogModal.tsx` and tied to NPCs in `SanctuaryHub.tsx` and `OutpostView.tsx`).
+
+--------------------------------------------------------------------------------
+2. DEEPER CTB COMBAT: SHIELD BREAK (STAGGER), NEXUS OVERDRIVE & RESONANCE COMBOS
+--------------------------------------------------------------------------------
+Upgrade `src/engine/battleEngine.ts`, `src/engine/cardSynergy.ts`, `src/data/enemies.ts`, and `src/components/BattleArena.tsx`:
+- **Weakness & Shield Break (Stagger) System**:
+  - Give enemies visible **Faction Shield Pips** (2–3 for standard foes, 4–6 for bosses) alongside clear Faction Weakness icons.
+  - Striking an enemy's weakness cracks shields; hitting 0 shields triggers **BREAK! (STAGGERED)**—delaying the enemy's next CTB turn, amplifying all damage taken by **1.5x**, and surging the attacker's Overdrive gauge!
+- **Nexus Overdrive (Limit Break) Gauge**:
+  - Add a 0–100% **Overdrive Gauge** for each party member that charges from dealing damage, taking hits, and triggering Shield Breaks.
+  - At 100%, unlock a glowing golden **OVERDRIVE** command that executes a cinematic full-screen animated ultimate tailored to each hero's faction (*Solar Singularity*, *Graveglass Eclipse*, *Gaia's World-Soul Wrath*, *Reality Fracture*).
+- **Cross-Faction Resonance Combos (`cardSynergy.ts`)**:
+  - When two party members act consecutively with complementary factions or socketed Awakening cards, trigger named **Resonance Finishers** with bonus effects:
+    - *Solari + Aether* -> **Prism Nova** (AoE radiant damage + party Haste)
+    - *Umbri + Terra* -> **Blight Bloom** (heavy poison + party lifesteal)
+    - *Solari + Terra* -> **Molten Bastion** (party shield barrier + counter-burn)
+    - *Umbri + Aether* -> **Void Collapse** (shreds 2 enemy shield pips + DEF down)
+- **Live CTB Turn-Order Preview**:
+  - Upgrade the CTB timeline bar in `BattleArena.tsx` so hovering/selecting a Haste, Slow, or Break skill previews exactly where turn portraits will shift on the timeline before confirming.
+
+--------------------------------------------------------------------------------
+3. EXPANDED PARTY HEROES, RELICS, SKILLS & FORGE CRAFTING
+--------------------------------------------------------------------------------
+Upgrade `src/data/heroes.ts`, `src/data/relicsAndSkills.ts`, `src/data/enemies.ts`, `src/components/PartyMenu.tsx`, and `src/components/ForgeModal.tsx`:
+- Add **2 new recruitable canonical Heroes** (unlockable via story/side-quests, using real Awakening `awkCode` portraits):
+  1. **Emberwing Courier** (`awkCode: '011'`, Solari) — High-speed aerial striker specializing in multi-hit Shield Breaks, party Haste, and first-strike burst.
+  2. **Phasewing Archivist** (`awkCode: '090'`, Aether) — Arcane tactician wielding turn-delay hexes, mana-battery buffs, and AoE Prism barriers.
+- Add **12 new Enemies & Multi-Phase Bosses** in `src/data/enemies.ts` (including *Solar Lancer*, *Graveglass Mirror-Wraith*, *Blight Spore-Caller*, *Aether Prism Sentinel*, *Obsidian Juggernaut*, *Ignis Forgemaster*, *The Fractured Chronarch*, and *The Nexus Sovereign* with clear enemy intent badges on every turn).
+- Add **12 new Weapons, Armor Pieces & Relics** in `src/data/relicsAndSkills.ts` with passive battle triggers (e.g., *+1 Shield Break on Crits*, *Start battle with 35% Overdrive*, *Auto-Revive once per battle*, *Regen 6% HP/turn*).
+- Upgrade `ForgeModal.tsx` with **Relic Tier Upgrading (+1 to +5)** and **Card Socket Infusions** using Starfall Ore, Ironwood Bark, and Glimmer Motes—showing clear before/after stat diffs.
+
+--------------------------------------------------------------------------------
+4. MAJOR VISUAL, FIELD EXPLORATION & BATTLE ARENA POLISH
+--------------------------------------------------------------------------------
+Upgrade `src/components/BattleArena.tsx`, `src/components/FieldExplorer.tsx`, `src/engine/terrainTileset.ts`, `src/components/WeatherOverlay.tsx`, and `src/components/WorldAtlasMap.tsx`:
+- **Juicy Battle Presentation (`BattleArena.tsx`)**:
+  - Add smooth lunge-forward / cast animations for heroes and enemies, crisp white **damage hit-flash**, directional recoil, subtle **micro screen-shake** on Crits, Breaks, and Overdrives, and faction-colored slash/beam/nova SVG/Canvas VFX bursts.
+  - Add crisp floating damage numbers styled distinctly for Normal hits, **CRIT!**, **WEAK!**, **BREAK!**, **RESONANCE!**, and green **HEAL** popups.
+  - Add a toggleable **Battle Speed (`1x` / `2x`)** and **Auto-Battle** button for comfortable grinding on both desktop and mobile/iPad.
+- **Richer Walkable World & Field Exploration (`FieldExplorer.tsx` & `terrainTileset.ts`)**:
+  - Enhance procedural terrain tiles with animated water shimmer, glowing crystal veins, flickering torches/braziers, path stone borders, and grounded contact shadows under the hero and NPCs.
+  - Display floating golden `!` (new quest), `?` (turn-in), and sparkling chest indicators on field maps, plus a clean **Mini-Map overlay** showing exits, shrines, and boss doors.
+  - Enrich `WeatherOverlay.tsx` with subtle region-matched ambiance (sunbeams, falling embers, drifting violet mist, Aether starlight).
+
+--------------------------------------------------------------------------------
+5. UNIVERSE TELEMETRY & CROSS-WORLD FRANCHISE HOOKS (SAME MOJO)
+--------------------------------------------------------------------------------
+1. Add a lightweight, non-blocking, fail-safe telemetry beacon (`try/catch` around `fetch`) that sends anonymous `realm_visit`, `chapter_clear`, `boss_defeat`, and `nexus_click` events to `https://www.glimmerfalltcg.com/api/telemetry/event` with `source_realm: "jrpg"`.
+2. In `CodexModal.tsx` (Card Socket / Awakening Codex) and `VictoryRewardScreen.tsx`, add a sleek **"Build & Share This Deck in TCG Tournaments"** button linking to `https://www.glimmerfalltcg.com/tournaments` (carrying `?controls=equipment|touch`) so JRPG players naturally flow into the TCG Arena, 1-click deck sharing, and Collector Store.
+3. After clearing Chapter 1 (and Chapter 12), display a **"Chronicles Cross-World Reward Ready"** Glimmer Pass banner linking to `https://www.glimmerfalltcg.com/tournaments` and `https://www.glimmerfalltcg.com/redeem`.
+
+--------------------------------------------------------------------------------
+VERIFICATION & QUALITY BAR
+--------------------------------------------------------------------------------
+- Extend existing tests in `src/engine/*.test.ts` and `src/utils/saveSystem.test.ts` to cover Chapters 11–12, Shield Break / Stagger, Nexus Overdrive, Cross-Faction Resonance, the 2 new heroes, and backward-compatible save loading.
+- Ensure responsive, zero-clipping layouts across desktop, iPad, and mobile viewports (with both Equipment and Touchscreen modes).
+- Confirm all unit tests and `npm run build` pass cleanly with zero TypeScript or bundler errors.

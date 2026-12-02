@@ -1,0 +1,106 @@
+================================================================================
+GLIMMERFALL: CRYPTS — GOOGLE AI STUDIO BUILD SUPER-UPGRADE PROMPT
+Target Live Site: https://www.crypts.glimmerfall.online
+================================================================================
+
+Keep everything strictly in English (do not add multi-language translations) and NEVER expose or print private repository names or GitHub URLs anywhere in code, UI, or comments—refer only to the 6 official public domains:
+- https://www.glimmerfalltcg.com
+- https://www.glimmerfall.online
+- https://www.manga.glimmerfall.online
+- https://www.idle.glimmerfall.online
+- https://www.crypts.glimmerfall.online
+- https://www.jrpg.glimmerfall.online
+
+Preserve all existing working systems intact:
+- The Twin-Chevron (^ / v) binding landing splash in `src/components/GlimmerFallLanding.tsx`
+- The `NexusSwitcherButton` modal and `gf_controls` Equipment vs. Touchscreen cookie
+- The `GlimmerPassWidget` (`src/components/GlimmerPassWidget.tsx` & `src/game/glimmerPass.ts`), keeping `<GlimmerPassWidget />` mounted and visible on the landing splash, title/champion-select screen, pause modal, and victory/run-end screens (hidden only during active gameplay)
+- Responsive desktop, iPad, and mobile touch controls (`TouchJoysticks.tsx`) and PWA offline caching (`offlineCache.ts`)
+
+Perform a major content, visual, and franchise-integration expansion of GlimmerFall: Crypts across the following 5 pillars:
+
+--------------------------------------------------------------------------------
+1. EXPAND DUNGEON DEPTH FROM 4 FLOORS TO 8 CANONICAL FLOORS (+ ENDLESS ABYSS)
+--------------------------------------------------------------------------------
+Update `src/game/types.ts`, `src/game/assets.ts` (`FLOOR_THEMES`), `src/game/dungeonGen.ts`, `src/game/enemies.ts` (`FLOOR_ENEMY_ROSTERS`, `FLOOR_BOSS_KIND`), `src/game/engine.ts`, `src/game/offlineCache.ts`, and `src/components/HudOverlay.tsx` so a full run spans **8 distinct procedural Crypt floors** (plus an optional **Endless Abyss** post-victory loop that scales enemy HP, speed, and Glimmer rewards):
+- Floors 1–4: Keep and enrich the 4 existing faction crypts (Solari, Umbri, Terra, Aether) with richer floor tile details, cracked stonework, torches/braziers, and faction runes.
+- Floor 5 — **The Sunken Sunforge** (Solari/Terra molten brass forge, ember grates, warm gold/crimson lighting, scorched floor hazards).
+- Floor 6 — **Graveglass Ossuary** (Umbri shattered mirror-cathedral, spectral fog wisps, obsidian/violet palette, cursed pillars).
+- Floor 7 — **Astral Rift Vault** (Aether fractured void chambers, pulsing phase-rift tiles, cyan/indigo starlight palette).
+- Floor 8 — **The Fractured Nexus Sanctum** (Final Convergence Citadel blending all 4 faction emblems in luminous gold/obsidian, culminating in the final multi-phase Nexus Sovereign boss).
+
+Also expand procedural room variety in `src/game/dungeonGen.ts`:
+- Scale floor map size smoothly across Floors 1–8.
+- Support distinct room types with clear minimap icons: Start, Combat, Treasure/Relic Shrine, Challenge Arena (wave room with bonus chest), Cursed Blood Altar (trade HP for high-tier relic), Merchant/Shop, and Boss Chamber.
+
+--------------------------------------------------------------------------------
+2. EXPAND ITEMS & BUILD SYNERGIES (10 -> 24+ PASSIVE RELICS, NEW RITES & FLASHES)
+--------------------------------------------------------------------------------
+Upgrade `src/game/items.ts`, `src/game/engine.ts`, and `src/components/StatusModals.tsx`:
+- Expand `PASSIVE_RELICS` (`ALL_RELIC_IDS`) from 10 to **24 canonical GlimmerFall Awakening relics**, each with a valid 3-digit `artCode` mapped cleanly to `getAwkPortraitUrl(...)` so every relic has crisp canonical card art.
+- Give the 14 new relics genuinely build-defining twin-stick roguelike effects and synergies (not just flat +5% stat bumps), such as:
+  1. **Emberwing Plume** (`011`) — Orbiting solar-fire feathers that scorch nearby foes and boost move speed.
+  2. **Solar Aegis** (`012`) — Regenerating 1-hit barrier that recharges every room clear and erupts in a golden shockwave when broken.
+  3. **Graveglass Shard** (`030`) — Projectiles split into 2 spectral shards on hit; enemies slain explode in shadow mist.
+  4. **World-Soul Root** (`055`) — Standing briefly or dashing leaves blooming Terra brambles that slow and poison pursuing enemies.
+  5. **Reality Splitter** (`084`) — Twin-shot prism firing angled Aether bolts that pierce 1 enemy.
+  6. **Phasewing Lens** (`090`) — Bullets gain subtle homing curve and +25% projectile velocity.
+  7. **Bloodhex Chalice** (`031`) — Every 8th enemy defeated restores HP and boosts fire rate for 4 seconds.
+  8. **Sunspire Signet** (`001`) — Critical hits call down a mini solar beam dealing AoE burn damage.
+  9. **Aether Conduit** (`085`) — Shots arc chain-lightning between up to 3 nearby enemies.
+  10. **Voidheart Core** (`035`) — Dealing damage charges a void nova that automatically fires a 360-degree pulse at full charge.
+  11. **Bastion Greaves** (`013`) — Dash leaves an explosive shockwave trail and grants brief invulnerability frames.
+  12. **Wildshape Fang** (`075`) — Dealing damage ramps stacking attack speed and melee/close-range fury.
+  13. **Chrono Prism** (`100`) — Taking damage triggers a brief 1.5s time-slow bubble around the champion.
+  14. **Glimmer Magnet Crown** (`050`) — Pulls Glimmer shards, hearts, and keys from across the room and increases Glimmer gain by +35%.
+- Add at least **3 new Active Rites** (e.g., *Solar Meteor Barrage*, *Void Rift Blink-Slash*, *Terra Entangling Nova*) and **3 new Flash consumables** (e.g., *Aether Overclock*, *Graveglass Decoy*, *Phoenix Ember*).
+- Show collected relic icons + concise hover/tap tooltips and active synergy badges cleanly in the HUD / Pause modal.
+
+--------------------------------------------------------------------------------
+3. EXPAND ENEMY ROSTER, ELITE VARIANTS & 4 NEW MULTI-PHASE FLOOR BOSSES
+--------------------------------------------------------------------------------
+Upgrade `src/game/enemies.ts`, `src/game/engine.ts`, and `src/components/BossIntroOverlay.tsx`:
+- Add **10 new distinct enemy archetypes** distributed across Floors 1–8 (`FLOOR_ENEMY_ROSTERS`), each with readable behavior and clear visual telegraphing before attacking:
+  - **Solar Lancer** (telegraphs a golden line, then high-speed spear dash)
+  - **Emberwing Skirmisher** (swooping aerial flanker firing 3-bolt ember fans)
+  - **Graveglass Mirror-Wraith** (blinks behind the player with a violet warning ring before striking)
+  - **Obsidian Juggernaut** (heavy front-shielded bruiser that slams an AoE shockwave)
+  - **Blight Spore-Caller** (keeps distance and spawns exploding Terra spore pods)
+  - **Aether Prism Turret** (stationary crystal that charges and sweeps a glowing cyan beam)
+  - **Void Leech** (fast skirmisher that creates a visible draining tether until broken by distance or kill)
+  - **Sunfire Acolyte** (lobbed mortar embers with pulsing ground impact circles)
+  - **Nexus Weaver** (rotates slow glowing bullet spirals that reward crisp dodging)
+  - **Fracture Mimic / Sentinel** (elite guardian protecting Treasure & Cursed rooms)
+- Add **Elite Enemy Variants** (15–25% spawn chance from Floor 2 upward) with a subtle glowing crown/aura and 1 affix (*Blazing*, *Phasing*, *Vampiric*, or *Armored*) that drop extra Glimmer, keys, or hearts on defeat.
+- Add **4 new Multi-Phase Floor Bosses** (`FLOOR_BOSS_KIND` for Floors 5–8) with dramatic `BossIntroOverlay.tsx` introductions, health-bar phase markers, and distinct Phase 2 (<50% HP) enrage patterns:
+  - Floor 5 Boss: **Ignis, Forgemaster of the Sunspire** (radial molten waves + telegraphed anvil slam + ember vents)
+  - Floor 6 Boss: **Lady Vespera, Graveglass Matriarch** (summons 2 fragile mirror-clones + sweeping crescent scythe waves)
+  - Floor 7 Boss: **Archon Kaelen, Rift-Binder** (teleports between corners firing aimed prism volleys + rotating Aether laser cross)
+  - Floor 8 Final Boss: **The Nexus Sovereign** (4-faction rotating phases — Solari solar beams, Umbri shadow clones, Terra quake rings, and an Aether bullet-hell climax!)
+
+--------------------------------------------------------------------------------
+4. MAJOR SPRITE, ANIMATION & VISUAL EFFECTS OVERHAUL
+--------------------------------------------------------------------------------
+Upgrade the Canvas 2D rendering pipeline in `src/game/engine.ts` and `src/components/GameCanvas.tsx` so every entity looks crisp, readable, and juicy at 60 FPS on desktop, iPad, and mobile:
+- **Layered High-Contrast Dark-Fantasy Sprites**: Replace flat/basic circles or primitive shapes with detailed multi-layered procedural sprites (armored torsos, shoulder pauldrons, flowing capes/wings, glowing faction eyes/cores, distinct weapons/staves, horn/crown silhouettes for bosses) cached cleanly or drawn with crisp outlines and rim highlights.
+- **Grounded Shadows & Motion**: Add soft dark elliptical contact shadows under every champion, enemy, boss, chest, and relic pedestal; add subtle walk-cycle bob, breathing idle animation, directional weapon aim, and dash afterimage ghosts.
+- **Combat Juice & Readability**:
+  - Crisp white **hit-flash** on damaged enemies + directional knockback + subtle micro screen-shake on crits, explosions, and boss slams.
+  - Clear **telegraph rings, charge lines, and ground danger zones** before dashes, lasers, and AoE slams so dodging always feels fair and skill-based.
+  - Faction-tinted **projectile trails**, impact spark bursts, floating damage/crit numbers, and death dissolve particles.
+  - Floor-specific **ambient atmosphere particles** (rising golden embers on Floor 5, drifting violet mist motes on Floor 6, crackling cyan Aether sparks on Floor 7, luminous Nexus dust on Floor 8).
+  - **Relic Pedestals**: Animated floating bob, glowing faction aura ring, crisp card-art miniature badge, and a sleek pickup banner showing the relic name + effect.
+
+--------------------------------------------------------------------------------
+5. UNIVERSE TELEMETRY & CROSS-WORLD FRANCHISE HOOKS (SAME MOJO)
+--------------------------------------------------------------------------------
+1. Add a lightweight, non-blocking, fail-safe telemetry beacon (`try/catch` around `fetch`) that reports anonymous `realm_visit`, `floor_clear` (including Floor 3 milestone and Floor 8 Victory), and `nexus_click` events to `https://www.glimmerfalltcg.com/api/telemetry/event` with `source_realm: "crypts"`.
+2. On Floor 3 clear and on the Victory / Run Summary modal, display a sleek **"Glimmer Pass Milestone Unlocked"** card with 1-click links to `https://www.glimmerfalltcg.com/tournaments` and `https://www.idle.glimmerfall.online` while preserving `?controls=equipment|touch`.
+3. Inside the `NexusSwitcherButton` modal, add a subtle **"Weekly Crypts Leaderboard & TCG Tournaments"** link pointing to `https://www.glimmerfalltcg.com/tournaments`.
+
+--------------------------------------------------------------------------------
+VERIFICATION & QUALITY BAR
+--------------------------------------------------------------------------------
+- Update `src/game/game.test.ts` to validate all 8 floors (`1..8`), all 24+ passive relics (`ALL_RELIC_IDS.length >= 24`, every `artCode` 3 digits), expanded `FLOOR_ENEMY_ROSTERS`, and all 8 `FLOOR_BOSS_KIND` bosses.
+- Ensure 60 FPS performance with zero memory leaks or uncaught console errors on desktop, iPad, and mobile viewports.
+- Confirm `npm run lint`, the unit tests, and `npm run build` all pass with zero TypeScript or bundler errors.
