@@ -67,6 +67,7 @@ export const UNIVERSE_SITES = [
     visualType: "art",
     thumb:
       "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-art/AWK_001_art.webp",
+    hoverThumb: "/previews/mmorpg.webp",
     url: "https://www.glimmerfall.online",
     description:
       "Explore 24 World Atlas zones, conquer Mythic Keystone Crypts, and battle in 3v3 Outpost Sieges.",
@@ -103,6 +104,7 @@ export const UNIVERSE_SITES = [
     visualType: "art",
     thumb:
       "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-art/AWK_055_art.webp",
+    hoverThumb: "/previews/idle.webp",
     url: "https://www.idle.glimmerfall.online",
     description:
       "Command 4-faction squads, level 7 canonical skills to 99, and harvest Glimmer across the Fractured Nexus.",
@@ -120,6 +122,7 @@ export const UNIVERSE_SITES = [
     visualType: "art",
     thumb:
       "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-art/AWK_030_art.webp",
+    hoverThumb: "/previews/crypts.webp",
     url: "https://www.crypts.glimmerfall.online",
     description:
       "A twin-stick roguelike dungeon crawler featuring procedural exploration, diverse champions, and fast-paced combat.",
@@ -137,6 +140,7 @@ export const UNIVERSE_SITES = [
     visualType: "art",
     thumb:
       "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-art/AWK_084_art.webp",
+    hoverThumb: "/previews/jrpg.webp",
     url: "https://www.jrpg.glimmerfall.online",
     description:
       "Classic turn-based CTB combat, 10 canonical chapters, faction combo chains, and 322 collectible card sockets.",
@@ -258,10 +262,29 @@ export const TWIN_CHEVRON_CSS = `
     object-fit: cover;
     object-position: center 22%;
     display: block;
-    transition: transform 0.3s ease;
+    transform: rotate(0deg);
+    transition: opacity 0.32s ease, transform 0.35s ease;
   }
-  .gfp-world-card:hover .gfp-art-img {
-    transform: scale(1.06);
+  .gfp-art-hover {
+    position: absolute;
+    inset: 0;
+    object-position: center center;
+    opacity: 0;
+    z-index: 1;
+    transform: rotate(0deg);
+  }
+  .gfp-world-card:hover .gfp-art-img,
+  .gfp-world-card:focus-visible .gfp-art-img {
+    transform: scale(1.04) rotate(0deg);
+  }
+  .gfp-world-card:hover .gfp-art-base,
+  .gfp-world-card:focus-visible .gfp-art-base {
+    opacity: 0;
+  }
+  .gfp-world-card:hover .gfp-art-hover,
+  .gfp-world-card:focus-visible .gfp-art-hover {
+    opacity: 1;
+    transform: scale(1.03) rotate(0deg);
   }
   .gfp-art-vignette {
     position: absolute;
@@ -508,9 +531,16 @@ export function RealmVisualPreview({ site, className = "gfp-art-box" }) {
         src={site.thumb}
         alt={site.label}
         referrerPolicy="no-referrer"
-        className="gfp-art-img"
+        className={site.hoverThumb ? "gfp-art-img gfp-art-base" : "gfp-art-img"}
       />
-      <div className="gfp-art-vignette" />
+      {site.hoverThumb && (
+        <img
+          src={site.hoverThumb}
+          alt={`${site.label} live gameplay`}
+          className="gfp-art-img gfp-art-hover"
+        />
+      )}
+      <div className="gfp-art-vignette" style={{ zIndex: 2 }} />
       <span className="gfp-art-badge">{site.badge}</span>
     </div>
   );
