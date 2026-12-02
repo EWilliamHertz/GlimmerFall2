@@ -13,6 +13,7 @@ import {
   Sparkles,
   ShoppingBag,
   GraduationCap,
+  Activity,
 } from "lucide-react";
 import { LOGO } from "@/lib/factions";
 import { useAuth } from "@/lib/auth";
@@ -45,6 +46,7 @@ const NAV_GROUPS = [
   {
     label: "Community",
     links: [
+      { to: "/tournaments", label: "Tournaments", id: "tournaments" },
       { to: "/leaderboard", label: "Ranked Ladder", id: "leaderboard" },
       { to: "/community", label: "Community Hub", id: "community" },
       { to: "/community#giveaway", label: "Giveaway", id: "giveaway" },
@@ -188,6 +190,21 @@ export const Navbar = ({ inActiveMatch = false }) => {
               {user ? (
                 <div className="flex items-center gap-2.5">
                   <GlimmerPurse />
+                  {user.isAdmin && (
+                    <NavLink
+                      to="/telemetry"
+                      data-testid="nav-telemetry"
+                      className={({ isActive }) =>
+                        `px-3 py-1.5 rounded-full font-head text-xs font-semibold border transition-colors flex items-center gap-1.5 ${
+                          isActive
+                            ? "bg-[#F2A900]/20 border-[#F2A900]/50 text-[#F2A900]"
+                            : "bg-white/5 border-white/15 text-white/80 hover:text-white hover:bg-white/10"
+                        }`
+                      }
+                    >
+                      <Activity className="w-3.5 h-3.5 text-[#00BFFF]" /> Telemetry
+                    </NavLink>
+                  )}
                   <Link
                     to="/dashboard"
                     data-testid="nav-dashboard"
@@ -298,15 +315,26 @@ export const Navbar = ({ inActiveMatch = false }) => {
                 )
               )}
 
-              <div className="pt-2 border-t border-white/10 flex gap-2">
+              <div className="pt-2 border-t border-white/10 flex flex-col gap-2">
                 {user ? (
-                  <Link
-                    to="/dashboard"
-                    onClick={() => setOpen(false)}
-                    className="w-full py-3 rounded-xl bg-[#00BFFF] text-black font-head font-bold text-sm text-center"
-                  >
-                    Open Player Dashboard ({user.nickname})
-                  </Link>
+                  <>
+                    <Link
+                      to="/dashboard"
+                      onClick={() => setOpen(false)}
+                      className="w-full py-3 rounded-xl bg-[#00BFFF] text-black font-head font-bold text-sm text-center"
+                    >
+                      Open Player Dashboard ({user.nickname})
+                    </Link>
+                    {user.isAdmin && (
+                      <Link
+                        to="/telemetry"
+                        onClick={() => setOpen(false)}
+                        className="w-full py-2.5 rounded-xl bg-white/5 border border-white/15 text-white font-head font-semibold text-sm text-center flex items-center justify-center gap-2"
+                      >
+                        <Activity className="w-4 h-4 text-[#00BFFF]" /> Unified Telemetry
+                      </Link>
+                    )}
+                  </>
                 ) : (
                   <>
                     <button

@@ -21,6 +21,7 @@ export const Footer = () => (
         <Link to="/rules" className="hover:text-white transition-colors">Rulebook</Link>
         <Link to="/cards" className="hover:text-white transition-colors">Cards</Link>
         <Link to="/decks" className="hover:text-white transition-colors">Decks</Link>
+        <Link to="/tournaments" className="hover:text-white transition-colors">Tournaments</Link>
         <Link to="/leaderboard" className="hover:text-white transition-colors">Ladder</Link>
         <Link to="/support" className="hover:text-white transition-colors text-[#F2A900]">Support</Link>
       </div>

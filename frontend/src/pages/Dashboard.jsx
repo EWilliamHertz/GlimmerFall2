@@ -1,15 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { Navigate, useSearchParams, Link } from 'react-router-dom';
-import { LogOut, Users, Crosshair, Package, Activity, ShieldAlert, CheckCircle, TrendingUp, Store, Plus, Save, Edit, Settings, X, Crown, ListOrdered, Link as LinkIcon, Vote, Target, History, UserPlus, Check, Clock, Gift, Swords, Medal, Play, Eye, Sparkles, Copy, MessageSquare, Briefcase, Upload } from 'lucide-react';
+import { LogOut, Users, Crosshair, Package, Activity, ShieldAlert, CheckCircle, TrendingUp, Store, Plus, Save, Edit, Settings, X, Crown, ListOrdered, Vote, Target, History, UserPlus, Check, Clock, Gift, Swords, Medal, Play, Eye, Sparkles, Copy, MessageSquare, Briefcase, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { api } from '@/lib/api';
-import { BarChart, Bar, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import LeadershipDashboard from "@/components/LeadershipDashboard";
+import UnifiedTelemetry from "@/components/UnifiedTelemetry";
+
+const ADMIN_TABS = ["leadership", "telemetry", "shop", "orders", "users", "polls", "feedback"];
 
 export default function Dashboard() {
   const { user, logout, verify, resendVerification, updateUser } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
+  const requestedTab = searchParams.get('tab');
+  const initialAdminTab = ADMIN_TABS.includes(requestedTab) ? requestedTab : 'telemetry';
   const [activeTab, setActiveTab] = useState(user?.isAdmin ? 'admin' : 'player');
 
   useEffect(() => {
@@ -20,6 +25,12 @@ export default function Dashboard() {
       setSearchParams(searchParams);
     }
   }, [searchParams, verify, setSearchParams]);
+
+  useEffect(() => {
+    if (user?.isAdmin && ADMIN_TABS.includes(requestedTab)) {
+      setActiveTab('admin');
+    }
+  }, [user?.isAdmin, requestedTab]);
 
   if (!user) {
     return <Navigate to="/" replace />;
@@ -72,7 +83,7 @@ export default function Dashboard() {
 
       {user.isAdmin && activeTab === 'admin' ? (
         <div className="mb-12">
-          <AdminPanel user={user} />
+          <AdminPanel user={user} initialTab={initialAdminTab} />
         </div>
       ) : (
         <PlayerDashboard user={user} updateUser={updateUser} />
@@ -605,10 +616,13 @@ function PlayerDashboard({ user, updateUser }) {
   );
 }
 
-function AdminPanel({ user }) {
-  const [adminTab, setAdminTab] = useState("telemetry");
-  
-  const [telemetry, setTelemetry] = useState(null);
+function AdminPanel({ user, initialTab = "telemetry" }) {
+  const [adminTab, setAdminTab] = useState(initialTab);
+
+  useEffect(() => {
+    if (initialTab) setAdminTab(initialTab);
+  }, [initialTab]);
+
   const [products, setProducts] = useState([]);
   const [shopStats, setShopStats] = useState(null);
   const [userList, setUserList] = useState([]);
@@ -685,10 +699,7 @@ function AdminPanel({ user }) {
 
   const fetchData = async () => {
     try {
-      if (adminTab === "telemetry") {
-        const res = await api.get("/admin/stats/game");
-        setTelemetry(res.data);
-      } else if (adminTab === "shop") {
+      if (adminTab === "shop") {
         const pRes = await api.get("/admin/shop/products");
         setProducts(pRes.data);
         const sRes = await api.get("/admin/shop/stats");
@@ -709,8 +720,6 @@ function AdminPanel({ user }) {
     } catch (e) {
       console.error(e);
       alert("API Error in Dashboard: " + e.message);
-      // Fallback data for preview purposes if backend fails
-      if (adminTab === "telemetry") setTelemetry(null); // stay loading
     }
   };
 
@@ -725,12 +734,6 @@ function AdminPanel({ user }) {
       alert("Failed to toggle admin status.");
     }
   };
-
-  const COLORS = ["#22E07B", "#9B30FF", "#F2A900", "#00BFFF", "#FF5252"];
-  const PIE_DATA = telemetry ? [
-    { name: "First Player Win", value: telemetry.first_vs_second.first },
-    { name: "Second Player Win", value: telemetry.first_vs_second.second },
-  ] : [];
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -784,123 +787,7 @@ function AdminPanel({ user }) {
       )}
 
       {adminTab === "telemetry" && (
-        <div className="space-y-6 animate-in fade-in zoom-in-95">
-          {!telemetry ? <div className="text-white/50">Loading telemetry...</div> : (
-            <>
-              {/* Vercel-style metrics row */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="bg-[#111] border border-white/10 rounded-xl p-5 flex flex-col justify-between">
-                  <span className="text-white/40 text-xs font-mono uppercase tracking-wider mb-2">Total Matches</span>
-                  <span className="text-3xl font-head font-bold text-white tracking-tight">{telemetry.deck_win_rates?.reduce((sum, d) => sum + d.totalGames, 0) || 0}</span>
-                </div>
-                <div className="bg-[#111] border border-white/10 rounded-xl p-5 flex flex-col justify-between">
-                  <span className="text-white/40 text-xs font-mono uppercase tracking-wider mb-2">First Player WR</span>
-                  <span className="text-3xl font-head font-bold text-[#F2A900] tracking-tight">{telemetry.first_vs_second.first}%</span>
-                </div>
-                <div className="bg-[#111] border border-white/10 rounded-xl p-5 flex flex-col justify-between">
-                  <span className="text-white/40 text-xs font-mono uppercase tracking-wider mb-2">Second Player WR</span>
-                  <span className="text-3xl font-head font-bold text-[#00BFFF] tracking-tight">{telemetry.first_vs_second.second}%</span>
-                </div>
-                <div className="bg-[#111] border border-white/10 rounded-xl p-5 flex flex-col justify-between">
-                  <span className="text-white/40 text-xs font-mono uppercase tracking-wider mb-2">Total Referrals</span>
-                  <span className="text-3xl font-head font-bold text-[#9B30FF] tracking-tight">{telemetry.referrals?.reduce((sum, r) => sum + r.count, 0) || 0}</span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Deck Win Rates */}
-                <section className="bg-[#111] border border-white/10 rounded-xl p-6 lg:col-span-2">
-                  <h2 className="text-sm font-mono text-white/50 uppercase tracking-wider mb-6 flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4" /> Deck Win Rates
-                  </h2>
-                  {telemetry.deck_win_rates?.length === 0 ? (
-                    <p className="text-white/40 text-sm">No matches played yet.</p>
-                  ) : (
-                    <div className="max-h-96 overflow-y-auto pr-2 custom-scrollbar">
-                      <table className="w-full text-left">
-                        <thead className="sticky top-0 bg-[#111] text-white/40 text-xs font-mono uppercase tracking-wider">
-                          <tr>
-                            <th className="py-3 font-normal">Deck Name</th>
-                            <th className="py-3 font-normal text-right">Total Games</th>
-                            <th className="py-3 font-normal text-right">Win Rate</th>
-                            <th className="py-3 font-normal w-1/3 pl-4">Performance</th>
-                          </tr>
-                        </thead>
-                        <tbody className="text-sm font-head">
-                          {telemetry.deck_win_rates.map((d, i) => (
-                            <tr key={i} className="border-t border-white/5 hover:bg-white/5 transition-colors">
-                              <td className="py-3 font-medium text-white/90">{d.deck}</td>
-                              <td className="py-3 text-white/60 text-right">{d.totalGames}</td>
-                              <td className="py-3 text-white/90 text-right">{d.winRate}%</td>
-                              <td className="py-3 pl-4">
-                                <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
-                                  <div className="h-full bg-gradient-to-r from-red-500 via-[#F2A900] to-[#22E07B]" style={{ width: `${d.winRate}%` }}></div>
-                                </div>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-                </section>
-
-                {/* Referral Sources */}
-                <section className="bg-[#111] border border-white/10 rounded-xl p-6">
-                  <h2 className="text-sm font-mono text-white/50 uppercase tracking-wider mb-6 flex items-center gap-2">
-                    <LinkIcon className="w-4 h-4" /> External Sources
-                  </h2>
-                  <div className="space-y-4">
-                    {telemetry.referrals?.map((r, i) => {
-                      const totalRefs = telemetry.referrals?.reduce((sum, ref) => sum + ref.count, 0) || 1;
-                      const pct = Math.round((r.count / totalRefs) * 100);
-                      return (
-                        <div key={i} className="flex flex-col gap-1.5">
-                          <div className="flex justify-between items-center text-sm font-head">
-                            <span className="text-white/80">{r.source}</span>
-                            <span className="text-white/50">{r.count} ({pct}%)</span>
-                          </div>
-                          <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
-                            <div className="h-full bg-white/30" style={{ width: `${pct}%` }}></div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                    {telemetry.referrals?.length === 0 && <p className="text-white/40 text-sm">No referral data.</p>}
-                  </div>
-                </section>
-
-                {/* Top User Referrals */}
-                <section className="bg-[#111] border border-white/10 rounded-xl p-6">
-                  <h2 className="text-sm font-mono text-white/50 uppercase tracking-wider mb-6 flex items-center gap-2">
-                    <Users className="w-4 h-4" /> Top Referrers
-                  </h2>
-                  <div className="space-y-4 max-h-[300px] overflow-y-auto custom-scrollbar pr-2">
-                    {telemetry.top_referrers?.map((r, i) => {
-                      const maxRefs = Math.max(...(telemetry.top_referrers?.map(x => x.count) || [1]));
-                      const pct = Math.round((r.count / maxRefs) * 100);
-                      return (
-                        <div key={i} className="flex flex-col gap-1.5">
-                          <div className="flex justify-between items-center text-sm font-head">
-                            <div className="flex items-center gap-3">
-                              <span className="text-white/30 font-mono w-4">{i + 1}.</span>
-                              <span className="text-white/80">{r.referrer}</span>
-                            </div>
-                            <span className="text-white/50">{r.count}</span>
-                          </div>
-                          <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden ml-7" style={{ width: 'calc(100% - 1.75rem)' }}>
-                            <div className="h-full bg-[#9B30FF]/60" style={{ width: `${pct}%` }}></div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                    {(!telemetry.top_referrers || telemetry.top_referrers.length === 0) && <p className="text-white/40 text-sm">No user referrals yet.</p>}
-                  </div>
-                </section>
-              </div>
-            </>
-          )}
-        </div>
+        <UnifiedTelemetry />
       )}
 
 

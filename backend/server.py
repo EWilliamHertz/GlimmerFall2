@@ -396,6 +396,8 @@ def run_startup_migrations():
                 created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             );
         """)
+        import tournaments as _tournaments
+        _tournaments.ensure_tournament_tables(cur)
 
 
 app = FastAPI(title="GlimmerFall TCG API")
@@ -3442,6 +3444,20 @@ PLAY.update({
     "run_migrations": run_startup_migrations,
 })
 _play.register(api, app, PLAY)  # mutates PLAY with ident/commit_state/etc.
+
+import tournaments as _tournaments
+_tournaments.register(api, {
+    "DB": DB,
+    "DBTx": DBTx,
+    "load_cards": load_cards,
+    "get_user_from_request": get_user_from_request,
+})
+
+import telemetry as _telemetry
+_telemetry.register(api, {
+    "DB": DB,
+    "get_user_from_request": get_user_from_request,
+})
 
 app.include_router(api)
 app.add_middleware(

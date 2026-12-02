@@ -334,7 +334,14 @@ export default function PlayHub({ onEnterMatch, onEnterLobby }) {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/tournaments"
+            data-testid="playhub-tournaments-link"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F2A900]/15 border border-[#F2A900]/35 text-xs font-head font-bold text-[#F2A900] hover:bg-[#F2A900]/25"
+          >
+            <Trophy className="w-4 h-4" /> Tournaments
+          </Link>
           <Link
             to="/learn"
             className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl glass text-xs font-head font-semibold text-white/80 hover:text-white hover:border-white/25"

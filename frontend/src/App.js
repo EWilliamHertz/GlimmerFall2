@@ -28,6 +28,8 @@ import Designer from "@/pages/Designer";
 import Results from "@/pages/Results";
 import PassCallback from "@/pages/PassCallback";
 import Redeem from "@/pages/Redeem";
+import Tournaments from "@/pages/Tournaments";
+import Telemetry from "@/pages/Telemetry";
 import GlimmerPassDrawer from "@/components/GlimmerPassDrawer";
 import { UniversePortalPage } from "@/components/UniverseNexus";
 import { AuthProvider } from "@/lib/auth";
@@ -105,6 +107,7 @@ function Shell() {
           <Route path="/cards" element={<Cards />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/decks" element={<DeckBuilder />} />
+          <Route path="/tournaments" element={<Tournaments />} />
           <Route path="/booster" element={<Booster />} />
           <Route path="/rules" element={<Rules />} />
           <Route path="/codex" element={<Codex />} />
@@ -115,6 +118,7 @@ function Shell() {
           <Route path="/print-all" element={<PrintPage />} />
           <Route path="/playtest" element={<PrintPage isPlaytest />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/telemetry" element={<Telemetry />} />
           <Route path="/stores" element={<Stores />} />
           <Route path="/support" element={<Support />} />
           <Route path="/retailer-flyer" element={<FlyerGenerator />} />

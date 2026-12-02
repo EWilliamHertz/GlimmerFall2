@@ -1,0 +1,23 @@
+{
+  "press_kit": {
+    "filename": "GlimmerFall_Press_Kit_OnePager.docx",
+    "url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/kits/GlimmerFall_Press_Kit_OnePager.docx",
+    "size_bytes": 113011,
+    "sha256": "af3abf85ba0e85f2db64278cf1414fbbf79bb8be1c9c7a1f4a48358aff9fe27b",
+    "uploaded_at": "2026-12-02T17:06:58+00:00"
+  },
+  "lgs_wholesale_kit": {
+    "filename": "GlimmerFall_LGS_Wholesale_Pitch_Kit.docx",
+    "url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/kits/GlimmerFall_LGS_Wholesale_Pitch_Kit.docx",
+    "size_bytes": 85068,
+    "sha256": "47dba355ca5a3346d7b307104fa9bac5cf367ce111fb82eddfefb924fdfa45d1",
+    "uploaded_at": "2026-12-02T17:06:59+00:00"
+  },
+  "kickstarter_blueprint": {
+    "filename": "GlimmerFall_Kickstarter_Campaign_Blueprint.docx",
+    "url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/kits/GlimmerFall_Kickstarter_Campaign_Blueprint.docx",
+    "size_bytes": 86667,
+    "sha256": "c2caec1c4a510d99543a31ca39820ce813875bcda1095ca509e40f8d917d1291",
+    "uploaded_at": "2026-12-02T17:07:00+00:00"
+  }
+}

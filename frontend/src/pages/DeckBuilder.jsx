@@ -1,12 +1,20 @@
 import React, { useEffect, useState, useCallback, useMemo } from "react";
 import { toast } from "sonner";
-import { Search, Plus, Trash2, Heart, Users, BookOpen, Download, ArrowLeft, Zap, Sword, MessageSquare, Send, Award, Clock, TrendingUp, Upload, Activity, Layers } from "lucide-react";
+import { Search, Plus, Trash2, Heart, Users, BookOpen, Download, ArrowLeft, Zap, Sword, MessageSquare, Send, Award, Clock, TrendingUp, Upload, Activity, Layers, Copy, Link2 } from "lucide-react";
 import { api } from "@/lib/api";
 import { HoverCard, HoverCardTrigger, HoverCardContent } from "@/components/ui/hover-card";
 import DeckEditor from "./DeckEditor";
 import CardTemplate from "@/components/CardTemplate";
 import { useAuth } from "@/lib/auth";
 import DeckAnalytics from "@/components/DeckAnalytics";
+import {
+  encodeDeckCode,
+  decodeDeckCode,
+  resolveDeckEntries,
+  buildDeckShareUrl,
+  extractDeckCodeFromSearch,
+  copyTextToClipboard,
+} from "@/lib/deckCode";
 
 const LEGACY_STORE_KEY = "glimmerfall_decks"; // for one-time migration
 
@@ -22,6 +30,8 @@ export default function DeckBuilder() {
   const [comments, setComments] = useState([]);
   const [newComment, setNewComment] = useState("");
   const [sort, setSort] = useState("upvotes"); // upvotes | newest | trending
+  const [importCodeInput, setImportCodeInput] = useState("");
+  const [handledUrlCode, setHandledUrlCode] = useState(false);
 
   const { user } = useAuth();
 
@@ -118,6 +128,23 @@ export default function DeckBuilder() {
     const params = new URLSearchParams(window.location.search);
     if (params.get("tab") === "precon") setActiveTab("precon");
   }, [view, refreshMyDecks, migrateLocalDecks]);
+
+  useEffect(() => {
+    if (handledUrlCode || cards.length === 0) return;
+    const urlCode = typeof window !== "undefined" ? extractDeckCodeFromSearch(window.location.search) : "";
+    if (urlCode) {
+      const decoded = decodeDeckCode(urlCode, cards);
+      if (decoded.cards.length > 0) {
+        setEditorInitialDeck({
+          name: "Shared Deck",
+          cards: decoded.cards.map(({ card, count }) => ({ id: card.id, name: card.name, count })),
+        });
+        setView("editor");
+        toast.success(`Loaded ${decoded.totalCards} cards from shared deck link!`);
+      }
+      setHandledUrlCode(true);
+    }
+  }, [cards, handledUrlCode]);
 
   useEffect(() => {
     if (view !== "hub") return;
@@ -221,6 +248,45 @@ export default function DeckBuilder() {
     }
   };
 
+  const getDeckCodeForDeck = (deckObj) => {
+    const entries = resolveDeckEntries(deckObj, cards);
+    if (entries.length > 0) return encodeDeckCode(entries, { portable: true });
+    return encodeDeckCode(deckObj?.cards || [], { portable: true });
+  };
+
+  const handleCopyDeckCode = async (deckObj) => {
+    const code = getDeckCodeForDeck(deckObj);
+    if (!code) return toast.error("Could not generate deck code (cards not loaded yet).");
+    const ok = await copyTextToClipboard(code);
+    if (ok) toast.success(`Copied deck code for "${deckObj.deck_name || deckObj.name}"!`);
+    else toast.info(code);
+  };
+
+  const handleCopyDeckLink = async (deckObj) => {
+    const code = getDeckCodeForDeck(deckObj);
+    if (!code) return toast.error("Could not generate share link.");
+    const url = buildDeckShareUrl(code, "/decks");
+    const ok = await copyTextToClipboard(url);
+    if (ok) toast.success("Shareable deck link copied!");
+    else toast.info(url);
+  };
+
+  const handleImportFromCode = (e) => {
+    e.preventDefault();
+    if (!importCodeInput.trim()) return toast.error("Paste a deck code or share link.");
+    const decoded = decodeDeckCode(importCodeInput, cards);
+    if (decoded.cards.length === 0) {
+      return toast.error(decoded.errors[0] || "Invalid deck code.");
+    }
+    setEditorInitialDeck({
+      name: "Imported Deck",
+      cards: decoded.cards.map(({ card, count }) => ({ id: card.id, name: card.name, count })),
+    });
+    setImportCodeInput("");
+    setView("editor");
+    toast.success(`Imported ${decoded.totalCards} cards into Deck Editor!`);
+  };
+
   if (view === "editor") {
     return <DeckEditor onExit={() => setView("hub")} initialDeck={editorInitialDeck} />;
   }
@@ -228,7 +294,7 @@ export default function DeckBuilder() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10" data-testid="deck-hub-page">
       {/* Landing Header */}
-      <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-12">
+      <div className="text-center max-w-4xl mx-auto mb-6 sm:mb-8">
         <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#00BFFF] to-[#F2A900] drop-shadow-[0_0_20px_rgba(242,169,0,0.4)] mb-3 sm:mb-5 uppercase tracking-wider">
           The Deck Hub
         </h1>
@@ -236,6 +302,28 @@ export default function DeckBuilder() {
           Browse official theme decks, study community brews, and forge your own 40-card battle lists.
         </p>
       </div>
+
+      {/* Quick Import by Deck Code */}
+      <form
+        onSubmit={handleImportFromCode}
+        className="max-w-2xl mx-auto mb-6 sm:mb-8 glass rounded-2xl p-2.5 sm:p-3 border border-white/10 flex flex-col sm:flex-row gap-2"
+      >
+        <input
+          type="text"
+          value={importCodeInput}
+          onChange={(e) => setImportCodeInput(e.target.value)}
+          data-testid="hub-import-code-input"
+          placeholder="Paste a GF1: deck code or share URL to open in Deck Editor…"
+          className="flex-1 min-w-0 bg-black/40 border border-white/10 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white outline-none focus:border-[#00BFFF]/60 font-head"
+        />
+        <button
+          type="submit"
+          data-testid="hub-import-code-btn"
+          className="px-4 py-2 rounded-xl bg-[#22E07B]/20 border border-[#22E07B]/40 text-[#22E07B] hover:bg-[#22E07B]/30 font-head font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shrink-0"
+        >
+          <Upload className="w-4 h-4" /> Import Deck Code
+        </button>
+      </form>
 
       {/* Mobile-First Segmented Tabs */}
       <div className="grid grid-cols-3 sm:flex sm:justify-center gap-2 sm:gap-4 mb-6 sm:mb-8 border-b border-white/10 pb-4">
@@ -286,12 +374,26 @@ export default function DeckBuilder() {
                   {deck.likes_count || 0}
                 </button>
               </div>
-              <div className="flex gap-3 mt-6 relative z-10">
+              <div className="flex gap-2 mt-6 relative z-10">
                 <button onClick={() => setViewDeck(deck)} className="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 font-head text-sm transition-colors border border-white/10 hover:border-white/20">
                   View List
                 </button>
                 <button onClick={() => importDeck(deck)} className="flex-1 py-2 rounded-xl bg-[#00BFFF]/20 text-[#00BFFF] hover:bg-[#00BFFF]/40 font-head text-sm transition-colors flex items-center justify-center gap-2">
                   <Download className="w-4 h-4" /> Import
+                </button>
+                <button
+                  onClick={() => handleCopyDeckCode(deck)}
+                  title="Copy Deck Code"
+                  className="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-white/80 transition-colors"
+                >
+                  <Copy className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => handleCopyDeckLink(deck)}
+                  title="Copy Share Link"
+                  className="px-2.5 py-2 rounded-xl bg-[#9B30FF]/20 hover:bg-[#9B30FF]/35 text-[#C77DFF] transition-colors"
+                >
+                  <Link2 className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -347,12 +449,26 @@ export default function DeckBuilder() {
                 </button>
               </div>
               
-              <div className="flex gap-3 mt-6">
+              <div className="flex gap-2 mt-6">
                 <button onClick={() => setViewDeck(deck)} className="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 font-head text-sm transition-colors border border-white/10 hover:border-white/20">
                   View List
                 </button>
                 <button onClick={() => importDeck(deck)} className="flex-1 py-2 rounded-xl bg-[#00BFFF]/20 text-[#00BFFF] hover:bg-[#00BFFF]/40 font-head text-sm transition-colors flex items-center justify-center gap-2">
                   <Download className="w-4 h-4" /> Import
+                </button>
+                <button
+                  onClick={() => handleCopyDeckCode(deck)}
+                  title="Copy Deck Code"
+                  className="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-white/80 transition-colors"
+                >
+                  <Copy className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => handleCopyDeckLink(deck)}
+                  title="Copy Share Link"
+                  className="px-2.5 py-2 rounded-xl bg-[#9B30FF]/20 hover:bg-[#9B30FF]/35 text-[#C77DFF] transition-colors"
+                >
+                  <Link2 className="w-4 h-4" />
                 </button>
                 {user && user.nickname === deck.username && (
                   <button onClick={() => deleteCommunityDeck(deck.id)} className="px-3 py-2 rounded-xl bg-red-500/20 text-red-500 hover:bg-red-500/40 font-head transition-colors" title="Delete Deck">
@@ -407,6 +523,20 @@ export default function DeckBuilder() {
                   </button>
                   <button onClick={() => { setEditorInitialDeck(deck); setView("editor"); }} className="flex-1 py-2 rounded-xl bg-[#F2A900]/20 text-[#F2A900] hover:bg-[#F2A900]/40 font-head text-sm transition-colors flex items-center justify-center gap-2">
                     Edit
+                  </button>
+                  <button
+                    onClick={() => handleCopyDeckCode(deck)}
+                    title="Copy Deck Code"
+                    className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-white/80 font-head text-xs transition-colors"
+                  >
+                    <Copy className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => handleCopyDeckLink(deck)}
+                    title="Copy Share Link"
+                    className="px-3 py-2 rounded-xl bg-[#9B30FF]/20 hover:bg-[#9B30FF]/35 text-[#C77DFF] font-head text-xs transition-colors"
+                  >
+                    <Link2 className="w-4 h-4" />
                   </button>
                   {deck.server && user && (
                     deck.is_public ? (
@@ -601,7 +731,7 @@ export default function DeckBuilder() {
               </div>
             </div>
 
-            <div className="p-4 sm:p-5 border-t border-white/10 bg-black/40 flex gap-3 shrink-0">
+            <div className="p-4 sm:p-5 border-t border-white/10 bg-black/40 flex flex-wrap gap-2.5 shrink-0">
               {viewDeck.username && (
                 <button
                   onClick={() => {
@@ -613,6 +743,20 @@ export default function DeckBuilder() {
                   <Download className="w-4 h-4" /> Import Deck
                 </button>
               )}
+              <button
+                onClick={() => handleCopyDeckCode(viewDeck)}
+                data-testid="modal-copy-deck-code"
+                className="px-4 py-2.5 rounded-2xl bg-[#F2A900]/20 text-[#F2A900] hover:bg-[#F2A900]/30 font-bold font-head text-sm inline-flex items-center gap-2"
+              >
+                <Copy className="w-4 h-4" /> Copy Deck Code
+              </button>
+              <button
+                onClick={() => handleCopyDeckLink(viewDeck)}
+                data-testid="modal-copy-deck-link"
+                className="px-4 py-2.5 rounded-2xl bg-[#9B30FF]/20 text-[#C77DFF] hover:bg-[#9B30FF]/30 font-bold font-head text-sm inline-flex items-center gap-2"
+              >
+                <Link2 className="w-4 h-4" /> Copy Share Link
+              </button>
               <button
                 onClick={() => setViewDeck(null)}
                 className="flex-1 sm:flex-initial sm:ml-auto px-6 py-2.5 rounded-2xl glass text-white font-bold font-head text-sm"

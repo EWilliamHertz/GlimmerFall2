@@ -84,9 +84,41 @@ export default function Stores() {
           </form>
         </section>
 
-        <section className="glass p-8 rounded-3xl h-fit border border-white/10">
+        <section data-testid="retailer-resources" className="glass p-8 rounded-3xl h-fit border border-white/10">
           <h2 className="font-display text-2xl font-bold text-white mb-6">Retailer Resources</h2>
           <div className="space-y-4">
+            <a
+              data-testid="stores-download-wholesale-kit"
+              href="https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/kits/GlimmerFall_LGS_Wholesale_Pitch_Kit.docx"
+              target="_blank"
+              rel="noreferrer"
+              download="GlimmerFall_LGS_Wholesale_Pitch_Kit.docx"
+              className="flex items-center gap-3 p-4 bg-white/5 hover:bg-white/10 rounded-xl transition-colors border border-[#00BFFF]/30"
+            >
+              <div className="bg-[#00BFFF]/20 p-2 rounded-lg text-[#00BFFF]">
+                <Download className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="font-semibold text-white text-sm">LGS Wholesale Pitch Kit (.docx)</div>
+                <div className="text-xs text-white/50">Pricing, SKUs, Collation &amp; OP Perks</div>
+              </div>
+            </a>
+            <a
+              data-testid="stores-download-press-kit"
+              href="https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/kits/GlimmerFall_Press_Kit_OnePager.docx"
+              target="_blank"
+              rel="noreferrer"
+              download="GlimmerFall_Press_Kit_OnePager.docx"
+              className="flex items-center gap-3 p-4 bg-white/5 hover:bg-white/10 rounded-xl transition-colors border border-[#F2A900]/30"
+            >
+              <div className="bg-[#F2A900]/20 p-2 rounded-lg text-[#F2A900]">
+                <Download className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="font-semibold text-white text-sm">Press Kit One-Pager (.docx)</div>
+                <div className="text-xs text-white/50">6-World Overview &amp; AWK Fact Sheet</div>
+              </div>
+            </a>
             <Link to="/retailer-flyer?type=marketing" className="flex items-center gap-3 p-4 bg-white/5 hover:bg-white/10 rounded-xl transition-colors border border-white/10">
               <div className="bg-[#9932CC]/20 p-2 rounded-lg text-[#9932CC]">
                 <Download className="w-5 h-5" />

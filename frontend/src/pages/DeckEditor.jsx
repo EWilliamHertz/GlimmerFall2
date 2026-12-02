@@ -21,11 +21,22 @@ import {
   Layers,
   X,
   ArrowLeft,
+  Link2,
+  Copy,
+  Check,
 } from "lucide-react";
 import { HoverCard, HoverCardTrigger, HoverCardContent } from "@/components/ui/hover-card";
 import { api } from "@/lib/api";
 import { FACTIONS, factionCfg } from "@/lib/factions";
 import { useAuth } from "@/lib/auth";
+import {
+  encodeDeckCode,
+  decodeDeckCode,
+  entriesToDeckMap,
+  buildDeckShareUrl,
+  extractDeckCodeFromSearch,
+  copyTextToClipboard,
+} from "@/lib/deckCode";
 import CardTemplate from "@/components/CardTemplate";
 import DeckAnalytics from "@/components/DeckAnalytics";
 
@@ -98,6 +109,9 @@ export default function DeckEditor({ initialDeck, onExit }) {
   const [starters, setStarters] = useState([]);
   const [hasLoadedInitial, setHasLoadedInitial] = useState(false);
   const [publishing, setPublishing] = useState(false);
+  const [showImportPanel, setShowImportPanel] = useState(false);
+  const [importCodeInput, setImportCodeInput] = useState("");
+  const [copiedKind, setCopiedKind] = useState(null);
   const { user } = useAuth();
 
   useEffect(() => {
@@ -138,14 +152,26 @@ export default function DeckEditor({ initialDeck, onExit }) {
   }, [user]);
 
   useEffect(() => {
-    if (initialDeck && initialDeck.cards && cards.length > 0 && !hasLoadedInitial) {
+    if (cards.length === 0 || hasLoadedInitial) return;
+    if (initialDeck && initialDeck.cards) {
       const nd = {};
       initialDeck.cards.forEach((e) => {
         const card = cards.find((c) => c.id === e.id || c.name === e.name || c.name === e.id);
         if (card) nd[card.id] = { card, count: e.count };
       });
       setDeck(nd);
-      setDeckName(initialDeck.name);
+      setDeckName(initialDeck.name || "Shared Deck");
+      setHasLoadedInitial(true);
+      return;
+    }
+    const urlCode = typeof window !== "undefined" ? extractDeckCodeFromSearch(window.location.search) : "";
+    if (urlCode) {
+      const decoded = decodeDeckCode(urlCode, cards);
+      if (decoded.cards.length > 0) {
+        setDeck(entriesToDeckMap(decoded.cards));
+        setDeckName("Shared Deck");
+        toast.success(`Imported ${decoded.totalCards} cards from share link!`);
+      }
       setHasLoadedInitial(true);
     }
   }, [cards, initialDeck, hasLoadedInitial]);
@@ -194,31 +220,48 @@ export default function DeckEditor({ initialDeck, onExit }) {
     });
   };
 
-  const generateDeckCode = () => {
+  const generateDeckCode = async () => {
     if (total === 0) return toast.error("Deck is empty.");
-    const payload = Object.values(deck)
-      .map(({ card, count }) => `${card.id}:${count}`)
-      .join(",");
-    navigator.clipboard.writeText(btoa(payload));
-    toast.success("Deck code copied to clipboard!");
+    const code = encodeDeckCode(Object.values(deck), { portable: true });
+    if (!code) return toast.error("Could not generate deck code.");
+    const ok = await copyTextToClipboard(code);
+    if (ok) {
+      setCopiedKind("code");
+      setTimeout(() => setCopiedKind(null), 2000);
+      toast.success("Deck code copied to clipboard!");
+    } else {
+      toast.info(`Deck code: ${code}`);
+    }
   };
 
-  const importDeckCode = () => {
-    const code = prompt("Enter deck code:");
-    if (!code) return;
-    try {
-      const payload = atob(code);
-      const parts = payload.split(",");
-      const nd = {};
-      parts.forEach((p) => {
-        const [id, count] = p.split(":");
-        const card = cards.find((c) => String(c.id) === String(id));
-        if (card) nd[card.id] = { card, count: Math.min(COPY_MAX, Number(count) || 1) };
-      });
-      setDeck(nd);
-      toast.success("Deck imported!");
-    } catch {
-      toast.error("Invalid deck code.");
+  const copyShareLink = async () => {
+    if (total === 0) return toast.error("Deck is empty.");
+    const code = encodeDeckCode(Object.values(deck), { portable: true });
+    const url = buildDeckShareUrl(code, "/decks");
+    const ok = await copyTextToClipboard(url);
+    if (ok) {
+      setCopiedKind("link");
+      setTimeout(() => setCopiedKind(null), 2000);
+      toast.success("Shareable deck link copied!");
+    } else {
+      toast.info(url);
+    }
+  };
+
+  const importDeckCode = (rawOverride) => {
+    const code = typeof rawOverride === "string" ? rawOverride : importCodeInput;
+    if (!code || !code.trim()) return toast.error("Paste a deck code or share link first.");
+    const decoded = decodeDeckCode(code, cards);
+    if (decoded.cards.length === 0) {
+      return toast.error(decoded.errors[0] || "Invalid deck code.");
+    }
+    setDeck(entriesToDeckMap(decoded.cards));
+    setImportCodeInput("");
+    setShowImportPanel(false);
+    if (decoded.errors.length > 0) {
+      toast.warning(`Imported ${decoded.totalCards} cards (${decoded.errors[0]})`);
+    } else {
+      toast.success(`Imported ${decoded.totalCards} cards!`);
     }
   };
 
@@ -391,18 +434,34 @@ export default function DeckEditor({ initialDeck, onExit }) {
             <Users className="w-4 h-4" /> Publish
           </button>
           <button
+            type="button"
             onClick={generateDeckCode}
+            data-testid="copy-deck-code-btn"
             title="Copy Deck Code"
-            className="p-2.5 rounded-xl bg-[#00BFFF]/20 text-[#7FDBFF] hover:bg-[#00BFFF]/30"
+            className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#00BFFF]/20 text-[#7FDBFF] hover:bg-[#00BFFF]/30 font-head text-xs font-bold"
           >
-            <Share2 className="w-4 h-4" />
+            {copiedKind === "code" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+            Copy Code
           </button>
           <button
-            onClick={importDeckCode}
+            type="button"
+            onClick={copyShareLink}
+            data-testid="copy-deck-link-btn"
+            title="Copy Share Link"
+            className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#9B30FF]/20 text-[#C77DFF] hover:bg-[#9B30FF]/30 font-head text-xs font-bold"
+          >
+            {copiedKind === "link" ? <Check className="w-4 h-4" /> : <Link2 className="w-4 h-4" />}
+            Share Link
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowImportPanel((v) => !v)}
+            data-testid="deck-import-toggle"
             title="Import Deck Code"
-            className="p-2.5 rounded-xl bg-[#22E07B]/20 text-[#22E07B] hover:bg-[#22E07B]/30"
+            className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#22E07B]/20 text-[#22E07B] hover:bg-[#22E07B]/30 font-head text-xs font-bold"
           >
             <Upload className="w-4 h-4" />
+            Import
           </button>
           <button
             onClick={() => printProxy(null)}
@@ -423,6 +482,32 @@ export default function DeckEditor({ initialDeck, onExit }) {
             <Trash2 className="w-4 h-4" />
           </button>
         </div>
+
+        {showImportPanel && (
+          <div className="mt-3 p-3 rounded-xl bg-black/40 border border-[#22E07B]/30 space-y-2">
+            <label className="block text-[11px] font-head uppercase tracking-wider text-white/60 font-bold">
+              Paste Deck Code or Share Link
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={importCodeInput}
+                onChange={(e) => setImportCodeInput(e.target.value)}
+                data-testid="deck-import-input"
+                placeholder="GF1:... or ?code=..."
+                className="flex-1 min-w-0 bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#22E07B]"
+              />
+              <button
+                type="button"
+                onClick={() => importDeckCode()}
+                data-testid="deck-import-submit"
+                className="px-3.5 py-2 rounded-xl bg-[#22E07B] text-black font-head font-bold text-xs hover:opacity-90 shrink-0"
+              >
+                Load
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Deck List */}
