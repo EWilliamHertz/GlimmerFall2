@@ -2,6 +2,49 @@ export const CARDBACK = "/frames/cardback.webp";
 export const FALLBACK_CARDBACK =
   "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/static/baked_cardback-8Bh4M95RMoY2TSNhQzGI5YH3XZOsb0.png";
 
+export const SOLARI_SLEEVE_SVG = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 336">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2b1708"/>
+        <stop offset="50%" stop-color="#451a03"/>
+        <stop offset="100%" stop-color="#1c0f06"/>
+      </linearGradient>
+      <radialGradient id="sun" cx="50%" cy="50%" r="48%">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="55%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="240" height="336" rx="18" fill="url(#bg)"/>
+    <rect x="10" y="10" width="220" height="316" rx="13" fill="none" stroke="#facc15" stroke-width="3"/>
+    <rect x="18" y="18" width="204" height="300" rx="9" fill="none" stroke="#fde68a" stroke-opacity="0.45" stroke-width="1.5"/>
+    <circle cx="120" cy="168" r="78" fill="url(#sun)"/>
+    <polygon points="120,76 134,144 202,168 134,192 120,260 106,192 38,168 106,144" fill="#fef08a" stroke="#b45309" stroke-width="2"/>
+    <circle cx="120" cy="168" r="26" fill="#f59e0b" stroke="#fef9c3" stroke-width="3"/>
+    <text x="120" y="302" text-anchor="middle" fill="#fde68a" font-family="serif" font-weight="bold" font-size="13" letter-spacing="3">SOLARI DAWN</text>
+  </svg>`
+)}`;
+
+export const CARD_SLEEVES = {
+  default: {
+    id: "default",
+    name: "Classic GlimmerFall",
+    image: CARDBACK,
+    description: "Standard tournament card back.",
+  },
+  solari_sunburst: {
+    id: "solari_sunburst",
+    name: "Solari Card Sleeve",
+    image: SOLARI_SLEEVE_SVG,
+    description: "Unlocked via Glimmer Pass: Read Manga Chapter 1 on www.manga.glimmerfall.online.",
+  },
+};
+
+export function getCardBackForSleeve(sleeveId) {
+  return CARD_SLEEVES[sleeveId]?.image || CARDBACK;
+}
+
 export const LOGO = "/glimmerfall-logo-256.png";
 export const LOGO_FULL = "/glimmerfall-logo.png";
 

@@ -358,6 +358,9 @@ def run_startup_migrations():
     from migrations.remodel_2026_11 import run_statements
     with DBTx() as cur:
         run_statements(cur)
+        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS glimmer_pass_id TEXT;")
+        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS unlocked_sleeves JSONB NOT NULL DEFAULT '[\"default\"]'::jsonb;")
+        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS equipped_sleeve TEXT NOT NULL DEFAULT 'default';")
 
 
 app = FastAPI(title="GlimmerFall TCG API")
@@ -1320,6 +1323,9 @@ def login(req: LoginReq):
             "bookings": u["bookings"],
             "badges": u.get("badges") or [],
             "status": u.get("status") or "active",
+            "glimmer_pass_id": u.get("glimmer_pass_id"),
+            "unlocked_sleeves": u.get("unlocked_sleeves") or ["default"],
+            "equipped_sleeve": u.get("equipped_sleeve") or "default",
             "matchmaking": {"mmr": u["mmr"], "rank": u["rank"]}
         }
     }
@@ -1357,6 +1363,9 @@ def get_me(request: Request):
         "badges": db_u.get("badges") or [],
         "status": db_u.get("status") or "active",
         "tutorial_done": bool(db_u.get("tutorial_done")),
+        "glimmer_pass_id": db_u.get("glimmer_pass_id"),
+        "unlocked_sleeves": db_u.get("unlocked_sleeves") or ["default"],
+        "equipped_sleeve": db_u.get("equipped_sleeve") or "default",
         "matchmaking": {
             "mmr": user_mmr,
             "rank": db_u.get("rank") or tier_info["name"],
@@ -1513,6 +1522,119 @@ def update_avatar(req: AvatarReq, request: Request):
     with DB() as cur:
         cur.execute("UPDATE users SET avatar=%s WHERE id=%s", (req.avatar_url, user["id"]))
     return {"ok": True, "avatar": req.avatar_url}
+
+
+class PassExchangeReq(BaseModel):
+    code: str
+
+
+class PassSleeveReq(BaseModel):
+    sleeve_id: str
+
+
+@api.get("/pass/me")
+def get_glimmer_pass_me(request: Request):
+    user = get_user_from_request(request)
+    if not user:
+        raise HTTPException(401, "Not logged in")
+    with DB() as cur:
+        cur.execute(
+            "SELECT id, nickname, glimmer_pass_id, unlocked_sleeves, equipped_sleeve, wins, ai_wins FROM users WHERE id=%s",
+            (user["id"],),
+        )
+        db_u = cur.fetchone()
+    if not db_u:
+        raise HTTPException(404, "User not found")
+
+    unlocked = list(db_u.get("unlocked_sleeves") or ["default"])
+    if "default" not in unlocked:
+        unlocked.insert(0, "default")
+    equipped = db_u.get("equipped_sleeve") or "default"
+    pass_id = db_u.get("glimmer_pass_id")
+    remote_pass = None
+
+    if pass_id:
+        from glimmer_pass import fetch_server_profile
+        res = fetch_server_profile(str(pass_id))
+        if res.get("ok") and res.get("pass"):
+            remote_pass = res["pass"]
+            remote_sleeves = remote_pass.get("unlockedSleeves") or []
+            merged = list(dict.fromkeys(unlocked + [s for s in remote_sleeves if s in ("default", "solari_sunburst")]))
+            if merged != unlocked:
+                unlocked = merged
+                with DB() as cur:
+                    cur.execute("UPDATE users SET unlocked_sleeves=%s WHERE id=%s", (Json(unlocked), db_u["id"]))
+
+    return {
+        "ok": True,
+        "linked": bool(pass_id),
+        "glimmer_pass_id": pass_id,
+        "unlocked_sleeves": unlocked,
+        "equipped_sleeve": equipped,
+        "pass": remote_pass,
+    }
+
+
+@api.post("/pass/exchange")
+def exchange_glimmer_pass_code(req: PassExchangeReq, request: Request):
+    from glimmer_pass import verify_handoff_code
+    user = get_user_from_request(request)
+    if not user:
+        raise HTTPException(401, "Please sign in to www.glimmerfalltcg.com first before linking Glimmer Pass.")
+
+    with DB() as cur:
+        cur.execute("SELECT id, nickname, wins, ai_wins, unlocked_sleeves, equipped_sleeve FROM users WHERE id=%s", (user["id"],))
+        db_u = cur.fetchone()
+    if not db_u:
+        raise HTTPException(404, "User not found")
+
+    total_wins = int(db_u.get("wins") or 0) + int(db_u.get("ai_wins") or 0)
+    res = verify_handoff_code(req.code, db_u["id"], db_u["nickname"], total_wins)
+    if not res.get("ok") or not res.get("pass"):
+        raise HTTPException(400, res.get("error") or "Failed to verify Glimmer Pass handoff code.")
+
+    remote_pass = res["pass"]
+    pass_id = str(remote_pass["accountId"])
+    unlocked = list(db_u.get("unlocked_sleeves") or ["default"])
+    for s in remote_pass.get("unlockedSleeves") or []:
+        if s in ("default", "solari_sunburst") and s not in unlocked:
+            unlocked.append(s)
+
+    with DB() as cur:
+        cur.execute(
+            "UPDATE users SET glimmer_pass_id=%s, unlocked_sleeves=%s WHERE id=%s",
+            (pass_id, Json(unlocked), db_u["id"]),
+        )
+
+    return {
+        "ok": True,
+        "linked": True,
+        "glimmer_pass_id": pass_id,
+        "unlocked_sleeves": unlocked,
+        "equipped_sleeve": db_u.get("equipped_sleeve") or "default",
+        "pass": remote_pass,
+    }
+
+
+@api.post("/pass/sleeve")
+def equip_card_sleeve(req: PassSleeveReq, request: Request):
+    from glimmer_pass import VALID_SLEEVES
+    user = get_user_from_request(request)
+    if not user:
+        raise HTTPException(401, "Not logged in")
+    sleeve_id = (req.sleeve_id or "").strip()
+    if sleeve_id not in VALID_SLEEVES:
+        raise HTTPException(400, f"Invalid sleeve_id: {sleeve_id}")
+
+    with DB() as cur:
+        cur.execute("SELECT unlocked_sleeves FROM users WHERE id=%s", (user["id"],))
+        row = cur.fetchone()
+        unlocked = list((row or {}).get("unlocked_sleeves") or ["default"])
+        if sleeve_id != "default" and sleeve_id not in unlocked:
+            raise HTTPException(403, "Complete Read Manga Chapter 1 on www.manga.glimmerfall.online to unlock the Solari Card Sleeve.")
+        cur.execute("UPDATE users SET equipped_sleeve=%s WHERE id=%s", (sleeve_id, user["id"]))
+
+    return {"ok": True, "equipped_sleeve": sleeve_id, "unlocked_sleeves": unlocked}
 
 # ----- SOCIAL & META FEATURES -----
 

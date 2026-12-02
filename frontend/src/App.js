@@ -26,6 +26,8 @@ import UpcomingCards from "@/pages/UpcomingCards";
 import DesignerReference from "@/pages/DesignerReference";
 import Designer from "@/pages/Designer";
 import Results from "@/pages/Results";
+import PassCallback from "@/pages/PassCallback";
+import GlimmerPassDrawer from "@/components/GlimmerPassDrawer";
 import { UniversePortalPage } from "@/components/UniverseNexus";
 import { AuthProvider } from "@/lib/auth";
 import { Analytics } from "@vercel/analytics/react";
@@ -120,8 +122,10 @@ function Shell() {
           <Route path="/designer-reference" element={<DesignerReference />} />
           <Route path="/designer" element={<Designer />} />
           <Route path="/results" element={<Results />} />
+          <Route path="/pass-callback" element={<PassCallback />} />
         </Routes>
       </main>
+      {!isPrint && <GlimmerPassDrawer />}
       {!hideFooter && <Footer />}
       <Toaster theme="dark" position="top-center" richColors />
     </div>

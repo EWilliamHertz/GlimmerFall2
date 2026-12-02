@@ -331,16 +331,36 @@ def register(api, app, deps):
             return
         w = state.get("winner")
         p1, p2 = m["player1"], m["player2"]
+        winner_nick = None
         if state.get("isAI"):
             if w == 1:
                 cur.execute("UPDATE users SET ai_wins = COALESCE(ai_wins,0)+1 WHERE nickname=%s", (p1,))
+                winner_nick = p1
             elif w == 2:
                 cur.execute("UPDATE users SET ai_losses = COALESCE(ai_losses,0)+1 WHERE nickname=%s", (p1,))
+            if winner_nick:
+                try:
+                    cur.execute("SELECT glimmer_pass_id FROM users WHERE nickname=%s LIMIT 1", (winner_nick,))
+                    row = cur.fetchone()
+                    if row and row.get("glimmer_pass_id"):
+                        from glimmer_pass import notify_arena_win_async
+                        notify_arena_win_async(row["glimmer_pass_id"], m["id"])
+                except Exception:
+                    pass
             return
         if w in (1, 2) and p1 and p2:
             winner, loser = (p1, p2) if w == 1 else (p2, p1)
+            winner_nick = winner
             cur.execute("UPDATE users SET wins = COALESCE(wins,0)+1 WHERE nickname=%s", (winner,))
             cur.execute("UPDATE users SET losses = COALESCE(losses,0)+1 WHERE nickname=%s", (loser,))
+            try:
+                cur.execute("SELECT glimmer_pass_id FROM users WHERE nickname=%s LIMIT 1", (winner_nick,))
+                row = cur.fetchone()
+                if row and row.get("glimmer_pass_id"):
+                    from glimmer_pass import notify_arena_win_async
+                    notify_arena_win_async(row["glimmer_pass_id"], m["id"])
+            except Exception:
+                pass
         # Update private lobby series score if linked
         lcode = m.get("lobby_code")
         if lcode and w in (1, 2):
