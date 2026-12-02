@@ -29,6 +29,7 @@ const NAV_GROUPS = [
       { to: "/sandbox", label: "Interactive Tutorial", id: "sandbox" },
       { to: "/decks", label: "Deck Hub & Builder", id: "decks" },
       { to: "/booster", label: "Booster Simulator", id: "booster" },
+      { to: "/redeem", label: "Redeem Physical Code", id: "redeem" },
       { to: "/playtest", label: "Print & Playtest", id: "playtest" },
     ],
   },

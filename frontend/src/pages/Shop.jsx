@@ -3,6 +3,7 @@ import { api } from "@/lib/api";
 import { ShoppingCart, Plus, Minus, X, Globe, Truck, ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import CollectorWaitlistBanner from "@/components/CollectorWaitlistBanner";
 import { toast } from "sonner";
 
 const CURRENCIES = {
@@ -283,6 +284,9 @@ export default function Shop() {
           </Dialog>
         </div>
       </div>
+
+      {/* First Edition 300-Box Pre-Order / Collector Waitlist Banner */}
+      <CollectorWaitlistBanner source="shop" />
 
       {/* Trust & Shipping Highlights Banner */}
       <div className="grid sm:grid-cols-3 gap-4 mb-10">

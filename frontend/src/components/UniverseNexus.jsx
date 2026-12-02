@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import CollectorWaitlistBanner from "@/components/CollectorWaitlistBanner";
 import {
   Sparkles,
   ExternalLink,
@@ -274,15 +275,21 @@ export const TWIN_CHEVRON_CSS = `
     transform: rotate(0deg);
   }
   .gfp-world-card:hover .gfp-art-img,
-  .gfp-world-card:focus-visible .gfp-art-img {
+  .gfp-world-card:focus-visible .gfp-art-img,
+  .group:hover .gfp-art-img,
+  .gfp-art-box:hover .gfp-art-img {
     transform: scale(1.04) rotate(0deg);
   }
   .gfp-world-card:hover .gfp-art-base,
-  .gfp-world-card:focus-visible .gfp-art-base {
+  .gfp-world-card:focus-visible .gfp-art-base,
+  .group:hover .gfp-art-base,
+  .gfp-art-box:hover .gfp-art-base {
     opacity: 0;
   }
   .gfp-world-card:hover .gfp-art-hover,
-  .gfp-world-card:focus-visible .gfp-art-hover {
+  .gfp-world-card:focus-visible .gfp-art-hover,
+  .group:hover .gfp-art-hover,
+  .gfp-art-box:hover .gfp-art-hover {
     opacity: 1;
     transform: scale(1.03) rotate(0deg);
   }
@@ -1051,6 +1058,7 @@ export function UniversePortalPage({ onEnterApp } = {}) {
                     })}
                   </div>
                 </div>
+                <CollectorWaitlistBanner source="splash" compact />
               </div>
             </motion.div>
           ) : (

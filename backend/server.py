@@ -361,6 +361,41 @@ def run_startup_migrations():
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS glimmer_pass_id TEXT;")
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS unlocked_sleeves JSONB NOT NULL DEFAULT '[\"default\"]'::jsonb;")
         cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS equipped_sleeve TEXT NOT NULL DEFAULT 'default';")
+        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS digital_packs INTEGER NOT NULL DEFAULT 0;")
+        cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS unlocked_cosmetics JSONB NOT NULL DEFAULT '[]'::jsonb;")
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS redemption_batches (
+                batch_id TEXT PRIMARY KEY,
+                product_type TEXT NOT NULL,
+                label TEXT NOT NULL,
+                quantity INTEGER NOT NULL,
+                rewards JSONB NOT NULL DEFAULT '{}'::jsonb,
+                created_by TEXT,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            );
+        """)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS redemption_codes (
+                code_hash TEXT PRIMARY KEY,
+                code_prefix TEXT NOT NULL,
+                batch_id TEXT NOT NULL REFERENCES redemption_batches(batch_id) ON DELETE CASCADE,
+                product_type TEXT NOT NULL,
+                rewards JSONB NOT NULL DEFAULT '{}'::jsonb,
+                redeemed_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+                redeemed_at TIMESTAMPTZ,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            );
+        """)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS collector_waitlist (
+                id SERIAL PRIMARY KEY,
+                email TEXT NOT NULL UNIQUE,
+                interest_tier TEXT NOT NULL DEFAULT 'founder_box',
+                quantity INTEGER NOT NULL DEFAULT 1,
+                source TEXT NOT NULL DEFAULT 'shop',
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            );
+        """)
 
 
 app = FastAPI(title="GlimmerFall TCG API")
@@ -1366,6 +1401,8 @@ def get_me(request: Request):
         "glimmer_pass_id": db_u.get("glimmer_pass_id"),
         "unlocked_sleeves": db_u.get("unlocked_sleeves") or ["default"],
         "equipped_sleeve": db_u.get("equipped_sleeve") or "default",
+        "digital_packs": int(db_u.get("digital_packs") or 0),
+        "unlocked_cosmetics": db_u.get("unlocked_cosmetics") or [],
         "matchmaking": {
             "mmr": user_mmr,
             "rank": db_u.get("rank") or tier_info["name"],
@@ -1635,6 +1672,274 @@ def equip_card_sleeve(req: PassSleeveReq, request: Request):
         cur.execute("UPDATE users SET equipped_sleeve=%s WHERE id=%s", (sleeve_id, user["id"]))
 
     return {"ok": True, "equipped_sleeve": sleeve_id, "unlocked_sleeves": unlocked}
+
+
+class RedeemCodeReq(BaseModel):
+    code: str
+
+
+class GenerateBatchReq(BaseModel):
+    product_type: str
+    quantity: int = 10
+    batch_label: Optional[str] = None
+
+
+class WaitlistReq(BaseModel):
+    email: str
+    interest_tier: str = "founder_box"
+    quantity: int = 1
+    source: str = "shop"
+
+
+@api.post("/redeem")
+def redeem_physical_code(req: RedeemCodeReq, request: Request):
+    from redemption import normalize_code, hash_code, PRODUCT_TIERS
+    user = get_user_from_request(request)
+    if not user:
+        raise HTTPException(401, "Please sign in to claim physical-to-digital rewards.")
+
+    normalized = normalize_code(req.code)
+    code_h = hash_code(normalized)
+
+    with DBTx() as cur:
+        cur.execute(
+            """
+            UPDATE redemption_codes
+            SET redeemed_by_user_id = %s, redeemed_at = NOW()
+            WHERE code_hash = %s AND redeemed_at IS NULL
+            RETURNING code_prefix, batch_id, product_type, rewards, redeemed_at
+            """,
+            (user["id"], code_h),
+        )
+        claimed = cur.fetchone()
+        if not claimed:
+            cur.execute("SELECT redeemed_at FROM redemption_codes WHERE code_hash = %s", (code_h,))
+            existing = cur.fetchone()
+            if existing and existing.get("redeemed_at"):
+                raise HTTPException(409, "This redemption code has already been claimed.")
+            raise HTTPException(404, "Invalid redemption code. Double-check the characters or scan the QR again.")
+
+        tier = PRODUCT_TIERS.get(claimed["product_type"], {})
+        rewards = dict(claimed.get("rewards") or {})
+        packs = int(rewards.get("digital_packs", tier.get("digital_packs", 1)))
+        glimmer = int(rewards.get("glimmer", tier.get("glimmer", 100)))
+        new_badges = list(rewards.get("badges", tier.get("badges", ["First Edition Founder"])))
+        new_sleeves = list(rewards.get("sleeves", tier.get("sleeves", [])))
+        new_cosmetics = list(rewards.get("cosmetics", tier.get("cosmetics", [])))
+
+        cur.execute(
+            "SELECT badges, unlocked_sleeves, unlocked_cosmetics, digital_packs, glimmer_balance FROM users WHERE id = %s FOR UPDATE",
+            (user["id"],),
+        )
+        u_row = cur.fetchone()
+        if not u_row:
+            raise HTTPException(404, "User account not found.")
+
+        merged_badges = list(dict.fromkeys(list(u_row.get("badges") or []) + new_badges))
+        merged_sleeves = list(dict.fromkeys(list(u_row.get("unlocked_sleeves") or ["default"]) + new_sleeves))
+        merged_cosmetics = list(dict.fromkeys(list(u_row.get("unlocked_cosmetics") or []) + new_cosmetics))
+        total_packs = int(u_row.get("digital_packs") or 0) + packs
+        total_glimmer = int(u_row.get("glimmer_balance") or 0) + glimmer
+
+        cur.execute(
+            """
+            UPDATE users
+            SET digital_packs = %s,
+                glimmer_balance = %s,
+                badges = %s,
+                unlocked_sleeves = %s,
+                unlocked_cosmetics = %s
+            WHERE id = %s
+            """,
+            (
+                total_packs,
+                total_glimmer,
+                Json(merged_badges),
+                Json(merged_sleeves),
+                Json(merged_cosmetics),
+                user["id"],
+            ),
+        )
+
+    return {
+        "ok": True,
+        "product_type": claimed["product_type"],
+        "product_label": tier.get("label", claimed["product_type"]),
+        "batch_id": claimed["batch_id"],
+        "granted": {
+            "digital_packs": packs,
+            "glimmer": glimmer,
+            "badges": new_badges,
+            "sleeves": new_sleeves,
+            "cosmetics": new_cosmetics,
+        },
+        "totals": {
+            "digital_packs": total_packs,
+            "glimmer_balance": total_glimmer,
+            "badges": merged_badges,
+            "unlocked_sleeves": merged_sleeves,
+            "unlocked_cosmetics": merged_cosmetics,
+        },
+    }
+
+
+@api.get("/redeem/history")
+def get_redemption_history(request: Request):
+    from redemption import PRODUCT_TIERS
+    user = get_user_from_request(request)
+    if not user:
+        raise HTTPException(401, "Not logged in")
+    with DB() as cur:
+        cur.execute(
+            "SELECT digital_packs, glimmer_balance, badges, unlocked_sleeves, unlocked_cosmetics FROM users WHERE id = %s",
+            (user["id"],),
+        )
+        u_row = cur.fetchone()
+        cur.execute(
+            """
+            SELECT code_prefix, batch_id, product_type, rewards, redeemed_at
+            FROM redemption_codes
+            WHERE redeemed_by_user_id = %s
+            ORDER BY redeemed_at DESC
+            LIMIT 50
+            """,
+            (user["id"],),
+        )
+        rows = cur.fetchall()
+    history = [
+        {
+            "code_prefix": r["code_prefix"],
+            "batch_id": r["batch_id"],
+            "product_type": r["product_type"],
+            "product_label": PRODUCT_TIERS.get(r["product_type"], {}).get("label", r["product_type"]),
+            "rewards": r["rewards"],
+            "redeemed_at": r["redeemed_at"].isoformat() if r.get("redeemed_at") else None,
+        }
+        for r in rows
+    ]
+    return {
+        "ok": True,
+        "digital_packs": int((u_row or {}).get("digital_packs") or 0),
+        "glimmer_balance": int((u_row or {}).get("glimmer_balance") or 0),
+        "badges": (u_row or {}).get("badges") or [],
+        "unlocked_sleeves": (u_row or {}).get("unlocked_sleeves") or ["default"],
+        "unlocked_cosmetics": (u_row or {}).get("unlocked_cosmetics") or [],
+        "history": history,
+    }
+
+
+@api.post("/admin/redeem/generate")
+def admin_generate_redemption_batch(req: GenerateBatchReq, request: Request):
+    from redemption import PRODUCT_TIERS, generate_batch_codes
+    user = get_user_from_request(request)
+    if not user or not user.get("is_admin"):
+        raise HTTPException(403, "Admin access required")
+    tier = PRODUCT_TIERS.get(req.product_type)
+    if not tier:
+        raise HTTPException(400, f"Invalid product_type. Choose from: {', '.join(PRODUCT_TIERS.keys())}")
+    try:
+        generated = generate_batch_codes(req.product_type, int(req.quantity))
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+
+    batch_id = f"{tier['prefix']}-{datetime.datetime.utcnow().strftime('%Y%m%d')}-{uuid.uuid4().hex[:6].upper()}"
+    label = (req.batch_label or tier["label"]).strip()[:120]
+    rewards_payload = {
+        "digital_packs": tier["digital_packs"],
+        "glimmer": tier["glimmer"],
+        "badges": tier["badges"],
+        "sleeves": tier["sleeves"],
+        "cosmetics": tier["cosmetics"],
+    }
+
+    with DBTx() as cur:
+        cur.execute(
+            """
+            INSERT INTO redemption_batches (batch_id, product_type, label, quantity, rewards, created_by)
+            VALUES (%s, %s, %s, %s, %s, %s)
+            """,
+            (batch_id, req.product_type, label, len(generated), Json(rewards_payload), user.get("nickname") or "admin"),
+        )
+        for item in generated:
+            cur.execute(
+                """
+                INSERT INTO redemption_codes (code_hash, code_prefix, batch_id, product_type, rewards)
+                VALUES (%s, %s, %s, %s, %s)
+                """,
+                (item["code_hash"], item["code_prefix"], batch_id, req.product_type, Json(rewards_payload)),
+            )
+
+    return {
+        "ok": True,
+        "batch_id": batch_id,
+        "product_type": req.product_type,
+        "label": label,
+        "quantity": len(generated),
+        "codes": [{"code": g["code"], "qr_url": g["qr_url"]} for g in generated],
+    }
+
+
+@api.get("/waitlist/stats")
+def get_collector_waitlist_stats():
+    from redemption import PRINT_RUN_GOAL_BOXES
+    with DB() as cur:
+        cur.execute(
+            """
+            SELECT
+                COUNT(*)::int AS signups,
+                COALESCE(SUM(CASE WHEN interest_tier = 'founder_box' THEN quantity ELSE 1 END), 0)::int AS reserved_units
+            FROM collector_waitlist
+            """
+        )
+        row = cur.fetchone() or {"signups": 0, "reserved_units": 0}
+    return {
+        "ok": True,
+        "signups": int(row["signups"] or 0),
+        "reserved_boxes": int(row["reserved_units"] or 0),
+        "goal_boxes": PRINT_RUN_GOAL_BOXES,
+    }
+
+
+@api.post("/waitlist")
+def join_collector_waitlist(req: WaitlistReq):
+    from redemption import validate_email, PRINT_RUN_GOAL_BOXES
+    try:
+        email = validate_email(req.email)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    tier = req.interest_tier if req.interest_tier in ("founder_box", "starter_bundle", "booster_pack") else "founder_box"
+    qty = max(1, min(20, int(req.quantity or 1)))
+    src = (req.source or "shop")[:32]
+
+    with DBTx() as cur:
+        cur.execute(
+            """
+            INSERT INTO collector_waitlist (email, interest_tier, quantity, source)
+            VALUES (%s, %s, %s, %s)
+            ON CONFLICT (email) DO UPDATE SET
+                interest_tier = EXCLUDED.interest_tier,
+                quantity = EXCLUDED.quantity,
+                source = EXCLUDED.source
+            """,
+            (email, tier, qty, src),
+        )
+        cur.execute(
+            """
+            SELECT
+                COUNT(*)::int AS signups,
+                COALESCE(SUM(CASE WHEN interest_tier = 'founder_box' THEN quantity ELSE 1 END), 0)::int AS reserved_units
+            FROM collector_waitlist
+            """
+        )
+        row = cur.fetchone() or {"signups": 1, "reserved_units": qty}
+
+    return {
+        "ok": True,
+        "message": "Spot reserved on the First Edition 300-Box Collector Waitlist!",
+        "signups": int(row["signups"] or 0),
+        "reserved_boxes": int(row["reserved_units"] or 0),
+        "goal_boxes": PRINT_RUN_GOAL_BOXES,
+    }
 
 # ----- SOCIAL & META FEATURES -----
 
