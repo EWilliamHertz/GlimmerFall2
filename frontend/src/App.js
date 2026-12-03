@@ -31,7 +31,6 @@ import Redeem from "@/pages/Redeem";
 import Tournaments from "@/pages/Tournaments";
 import Telemetry from "@/pages/Telemetry";
 import GlimmerPassDrawer from "@/components/GlimmerPassDrawer";
-import FirebaseAuthModal from "@/components/FirebaseAuthModal";
 import { UniversePortalPage } from "@/components/UniverseNexus";
 import { AuthProvider } from "@/lib/auth";
 import { FirebaseAuthProvider } from "@/lib/firebase";
@@ -134,7 +133,6 @@ function Shell() {
         </Routes>
       </main>
       {!isPrint && <GlimmerPassDrawer />}
-      {!isPrint && <FirebaseAuthModal />}
       {!hideFooter && <Footer />}
       <Toaster theme="dark" position="top-center" richColors />
     </div>
