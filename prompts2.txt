@@ -1,0 +1,156 @@
+================================================================================
+GLIMMERFALL WAVE 2 — GOOGLE AI STUDIO BUILD CONTINUATION PROMPTS (prompts2.txt)
+================================================================================
+Contains TWO ready-to-paste Wave 2 Master Prompts:
+  [PART A] GlimmerFall: Crypts (https://www.crypts.glimmerfall.online)
+  [PART B] GlimmerFall Chronicles JRPG (https://www.jrpg.glimmerfall.online)
+
+HOW TO USE:
+1. Open your Google AI Studio Build project (Crypts or Chronicles JRPG).
+2. Click "Pull from GitHub" first so it has the latest `glimmerfall-shared` Firebase
+   setup (`src/lib/firebase.tsx` and unified `src/components/GlimmerPassWidget.tsx`).
+3. Copy and paste either PART A (for Crypts) or PART B (for Chronicles JRPG) below.
+================================================================================
+
+
+================================================================================
+[PART A] GLIMMERFALL: CRYPTS — WAVE 2 AI STUDIO PROMPT
+(Register / Login / Guest Mode, Past Runs History, International Leaderboards,
+ Soul Forge Meta-Upgrades, Daily Seeded Runs & Boss Rush)
+Target Live Site: https://www.crypts.glimmerfall.online
+================================================================================
+
+Keep everything strictly in English (no multi-language translations) and NEVER expose or print private repository names or GitHub URLs anywhere in code, UI, or comments—refer only to the 6 official public domains:
+- https://www.glimmerfalltcg.com
+- https://www.glimmerfall.online
+- https://www.manga.glimmerfall.online
+- https://www.idle.glimmerfall.online
+- https://www.crypts.glimmerfall.online
+- https://www.jrpg.glimmerfall.online
+
+PRESERVE EXISTING ARCHITECTURE INTACT:
+- Keep `src/components/GlimmerFallLanding.tsx` (Twin-Chevron ^ / v binding splash), `NexusSwitcherButton`, `gf_controls` Equipment vs. Touchscreen cookie, `TouchJoysticks.tsx`, `src/lib/firebase.tsx` (`glimmerfall-shared` Firebase Auth + Firestore), and `src/components/GlimmerPassWidget.tsx` working cleanly.
+
+Upgrade GlimmerFall: Crypts into a deeply replayable, internationally ranked roguelike powered by our shared Firebase Auth & Firestore backend (`src/lib/firebase.tsx`):
+
+--------------------------------------------------------------------------------
+1. SEAMLESS REGISTER / LOGIN / GUEST MODE + AUTOMATIC MIGRATION
+--------------------------------------------------------------------------------
+- On the Champion Select / Title screen (`src/components/TitleAndSelect.tsx`), display a sleek **Player Identity Bar** with 3 clear states:
+  1. **Guest Mode (Default, Zero Friction):** Guests can play immediately without signing up. Show a compact badge (`Playing as Guest — Runs saved locally`) with a 1-click **"Sign In / Register to Rank Internationally"** button that opens `GlimmerPassWidget` (Google Sign-In + Email/Password + Email Verification).
+  2. **Signed In (Unverified Email):** Show a subtle gold reminder to verify their email via Glimmer Pass so their scores publish to the International Leaderboard (matches our Firestore security rules requiring `email_verified == true`).
+  3. **Signed In & Verified:** Show their Display Name, selectable **Country / Region Flag** (e.g., SE, US, GB, DE, FR, JP, KR, CA, AU, BR, NO, DK, FI, NL, PL, GLOBAL — auto-detected from `navigator.language` with a clean dropdown), Global Level, and personal International Rank!
+- **Automatic Guest-to-Account Migration:** When a guest signs in or registers (and is email-verified), automatically merge their local best score, past runs, and Soul Forge upgrades into Firestore `users/{uid}/stats/crypts` and submit their personal best to `worlds/crypts/leaderboards/{uid}` so zero progress is ever lost.
+
+--------------------------------------------------------------------------------
+2. PAST RUNS HISTORY & CAREER STATS (FIRESTORE + LOCAL FALLBACK)
+--------------------------------------------------------------------------------
+- Create a **"Run History & Career"** modal accessible from Title/Select and Run End screens:
+  - Track and store the player's last **25 runs** (each containing: `runId`, `timestamp`, `mode` (`standard` | `daily` | `boss_rush`), `championId`, `floorReached`, `endlessLoop`, `score`, `durationSec`, `kills`, `bossesSlain`, `relicIds`, `outcome` (`victory` | `defeat`), `seed`).
+  - Save runs to `localStorage` for guests AND sync to Firestore `users/{uid}/stats/crypts` (`recentRuns`, `bestScore`, `highestFloor`, `totalRuns`, `victories`, `totalKills`, `totalBossesSlain`, `countryCode`, `soulForge`) whenever signed in and email-verified.
+  - Display a clean Career Summary header (Total Runs, Victories, Win Rate %, Best Score, Deepest Floor, Favorite Champion) above a scrollable list of past runs with relic icons and score breakdown.
+
+--------------------------------------------------------------------------------
+3. INTERNATIONAL RANKED LEADERBOARDS (FIRESTORE LIVE QUERIES)
+--------------------------------------------------------------------------------
+- Build a live **"International Leaderboard"** modal (`src/components/LeaderboardModal.tsx`) backed by Firestore `worlds/crypts/leaderboards` (using `orderBy('score', 'desc')`, `limit(50)` — matching our deployed `firestore.rules` & `firestore.indexes.json`):
+  - **Deterministic Score Formula** calculated at run end:
+    `score = (floorsCleared * 1000) + (bossesSlain * 600) + (kills * 15) + (relicsCollected * 150) + (victoryBonus ? 2500 : 0) + (endlessLoop * 3000) + speedBonus`.
+  - When a signed-in & email-verified user finishes a run and beats their personal best (or completes today's Daily Seed), write/merge their document at `worlds/crypts/leaderboards/{uid}` with:
+    `{ uid, displayName, countryCode, score, bestFloor, championId, mode, dailyDate, dailyScore, victories, updatedAt: serverTimestamp() }`.
+  - **Leaderboard Tabs & Filters:**
+    1. **Global Top 50** (Worldwide international rankings with Gold/Silver/Bronze badges for `#1–#3`, Country Flag, Champion badge, Floor reached, and Score)
+    2. **My Country** (Client-filtered view showing top players from the user's selected country)
+    3. **Daily Challenge** (Today's `YYYY-MM-DD` seeded run rankings!)
+  - Pin a **"Your International Rank"** footer bar showing the player's exact rank (`#14 Globally`) or a 1-click Sign In CTA for Guests.
+
+--------------------------------------------------------------------------------
+4. GAMEPLAY UPGRADES: SOUL FORGE, DAILY SEEDED RUNS & BOSS RUSH
+--------------------------------------------------------------------------------
+- **Soul Forge (Permanent Meta-Upgrades):** Let players spend Glimmer earned during runs on 5 balanced permanent tiers on Title/Select (`Vitality +1 Max Heart`, `Keen Edge +5% Crit`, `Rite Conduit +10% Rite Charge`, `Fortune's Reroll +1 Relic Pedestal Reroll`, `Swift Boots +6% Move Speed`), synced to Firestore `users/{uid}/stats/crypts` (toggleable OFF for purist Daily Runs).
+- **Daily Seeded Run (`YYYY-MM-DD`):** Add a mode selector on Champion Select (`Standard Run` · `Daily Challenge` · `Boss Rush`) where `Daily Challenge` uses a deterministic PRNG seeded by today's UTC date so every player internationally competes on the exact same floor layout and relic drops!
+- **Boss Rush Mode:** Back-to-back arena gauntlet of all floor bosses with a 3-choice Relic Pedestal and full heal shrine between each boss!
+- **Persistent Firestore Achievements (`users/{uid}/achievements/*`):** Unlock and show a slick toast banner when earning:
+  - `crypts_first_blood` ("First Blood" — defeat your first Crypt boss)
+  - `crypts_floor3_clear` ("Delver of the Third Sanctum" — clear Floor 3)
+  - `crypts_victory` ("Sovereign Slayer" — clear the final floor)
+  - `crypts_boss_rush` ("Gauntlet Champion" — clear Boss Rush)
+  - `crypts_daily_runner` ("International Contender" — finish a Daily Challenge run)
+
+--------------------------------------------------------------------------------
+5. VERIFICATION
+--------------------------------------------------------------------------------
+- Add/update unit tests in `src/game/game.test.ts` covering the deterministic score formula, Daily Seed determinism, Guest-to-Account run history merging, and Soul Forge upgrade math.
+- Ensure `npm run lint`, unit tests, and `npm run build` pass with zero TypeScript or bundler errors across desktop, iPad, and mobile.
+
+
+================================================================================
+[PART B] GLIMMERFALL CHRONICLES (FF-STYLE JRPG) — WAVE 2 AI STUDIO PROMPT
+(Register / Login / Guest Mode, Cloud Save Sync, International Mythic & Boss Rush
+ Leaderboards, Past Clears History, Campfire Bonds & New Game+)
+Target Live Site: https://www.jrpg.glimmerfall.online
+================================================================================
+
+Keep everything strictly in English (no multi-language translations) and NEVER expose or print private repository names or GitHub URLs anywhere in code, UI, or comments—refer only to the 6 official public domains:
+- https://www.glimmerfalltcg.com
+- https://www.glimmerfall.online
+- https://www.manga.glimmerfall.online
+- https://www.idle.glimmerfall.online
+- https://www.crypts.glimmerfall.online
+- https://www.jrpg.glimmerfall.online
+
+CRITICAL TECHNICAL CONSTRAINTS (PRESERVE INTACT):
+- Use `motion/react` for animations (NEVER import `framer-motion`).
+- Keep `src/components/GlimmerFallLanding.tsx` (Twin-Chevron ^ / v binding splash), `NexusSwitcherButton`, `gf_controls` cookie, `TouchControls.tsx`, `src/lib/firebase.tsx` (`glimmerfall-shared` Firebase Auth + Firestore), and `src/components/GlimmerPassWidget.tsx` intact.
+- Keep existing local saves 100% backward-compatible in `src/utils/saveSystem.ts`.
+
+Upgrade GlimmerFall Chronicles with Register/Login/Guest mode, Firestore Cloud Save Sync, International Ranked Leaderboards, Career Battle History, Sanctuary Campfire Bonds, and New Game+ powered by our shared Firebase backend (`src/lib/firebase.tsx`):
+
+--------------------------------------------------------------------------------
+1. SEAMLESS REGISTER / LOGIN / GUEST MODE + FIRESTORE CLOUD SAVE SYNC
+--------------------------------------------------------------------------------
+- On `TitleScreen.tsx` and `SanctuaryHub.tsx`, add a clean **Chronicles Account Bar** supporting:
+  1. **Play as Guest (Zero Friction):** Instant play using `localStorage` saves, with a subtle badge (`Guest Mode — Local Save`) and a 1-click **"Sign In / Register for Cloud Save & Global Ranks"** button opening `GlimmerPassWidget` (Google Sign-In + Email/Password + Email Verification).
+  2. **Signed In & Verified:** Displays Display Name, selectable **Country / Region Flag** (auto-detected from `navigator.language` with dropdown selector), Global Level, Cloud Sync indicator (`Synced to GlimmerFall Cloud`), and a 1-click **"Sync Now / Restore Cloud Save"** button inside `PartyMenu.tsx` & `TitleScreen.tsx` backed by Firestore `users/{uid}/stats/jrpg`.
+- **Automatic Guest Upgrade:** When a Guest signs in or registers (and is email-verified), offer a clean 1-click merge uploading their local save, highest Mythic Keystone clear, and Battle History to Firestore `users/{uid}/stats/jrpg` so no progress is lost.
+
+--------------------------------------------------------------------------------
+2. PAST CLEARS, BATTLE RECORDS & HALL OF CHRONICLES
+--------------------------------------------------------------------------------
+- Create a **"Hall of Chronicles (History & Records)"** modal accessible from `SanctuaryHub.tsx`, `TitleScreen.tsx`, and `PartyMenu.tsx`:
+  - Track the player's **last 25 Boss / Mythic Keystone / Boss Rush clears** (`clearId`, `timestamp`, `mode` (`story` | `mythic_crypt` | `boss_rush`), `encounterName`, `keystoneLevel`, `turnsTaken`, `maxSingleHit`, `shieldBreaks`, `resonancesTriggered`, `partyHeroIds`, `score`).
+  - Persist locally for Guests AND sync to Firestore `users/{uid}/stats/jrpg` for verified accounts.
+  - Display Career Records at the top: Chapters Cleared, Highest Mythic Keystone (`+0` to `+15`), Highest Single-Hit Damage, Total Shield Breaks, Total Cross-Faction Resonances, and Boss Rush Victories.
+
+--------------------------------------------------------------------------------
+3. INTERNATIONAL RANKED LEADERBOARDS (FIRESTORE LIVE QUERIES)
+--------------------------------------------------------------------------------
+- Build a live **"International Chronicles Leaderboard"** modal (`src/components/ChroniclesLeaderboardModal.tsx`) reading from Firestore `worlds/jrpg/leaderboards` (`orderBy('score', 'desc')`, `limit(50)` — matching our deployed `firestore.rules` & `firestore.indexes.json`):
+  - **Chronicles Mastery Score Formula**:
+    `score = (chaptersCleared * 800) + (highestMythicKeystone * 1500) + (bossRushClears * 2000) + Math.min(3000, Math.floor(maxSingleHit / 2)) + (totalResonances * 50) + (zeroKoBossClears * 400)`.
+  - When a signed-in & email-verified player completes a Chapter Boss, Mythic Keystone Crypt, or Boss Rush run, update `worlds/jrpg/leaderboards/{uid}` with:
+    `{ uid, displayName, countryCode, score, chaptersCleared, highestMythicKeystone, bossRushBestTurns, leadHeroId, updatedAt: serverTimestamp() }`.
+  - **International Tabs:**
+    1. **Global Top 50** (Worldwide rankings with `#1–#3` crowns, Country Flag, Lead Hero portrait, Highest Mythic Keystone `+N`, and Mastery Score)
+    2. **My Country** (Filter to players from your country/region)
+    3. **Mythic Keystone Champions** (Sorted by `highestMythicKeystone` & `score`)
+  - Pin **"Your International Rank"** at the bottom with exact global position or a 1-click Sign In prompt for Guests.
+
+--------------------------------------------------------------------------------
+4. GAMEPLAY UPGRADES: CAMPFIRE BONDS, BOSS RUSH TRIALS & NEW GAME+
+--------------------------------------------------------------------------------
+- **Sanctuary Campfire Bond Vignettes:** Add 6 optional character-bonding dialogues at Sanctuary Haven (`DialogueScene.tsx`) between canonical heroes (*Solari Vanguard, Emberwing Courier, Graveglass Oracle, Nexus Weaver, Forest Warden, Phasewing Archivist*) that unlock permanent party-wide **Bond Perks** (e.g., `+10% Overdrive Charge`, `+1 Starting Shield Break on Ambush`, `+8% Resonance Damage`).
+- **Boss Rush Arena Trials:** Add an accessible **Boss Rush Arena** at Sanctuary Haven letting players fight a ranked gauntlet of major story & mythic bosses back-to-back with turn-count scoring that posts straight to the International Leaderboard!
+- **New Game+ ("Astral Echo"):** After completing the main story, unlock **New Game+** on `TitleScreen.tsx` carrying over unlocked heroes, forged relics, and Awakening Codex while scaling enemy HP/ATK (`1.4x`), boosting Glimmer drops, and unlocking a golden **Astral Echo** profile badge on the leaderboard!
+- **Persistent Firestore Achievements (`users/{uid}/achievements/*`):** Unlock with toast popups for:
+  - `jrpg_ch1_clear` ("Awakened Champion" — clear Chapter 1)
+  - `jrpg_first_break` ("Shatterpoint Tactician" — trigger your first Shield Break)
+  - `jrpg_first_resonance` ("Fourfold Harmony" — trigger a Cross-Faction Resonance)
+  - `jrpg_mythic_10` ("Mythic +10 Conqueror" — clear a +10 Mythic Keystone)
+  - `jrpg_boss_rush` ("Chronicles Legend" — complete the Boss Rush Arena)
+
+--------------------------------------------------------------------------------
+5. VERIFICATION
+--------------------------------------------------------------------------------
+- Extend `src/engine/*.test.ts` and `src/utils/saveSystem.test.ts` to test Chronicles Mastery Score calculation, backward-compatible save loading with new history/bond/NG+ fields, and Guest-to-Cloud merge logic.
+- Verify all unit tests and `npm run build` pass cleanly with zero TypeScript or bundler errors across desktop, iPad, and mobile.
