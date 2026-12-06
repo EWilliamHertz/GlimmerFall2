@@ -334,16 +334,42 @@ def render_hyper_card_rgba(base_card: Dict, spec: Dict, hyper_index: int, render
     # ==========================================================================
     # 1. FULL-BLEED EDGE-TO-EDGE EXTENDED CELESTIAL ARTWORK
     # ==========================================================================
-    raw_art = gc.fetch_raw_art(base_card).convert("RGB")
-    # Alternate dramatic hero composition: horizontal mirror + 12% close-up + luminous gold-prismatic grade
-    alt_src = raw_art.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-    rw, rh = alt_src.size
-    zw, zh = int(rw * 0.88), int(rh * 0.88)
-    alt_crop = alt_src.crop(((rw - zw) // 2, max(0, int((rh - zh) * 0.25)), (rw - zw) // 2 + zw, max(0, int((rh - zh) * 0.25)) + zh))
-    full_art = gc.smart_crop_to_aspect(alt_crop, W, H)
-    full_art = ImageEnhance.Color(full_art).enhance(1.32)
-    full_art = ImageEnhance.Contrast(full_art).enhance(1.15)
-    full_art = ImageEnhance.Brightness(full_art).enhance(1.06).convert("RGBA")
+    base_cn = int(spec["base_cn"])
+    custom_hd_art = ENGINE_DIR / "assets" / "awk_h03_nightfall_king_hd.jpg"
+    if base_cn == 30 and custom_hd_art.exists():
+        # Native high-resolution custom illustration for The Nightfall King (no zoom degradation!)
+        king_im = Image.open(custom_hd_art).convert("RGB")
+        full_art = gc.smart_crop_to_aspect(king_im, W, H)
+    elif base_cn == 55:
+        # Gaia, The World-Soul: extend dark storm-sky upward by 23% so her entire face & hair sit cleanly below the top scroll!
+        raw_art = gc.fetch_raw_art(base_card).convert("RGB").transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        rw, rh = raw_art.size
+        sky_ext_h = int(round(rh * 0.23))
+        sky_strip = raw_art.crop((0, 0, rw, max(4, int(rh * 0.14)))).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        sky_strip = sky_strip.resize((rw, sky_ext_h), Image.Resampling.BICUBIC).filter(ImageFilter.GaussianBlur(radius=max(6, rw // 90)))
+        sky_strip = ImageEnhance.Brightness(sky_strip).enhance(0.82)
+        tall_gaia = Image.new("RGB", (rw, rh + sky_ext_h))
+        tall_gaia.paste(sky_strip, (0, 0))
+        tall_gaia.paste(raw_art, (0, sky_ext_h))
+        # Blend the horizon seam smoothly
+        seam_band = tall_gaia.crop((0, sky_ext_h - 24, rw, sky_ext_h + 24)).filter(ImageFilter.GaussianBlur(radius=10))
+        tall_gaia.paste(seam_band, (0, sky_ext_h - 24))
+        target_ratio = W / float(H)
+        crop_w = min(rw, int(round((rh + sky_ext_h) * target_ratio)))
+        crop_h = min(rh + sky_ext_h, int(round(crop_w / target_ratio)))
+        gx0 = (rw - crop_w) // 2
+        full_art = tall_gaia.crop((gx0, 0, gx0 + crop_w, crop_h)).resize((W, H), Image.Resampling.LANCZOS)
+    else:
+        raw_art = gc.fetch_raw_art(base_card).convert("RGB")
+        alt_src = raw_art.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        rw, rh = alt_src.size
+        zw, zh = int(rw * 0.88), int(rh * 0.88)
+        alt_crop = alt_src.crop(((rw - zw) // 2, max(0, int((rh - zh) * 0.25)), (rw - zw) // 2 + zw, max(0, int((rh - zh) * 0.25)) + zh))
+        full_art = gc.smart_crop_to_aspect(alt_crop, W, H)
+
+    full_art = ImageEnhance.Color(full_art).enhance(1.30 if base_cn != 30 else 1.18)
+    full_art = ImageEnhance.Contrast(full_art).enhance(1.14 if base_cn != 30 else 1.08)
+    full_art = ImageEnhance.Brightness(full_art).enhance(1.05).convert("RGBA")
 
     # Overlay rainbow-gold holofoil rays, sacred astrolabe rings & 4-point diamond sparkles
     full_art.alpha_composite(make_prismatic_holofoil(W, H, theme["primary"], seed=hyper_index * 11 + 5))
@@ -685,7 +711,7 @@ def render_hyper_card_rgba(base_card: Dict, spec: Dict, hyper_index: int, render
 
     # Fit Cormorant Garamond SemiBold rules + Italic mythic verse cleanly
     chosen_layout = None
-    for r_pt, l_pt in [(9.4, 7.6), (8.9, 7.3), (8.4, 7.0), (7.9, 6.7), (7.5, 6.4)]:
+    for r_pt, l_pt in [(9.0, 7.1), (8.5, 6.7), (8.0, 6.3), (7.5, 5.9), (7.0, 5.5), (6.6, 5.1)]:
         rf = hfont("CormorantGaramond-SemiBold.ttf", r_pt * pt, weight=700)
         lf = hfont("CormorantGaramond-Italic.ttf", l_pt * pt, weight=650)
         r_lh = r_pt * 1.18 * pt
@@ -693,10 +719,10 @@ def render_hyper_card_rgba(base_card: Dict, spec: Dict, hyper_index: int, render
         r_lines = wrap_serif(rules_txt, rf, max_text_w)
         # Lore sits in lower half, so wrap to narrow_w if Entity!
         l_lines = wrap_serif(lore_txt, lf, narrow_w if is_entity else max_text_w)
-        div_h = 2.0 * mm
+        div_h = 1.70 * mm
         tot_h = len(r_lines) * r_lh + div_h + len(l_lines) * l_lh
         chosen_layout = (rf, lf, r_lh, l_lh, div_h, r_lines, l_lines, tot_h)
-        if tot_h <= (ty1 - ty0) - 2.6 * mm:
+        if tot_h <= (ty1 - ty0) - 4.1 * mm:
             break
 
     rf, lf, r_lh, l_lh, div_h, r_lines, l_lines, tot_h = chosen_layout
@@ -709,11 +735,11 @@ def render_hyper_card_rgba(base_card: Dict, spec: Dict, hyper_index: int, render
         cur_ty += r_lh
 
     # Ornate Gilded Divider Line with Center Star Diamond
-    div_y = cur_ty + div_h * 0.46
-    div_span = (narrow_w if is_entity else max_text_w) * 0.72
-    div_x0 = lx_text
-    div_x1 = lx_text + div_span
-    div_mid = (div_x0 + div_x1) / 2.0
+    div_y = cur_ty + div_h * 0.48
+    div_mid = W / 2.0
+    div_half = 9.8 * mm if (is_entity and div_y >= 74.0 * mm) else 15.5 * mm
+    div_x0 = div_mid - div_half
+    div_x1 = div_mid + div_half
     draw.line([(div_x0, div_y), (div_mid - 1.2 * mm, div_y)], fill=(255, 218, 102, 165), width=max(1, int(0.14 * mm)))
     draw.line([(div_mid + 1.2 * mm, div_y), (div_x1, div_y)], fill=(255, 218, 102, 165), width=max(1, int(0.14 * mm)))
     draw_star_n(draw, div_mid, div_y, 4, 0.75 * mm, 0.24 * mm, (255, 232, 132, 235))
@@ -782,38 +808,45 @@ def render_hyper_card_rgba(base_card: Dict, spec: Dict, hyper_index: int, render
         draw = ImageDraw.Draw(canvas)
 
     # ==========================================================================
-    # 7. GILDED COLLECTOR AUTHENTICITY PLINTH AT BOTTOM
+    # 7. CENTRALIZED GILDED COLLECTOR AUTHENTICITY PLINTH AT BOTTOM
+    #    Exact Format: AWK-HXX / 08 - ✦ HYPER RARE ✦ 1ST ED. GOLD
     # ==========================================================================
     foot_cy = 85.95 * mm
     draw.rounded_rectangle(
         (8.8 * mm, foot_cy - 1.35 * mm, 60.2 * mm, foot_cy + 1.35 * mm),
         radius=int(round(0.85 * mm)),
-        fill=(14, 10, 22, 236),
-        outline=(255, 218, 98, 175),
+        fill=(14, 10, 22, 238),
+        outline=(255, 218, 98, 185),
         width=max(1, int(round(0.14 * mm))),
     )
-    f_code = hfont("Rajdhani-Bold.ttf", 5.6 * pt)
-    code_str = f"{hyper_code} / 008"
-    cb_f = f_code.getbbox(code_str)
-    cx_f = 9.9 * mm
-    draw.text((cx_f, foot_cy - (cb_f[3] - cb_f[1]) / 2.0 - cb_f[1]), code_str, font=f_code, fill=(255, 236, 152, 255))
+    f_foot = hfont("Outfit-Variable.ttf", 4.55 * pt, weight=820)
+    short_num = f"{hyper_code} / 08 - "
+    mid_lbl = "HYPER RARE"
+    end_lbl = " 1ST ED. GOLD"
 
-    # Center "HYPER RARE • 1:72 CHASE" badge
-    mid_str = "HYPER RARE • 1:72 CHASE"
-    f_mid = hfont("Outfit-Variable.ttf", 4.35 * pt, weight=850)
-    mb = f_mid.getbbox(mid_str)
-    mw_t, mh_t = mb[2] - mb[0], mb[3] - mb[1]
-    mcx = W / 2.0 + 0.4 * mm
-    draw_star_n(draw, mcx - mw_t / 2.0 - 1.15 * mm, foot_cy, 4, 0.65 * mm, 0.20 * mm, (255, 232, 130, 255))
-    draw_star_n(draw, mcx + mw_t / 2.0 + 1.15 * mm, foot_cy, 4, 0.65 * mm, 0.20 * mm, (255, 232, 130, 255))
-    draw.text((mcx - mw_t / 2.0 - mb[0], foot_cy - mh_t / 2.0 - mb[1]), mid_str, font=f_mid, fill=(255, 244, 185, 255))
+    b1 = f_foot.getbbox(short_num)
+    b2 = f_foot.getbbox(mid_lbl)
+    b3 = f_foot.getbbox(end_lbl)
+    w1, h1 = b1[2] - b1[0], b1[3] - b1[1]
+    w2, h2 = b2[2] - b2[0], b2[3] - b2[1]
+    w3, h3 = b3[2] - b3[0], b3[3] - b3[1]
+    star_slot = 2.35 * mm
+    tot_fw = w1 + star_slot + w2 + star_slot + w3
+    fx_cur = W / 2.0 - tot_fw / 2.0
 
-    # Right collector edition stamp
-    r_str = "1ST ED. GOLD"
-    f_r = hfont("Outfit-Variable.ttf", 4.25 * pt, weight=750)
-    rb = f_r.getbbox(r_str)
-    rx_f = 59.1 * mm - (rb[2] - rb[0]) - rb[0]
-    draw.text((rx_f, foot_cy - (rb[3] - rb[1]) / 2.0 - rb[1]), r_str, font=f_r, fill=(238, 224, 178, 240))
+    draw.text((fx_cur - b1[0], foot_cy - h1 / 2.0 - b1[1]), short_num, font=f_foot, fill=(255, 236, 152, 255))
+    fx_cur += w1
+
+    draw_star_n(draw, fx_cur + star_slot * 0.48, foot_cy, 4, 0.72 * mm, 0.23 * mm, (255, 236, 138, 255))
+    fx_cur += star_slot
+
+    draw.text((fx_cur - b2[0], foot_cy - h2 / 2.0 - b2[1]), mid_lbl, font=f_foot, fill=(255, 250, 210, 255))
+    fx_cur += w2
+
+    draw_star_n(draw, fx_cur + star_slot * 0.52, foot_cy, 4, 0.72 * mm, 0.23 * mm, (255, 236, 138, 255))
+    fx_cur += star_slot
+
+    draw.text((fx_cur - b3[0], foot_cy - h3 / 2.0 - b3[1]), end_lbl, font=f_foot, fill=(242, 224, 172, 245))
 
     return canvas
 
@@ -873,8 +906,9 @@ def main():
         web_trim = crop_trim_rounded(master, out_dpi=275).convert("RGB")
         buf = io.BytesIO()
         web_trim.save(buf, format="WEBP", quality=93, method=6)
-        blob_url = upload_webp_to_blob(f"glimmerfall/awk-cards/{slug}_hyper_v2.webp", buf.getvalue(), tokens)
-        # Also overwrite slug_trim.webp so both paths stay current!
+        blob_url = upload_webp_to_blob(f"glimmerfall/awk-cards/{slug}_hyper_v3.webp", buf.getvalue(), tokens)
+        # Also overwrite slug_trim.webp and slug_hyper_v2.webp so all paths stay current!
+        upload_webp_to_blob(f"glimmerfall/awk-cards/{slug}_hyper_v2.webp", buf.getvalue(), tokens)
         upload_webp_to_blob(f"glimmerfall/awk-cards/{slug}_trim.webp", buf.getvalue(), tokens)
         head = requests.head(blob_url, timeout=20)
         assert head.status_code == 200, f"Expected HTTP 200 for {blob_url}, got {head.status_code}"

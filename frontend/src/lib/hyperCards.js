@@ -25,7 +25,7 @@ export const HYPER_CARDS = [
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: true,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H01_hyper_v2.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H01_hyper_v3.webp",
   },
   {
     id: "hyper-awk_h02",
@@ -48,7 +48,7 @@ export const HYPER_CARDS = [
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: false,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H02_hyper_v2.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H02_hyper_v3.webp",
   },
   {
     id: "hyper-awk_h03",
@@ -71,7 +71,7 @@ export const HYPER_CARDS = [
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: true,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H03_hyper_v2.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H03_hyper_v3.webp",
   },
   {
     id: "hyper-awk_h04",
@@ -94,7 +94,7 @@ export const HYPER_CARDS = [
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: false,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H04_hyper_v2.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H04_hyper_v3.webp",
   },
   {
     id: "hyper-awk_h05",
@@ -117,7 +117,7 @@ export const HYPER_CARDS = [
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: true,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H05_hyper_v2.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H05_hyper_v3.webp",
   },
   {
     id: "hyper-awk_h06",
@@ -140,7 +140,7 @@ export const HYPER_CARDS = [
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: false,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H06_hyper_v2.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H06_hyper_v3.webp",
   },
   {
     id: "hyper-awk_h07",
@@ -164,7 +164,7 @@ export const HYPER_CARDS = [
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: true,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H07_hyper_v2.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H07_hyper_v3.webp",
   },
   {
     id: "hyper-awk_h08",
@@ -187,7 +187,7 @@ export const HYPER_CARDS = [
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: false,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H08_hyper_v2.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H08_hyper_v3.webp",
   },
 ];
 

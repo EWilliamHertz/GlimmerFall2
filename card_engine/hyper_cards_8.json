@@ -21,7 +21,7 @@
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": true,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H01_hyper_v2.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H01_hyper_v3.webp"
   },
   {
     "id": "hyper-awk_h02",
@@ -45,7 +45,7 @@
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": false,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H02_hyper_v2.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H02_hyper_v3.webp"
   },
   {
     "id": "hyper-awk_h03",
@@ -69,7 +69,7 @@
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": true,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H03_hyper_v2.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H03_hyper_v3.webp"
   },
   {
     "id": "hyper-awk_h04",
@@ -93,7 +93,7 @@
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": false,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H04_hyper_v2.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H04_hyper_v3.webp"
   },
   {
     "id": "hyper-awk_h05",
@@ -117,7 +117,7 @@
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": true,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H05_hyper_v2.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H05_hyper_v3.webp"
   },
   {
     "id": "hyper-awk_h06",
@@ -141,7 +141,7 @@
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": false,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H06_hyper_v2.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H06_hyper_v3.webp"
   },
   {
     "id": "hyper-awk_h07",
@@ -165,7 +165,7 @@
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": true,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H07_hyper_v2.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H07_hyper_v3.webp"
   },
   {
     "id": "hyper-awk_h08",
@@ -189,6 +189,6 @@
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": false,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H08_hyper_v2.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H08_hyper_v3.webp"
   }
 ]
