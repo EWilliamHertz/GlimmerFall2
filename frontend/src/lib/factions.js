@@ -161,6 +161,10 @@ export const RARITY = {
   Rare: { color: "#FFD700", glow: "0 0 16px rgba(255,215,0,0.7)" },
   Epic: { color: "#9B30FF", glow: "0 0 22px rgba(155,48,255,0.9)" },
   "Founders Foil": { color: "#E040FB", glow: "0 0 26px rgba(224,64,251,0.85)" },
+  Hyper: {
+    color: "#FFE066",
+    glow: "0 0 28px rgba(255,224,102,0.95), 0 0 14px rgba(244,114,182,0.75)",
+  },
 };
 
 export const RARITY_ICONS = {
@@ -169,6 +173,7 @@ export const RARITY_ICONS = {
   Rare: "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/static/rarity_mythic-QL9iyt009yFcmawQR0K0YaHbCyvCH1.svg",
   Epic: "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/static/rarity_rare-4bDZ8wMiRhs2soTjHbD2aBJsMnMddj.svg",
   "Founders Foil": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/static/rarity_rare-4bDZ8wMiRhs2soTjHbD2aBJsMnMddj.svg",
+  Hyper: "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/static/rarity_rare-4bDZ8wMiRhs2soTjHbD2aBJsMnMddj.svg",
 };
 
 export const rarityIcon = (r) => RARITY_ICONS[r] || RARITY_ICONS.Common;

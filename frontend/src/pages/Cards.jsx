@@ -4,10 +4,11 @@ import { Search, X, Sword, Heart, Zap, SlidersHorizontal } from "lucide-react";
 import useSWR from "swr";
 import { api } from "@/lib/api";
 import { FACTIONS, RARITY, CARD_TYPES, factionCfg } from "@/lib/factions";
+import { HYPER_CARDS, HYPER_PULL_RATE_LABEL } from "@/lib/hyperCards";
 import CardTemplate from "@/components/CardTemplate";
 
 const fetcher = (url) => api.get(url).then((r) => r.data);
-const RARITIES = ["Common", "Uncommon", "Rare", "Epic"];
+const RARITIES = ["Common", "Uncommon", "Rare", "Epic", "Hyper"];
 
 const FilterChip = ({ active, onClick, children, color, testId }) => (
   <button
@@ -23,7 +24,11 @@ const FilterChip = ({ active, onClick, children, color, testId }) => (
 );
 
 export default function Cards() {
-  const { data: cards = [] } = useSWR("/cards", fetcher);
+  const { data: baseCards = [] } = useSWR("/cards", fetcher);
+  const cards = useMemo(() => {
+    const existingIds = new Set(baseCards.map((c) => c.id));
+    return [...baseCards, ...HYPER_CARDS.filter((h) => !existingIds.has(h.id))];
+  }, [baseCards]);
   const [q, setQ] = useState("");
   const [faction, setFaction] = useState(null);
   const [type, setType] = useState(null);
@@ -59,7 +64,7 @@ export default function Cards() {
       <div className="mb-4 sm:mb-6">
         <h1 className="font-display text-3xl sm:text-5xl font-bold">Card Database</h1>
         <p className="text-white/50 mt-1 text-xs sm:text-base font-head">
-          The GlimmerFall Oracle — {cards.length} cards in registry (First Edition: The Awakening).
+          The GlimmerFall Oracle — {baseCards.length || 322} base cards + 8 Hyper Rare Chase variants ({HYPER_PULL_RATE_LABEL}).
         </p>
       </div>
 
@@ -166,7 +171,7 @@ export default function Cards() {
             />
             <div className="flex items-center gap-1 mt-1.5 text-[11px] font-mono text-white/50 group-hover:text-white transition-colors max-w-full">
               <span className="font-semibold text-[#F2A900] shrink-0">
-                #{String(c.collector_number || 0).padStart(3, "0")}
+                {c.hyper_code ? c.hyper_code : `#${String(c.collector_number || 0).padStart(3, "0")}`}
               </span>
               <span className="text-white/30">•</span>
               <span className="truncate text-white/75">{c.name}</span>
@@ -233,7 +238,7 @@ export const CardModal = ({ card, onClose }) => {
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold mb-1">{card.name}</h2>
           <p className="text-white/40 text-xs font-head mb-4">
-            {card.set_name} · #{card.collector_number}
+            {card.set_name} · {card.hyper_code ? `${card.hyper_code} (Alt of #${String(card.base_collector_number).padStart(3, "0")} · Pull Rate: ${card.pull_rate_label || HYPER_PULL_RATE_LABEL})` : `#${card.collector_number}`}
           </p>
 
           <div className="flex flex-wrap gap-2.5 mb-4">

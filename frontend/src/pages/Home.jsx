@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Swords,
   Library,
@@ -13,7 +13,9 @@ import {
   Trophy,
 } from "lucide-react";
 import { api } from "@/lib/api";
+import { HYPER_CARDS, HYPER_PULL_RATE_LABEL } from "@/lib/hyperCards";
 import CardTemplate from "@/components/CardTemplate";
+import { CardModal } from "@/pages/Cards";
 import { UniverseShowcaseSection } from "@/components/UniverseNexus";
 
 const HERO_BG =
@@ -66,6 +68,7 @@ const FEATURES = [
 
 export default function Home() {
   const [cards, setCards] = useState([]);
+  const [selectedHyper, setSelectedHyper] = useState(null);
 
   useEffect(() => {
     api
@@ -228,6 +231,65 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* HYPER RARE CHASE SHOWCASE (8 CARDS · 2 PER FACTION) */}
+      <section data-testid="hyper-chase-section" className="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
+        <div className="glass-strong rounded-3xl p-6 sm:p-8 border border-[#FFE066]/35 relative overflow-hidden">
+          <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-[#FFE066]/10 blur-3xl pointer-events-none" />
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE066]/15 border border-[#FFE066]/40 text-[#FFE066] text-xs font-head font-bold uppercase tracking-widest mb-2.5">
+                <Sparkles className="w-3.5 h-3.5" /> Collector Chase Tier · {HYPER_PULL_RATE_LABEL}
+              </div>
+              <h2 className="font-display text-2xl sm:text-4xl font-black text-white">
+                THE 8 <span className="text-[#FFE066]">HYPER RARE</span> CHASE CARDS
+              </h2>
+              <p className="text-white/65 font-head text-xs sm:text-sm mt-1.5 max-w-2xl">
+                Two iconic cards from each faction reimagined in 24K Astral Gold &amp; Prismatic Holofoil alternative editions — over 12× rarer than standard Epics.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <Link
+                to="/booster"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FFE066] hover:bg-[#ffe985] text-black font-head font-bold text-xs transition-colors"
+              >
+                <Package className="w-4 h-4" /> Test Your Pull Luck
+              </Link>
+              <Link
+                to="/cards"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl glass border border-white/15 hover:border-[#FFE066]/50 text-white font-head font-semibold text-xs transition-colors"
+              >
+                View in Oracle <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4 justify-items-center">
+            {HYPER_CARDS.map((hc) => (
+              <div key={hc.id} className="w-full max-w-[155px] flex flex-col items-center group">
+                <CardTemplate
+                  card={hc}
+                  size="sm"
+                  width="100%"
+                  tilt
+                  onClick={() => setSelectedHyper(hc)}
+                  testId={`home-hyper-${hc.hyper_code.toLowerCase()}`}
+                />
+                <div className="mt-1.5 text-center max-w-full">
+                  <div className="text-[10px] font-mono font-bold text-[#FFE066]">{hc.hyper_code}</div>
+                  <div className="text-[11px] font-head font-semibold text-white/85 truncate max-w-[140px]">
+                    {hc.name}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <AnimatePresence>
+        {selectedHyper && <CardModal card={selectedHyper} onClose={() => setSelectedHyper(null)} />}
+      </AnimatePresence>
 
       {/* UNIVERSE NEXUS SHOWCASE */}
       <UniverseShowcaseSection />

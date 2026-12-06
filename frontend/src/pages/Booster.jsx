@@ -3,10 +3,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Package, Sparkles, RotateCcw } from "lucide-react";
 import { api } from "@/lib/api";
 import { CARDBACK, RARITY, factionCfg } from "@/lib/factions";
+import { HYPER_PULL_RATE_LABEL, rollHyperUpgrade } from "@/lib/hyperCards";
 import CardTemplate from "@/components/CardTemplate";
 import { CardModal } from "@/pages/Cards";
 
-const RANK = { Common: 0, Uncommon: 1, Rare: 2, Epic: 3, "Founders Foil": 4 };
+const RANK = { Common: 0, Uncommon: 1, Rare: 2, Epic: 3, "Founders Foil": 4, Hyper: 5 };
 
 export default function Booster() {
   const [phase, setPhase] = useState("idle"); // idle | opening | revealing
@@ -19,7 +20,8 @@ export default function Booster() {
     setLoading(true);
     try {
       const r = await api.get("/booster");
-      const sorted = [...r.data].sort((a, b) => (RANK[a.rarity] || 0) - (RANK[b.rarity] || 0));
+      const withHyperCheck = rollHyperUpgrade(r.data);
+      const sorted = [...withHyperCheck].sort((a, b) => (RANK[a.rarity] || 0) - (RANK[b.rarity] || 0));
       setPack(sorted);
       setRevealed({});
       setPhase("opening");
@@ -48,6 +50,14 @@ export default function Booster() {
       <div className="text-center mb-10">
         <h1 className="font-display text-4xl md:text-5xl font-bold">Booster Simulator</h1>
         <p className="text-white/50 mt-2 font-head">Crack a 10-card pack from The Awakening.</p>
+        <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl glass border border-[#FFE066]/30 text-xs font-head">
+          <span className="text-white/60">Pack Pull Odds:</span>
+          <span className="text-[#FFD700] font-semibold">Rare Guaranteed</span>
+          <span className="text-white/25">•</span>
+          <span className="text-[#C77DFF] font-semibold">Epic 1:6 Packs</span>
+          <span className="text-white/25">•</span>
+          <span className="text-[#FFE066] font-bold">✦ Hyper Rare Alt-Art ({HYPER_PULL_RATE_LABEL})</span>
+        </div>
       </div>
 
       {/* IDLE / OPENING */}
@@ -138,7 +148,8 @@ export default function Booster() {
 
 const PackCard = ({ card, index, flipped, onFlip, onDetail }) => {
   const rar = RARITY[card.rarity] || RARITY.Common;
-  const special = card.rarity === "Epic" || card.rarity === "Founders Foil";
+  const isHyper = card.rarity === "Hyper";
+  const special = card.rarity === "Epic" || card.rarity === "Founders Foil" || isHyper;
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.2, rotateZ: (index % 2 === 0 ? -1 : 1) * (15 + index) }}

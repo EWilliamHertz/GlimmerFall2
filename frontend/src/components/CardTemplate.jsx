@@ -30,6 +30,7 @@ const TILT_BY_RARITY = {
   Rare: 15,
   Epic: 20,
   "Founders Foil": 20,
+  Hyper: 24,
 };
 
 export const CardTemplate = ({
@@ -93,7 +94,8 @@ export const CardTemplate = ({
     : CARDBACK;
 
   const isRare = !hidden && card?.rarity === "Rare";
-  const isEpic = !hidden && (card?.rarity === "Epic" || card?.rarity === "Founders Foil");
+  const isHyper = !hidden && card?.rarity === "Hyper";
+  const isEpic = !hidden && (card?.rarity === "Epic" || card?.rarity === "Founders Foil" || isHyper);
 
   if (hidden) {
     return (
@@ -125,7 +127,7 @@ export const CardTemplate = ({
       className={`${width ? "" : SIZES[size]} relative shrink-0 ${width && height ? "" : "aspect-[5/7]"} rounded-xl cursor-pointer select-none transition-shadow duration-300
         ${dimmed ? "opacity-40" : ""} ${className}`}
     >
-      <div className="absolute inset-0 rounded-xl overflow-hidden print-no-border" style={{ border: selected ? "2px solid #ffffff" : isDesigner ? "1px solid rgba(255,255,255,0.12)" : `2px solid ${f.color}` }}>
+      <div className="absolute inset-0 rounded-xl overflow-hidden print-no-border" style={{ border: selected ? "2px solid #ffffff" : isHyper ? "1.5px solid rgba(255,224,102,0.85)" : isDesigner ? "1px solid rgba(255,255,255,0.12)" : `2px solid ${f.color}` }}>
         <img src={img} alt={card?.name || "card"} className="w-full h-full object-cover" draggable={false} loading={eager ? "eager" : "lazy"} />
 
         {/* Faction background tint - only for original layout */}
