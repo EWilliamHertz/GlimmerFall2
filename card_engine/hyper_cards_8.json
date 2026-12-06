@@ -3,6 +3,7 @@
     "id": "hyper-awk_h01",
     "hyper_code": "AWK-H01",
     "slug": "AWK_H01",
+    "epithet": "SOVEREIGN SERAPH OF THE SUNSPIRE",
     "base_collector_number": 24,
     "collector_number": 901,
     "set_code": "AWK-H",
@@ -16,16 +17,17 @@
     "health": 7,
     "keywords": "Evasive, Guard",
     "description": "When deployed, other Entities you control gain Guard until your next turn.",
-    "lore": "A winged sentinel of the High Heavens, descending to protect the innocent when all other hope is lost.",
+    "lore": "Six wings of molten dawn unfurl above the Citadel\u2014where her aureole blazes, no shadow dares cross.",
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": true,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H01_trim.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H01_hyper_v2.webp"
   },
   {
     "id": "hyper-awk_h02",
     "hyper_code": "AWK-H02",
     "slug": "AWK_H02",
+    "epithet": "CATACLYSM OF FIRST LIGHT",
     "base_collector_number": 9,
     "collector_number": 902,
     "set_code": "AWK-H",
@@ -39,16 +41,17 @@
     "health": null,
     "keywords": null,
     "description": "Deal 4 damage to all opposing Entities.",
-    "lore": "The unbridled fury of the sun, reduced to a single blinding flash that incinerates everything in its path.",
+    "lore": "A thousand years of stored solar prayer unleashed in one horizon-shattering heartbeat.",
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": false,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H02_trim.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H02_hyper_v2.webp"
   },
   {
     "id": "hyper-awk_h03",
     "hyper_code": "AWK-H03",
     "slug": "AWK_H03",
+    "epithet": "MONARCH OF THE ETERNAL ECLIPSE",
     "base_collector_number": 30,
     "collector_number": 903,
     "set_code": "AWK-H",
@@ -62,16 +65,17 @@
     "health": 7,
     "keywords": null,
     "description": "When deployed, return target Entity from your Void to play.",
-    "lore": "A manifestation of forbidden sacrifice, The Nightfall King thrives on despair.",
+    "lore": "Crowned in graveglass and crowned again in silence\u2014even death kneels when he calls a name.",
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": true,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H03_trim.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H03_hyper_v2.webp"
   },
   {
     "id": "hyper-awk_h04",
     "hyper_code": "AWK-H04",
     "slug": "AWK_H04",
+    "epithet": "TITAN OF THE ABYSSAL THRONE",
     "base_collector_number": 212,
     "collector_number": 904,
     "set_code": "AWK-H",
@@ -85,16 +89,17 @@
     "health": 9,
     "keywords": "Overwhelm",
     "description": "When deployed, your opponent sacrifices an Entity.",
-    "lore": null,
+    "lore": "Beneath the fractured plates it waits; one tribute is demanded for every breath the living take.",
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": false,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H04_trim.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H04_hyper_v2.webp"
   },
   {
     "id": "hyper-awk_h05",
     "hyper_code": "AWK-H05",
     "slug": "AWK_H05",
+    "epithet": "PRIMORDIAL HEART OF AETHELGARD",
     "base_collector_number": 55,
     "collector_number": 905,
     "set_code": "AWK-H",
@@ -108,16 +113,17 @@
     "health": 6,
     "keywords": "Overwhelm",
     "description": "Costs 1 less for each Glimmer Node you control.",
-    "lore": "Before the first sun ignited, she dreamt of green. From her breath came the wild roots; from her sorrow, the deep oceans. She is the anchor of Terra, and so long as she slumbers, the world holds its shape.",
+    "lore": "Every mountain ridge is her shoulder; every leyline river is the emerald pulse beneath her bark.",
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": true,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H05_trim.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H05_hyper_v2.webp"
   },
   {
     "id": "hyper-awk_h06",
     "hyper_code": "AWK-H06",
     "slug": "AWK_H06",
+    "epithet": "APEX WYRM OF LIVING EMERALD",
     "base_collector_number": 266,
     "collector_number": 906,
     "set_code": "AWK-H",
@@ -131,16 +137,17 @@
     "health": 7,
     "keywords": "None",
     "description": "Whenever this Entity survives damage, it gets +2/+2.",
-    "lore": null,
+    "lore": "Rend its canopy-plated scales with steel or spell, and the ancient wild answers with twice the fangs.",
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": false,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H06_trim.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H06_hyper_v2.webp"
   },
   {
     "id": "hyper-awk_h07",
     "hyper_code": "AWK-H07",
     "slug": "AWK_H07",
+    "epithet": "ASTRAL CORE OF THE CONCLAVE",
     "base_collector_number": 99,
     "collector_number": 907,
     "set_code": "AWK-H",
@@ -154,16 +161,17 @@
     "health": 7,
     "keywords": null,
     "description": "At your End Phase, if you cast three or more Spells this turn, deal 5 damage to the enemy Nexus.",
-    "lore": "A marvel of arcane engineering, Singularity Engine defies the laws of physics.",
+    "lore": "A captive star suspended in chronal brass\u2014turning pure incantation into reality-rending thunder.",
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": true,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H07_trim.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H07_hyper_v2.webp"
   },
   {
     "id": "hyper-awk_h08",
     "hyper_code": "AWK-H08",
     "slug": "AWK_H08",
+    "epithet": "SHATTERER OF THE CONTINUUM",
     "base_collector_number": 84,
     "collector_number": 908,
     "set_code": "AWK-H",
@@ -177,10 +185,10 @@
     "health": null,
     "keywords": null,
     "description": "Return all Entities to their owners' hands.",
-    "lore": "The Aether mages thought they were opening a window to another world. Instead, they shattered the mirror of existence. Now, time bleeds and space folds, a beautiful and terrifying mistake.",
+    "lore": "When the mirror-sky cracks, whole legions are rewound into echoes of a war not yet fought.",
     "pull_rate_label": "1 in 72 Packs (1.39%)",
     "pull_rate": 0.013888888888888888,
     "leaflet_featured": false,
-    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H08_trim.webp"
+    "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H08_hyper_v2.webp"
   }
 ]

@@ -237,6 +237,11 @@ export const CardModal = ({ card, onClose }) => {
             </span>
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold mb-1">{card.name}</h2>
+          {card.epithet && (
+            <div className="text-xs font-head font-bold uppercase tracking-widest text-[#FFE066] mb-1">
+              ✦ {card.epithet} ✦
+            </div>
+          )}
           <p className="text-white/40 text-xs font-head mb-4">
             {card.set_name} · {card.hyper_code ? `${card.hyper_code} (Alt of #${String(card.base_collector_number).padStart(3, "0")} · Pull Rate: ${card.pull_rate_label || HYPER_PULL_RATE_LABEL})` : `#${card.collector_number}`}
           </p>

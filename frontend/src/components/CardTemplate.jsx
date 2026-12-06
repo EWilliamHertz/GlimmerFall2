@@ -183,6 +183,22 @@ export const CardTemplate = ({
           </>
         )}
 
+        {/* HYPER RARE — continuous rainbow-gold prismatic collector shimmer */}
+        {isHyper && (
+          <motion.div
+            className="pointer-events-none absolute inset-0"
+            animate={{ backgroundPosition: ["0% 0%", "200% 200%"] }}
+            transition={{ duration: 4.2, repeat: Infinity, ease: "linear" }}
+            style={{
+              mixBlendMode: "screen",
+              opacity: hover ? 0.52 : 0.26,
+              background:
+                "linear-gradient(125deg, transparent 30%, rgba(255,224,102,0.55) 44%, rgba(255,140,240,0.45) 50%, rgba(120,235,255,0.5) 56%, transparent 70%)",
+              backgroundSize: "220% 220%",
+            }}
+          />
+        )}
+
         {/* ORIGINAL LAYOUT: bottom info panel (only for non-redesigned cards) */}
         {!isDesigner && (
           <div className={`absolute inset-x-0 bottom-0 px-1.5 pt-4 ${isEntity ? "pb-5" : "pb-1.5"}`} style={{ textShadow: "0 2px 4px rgba(0,0,0,0.8)" }}>

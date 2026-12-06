@@ -1,4 +1,5 @@
-// Canonical 8 Hyper Rare Chase Variants (2 per Faction · Pull Rate: 1 in 72 Booster Packs / 1.39%)
+// Canonical 8 Bespoke Full-Art 24K Gold & Prismatic Hyper Rare Chase Variants
+// (2 per Faction · Pull Rate: 1 in 72 Booster Packs / 1.39%)
 export const HYPER_PACK_ODDS = 1 / 72; // ~1.39% per 10-card pack (~1 every 2.4 Booster Display Boxes)
 export const HYPER_PULL_RATE_LABEL = "1 in 72 Packs (1.39%)";
 
@@ -6,6 +7,7 @@ export const HYPER_CARDS = [
   {
     id: "hyper-awk_h01",
     hyper_code: "AWK-H01",
+    epithet: "Sovereign Seraph of the Sunspire",
     base_collector_number: 24,
     collector_number: 901,
     set_code: "AWK-H",
@@ -19,15 +21,16 @@ export const HYPER_CARDS = [
     health: 7,
     keywords: "Evasive, Guard",
     description: "When deployed, other Entities you control gain Guard until your next turn.",
-    lore: "Six golden wings unfurl above the Sunspire—where her shadow falls, no darkness may cross.",
+    lore: "Six wings of molten dawn unfurl above the Citadel—where her aureole blazes, no shadow dares cross.",
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: true,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H01_trim.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H01_hyper_v2.webp",
   },
   {
     id: "hyper-awk_h02",
     hyper_code: "AWK-H02",
+    epithet: "Cataclysm of First Light",
     base_collector_number: 9,
     collector_number: 902,
     set_code: "AWK-H",
@@ -41,15 +44,16 @@ export const HYPER_CARDS = [
     health: null,
     keywords: "None",
     description: "Deal 4 damage to all opposing Entities.",
-    lore: "The unbridled fury of the sun, reduced to a single blinding flash that incinerates everything in its path.",
+    lore: "A thousand years of stored solar prayer unleashed in one horizon-shattering heartbeat.",
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: false,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H02_trim.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H02_hyper_v2.webp",
   },
   {
     id: "hyper-awk_h03",
     hyper_code: "AWK-H03",
+    epithet: "Monarch of the Eternal Eclipse",
     base_collector_number: 30,
     collector_number: 903,
     set_code: "AWK-H",
@@ -63,15 +67,16 @@ export const HYPER_CARDS = [
     health: 7,
     keywords: "None",
     description: "When deployed, return target Entity from your Void to play.",
-    lore: "A manifestation of forbidden sacrifice, The Nightfall King thrives on despair.",
+    lore: "Crowned in graveglass and crowned again in silence—even death kneels when he calls a name.",
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: true,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H03_trim.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H03_hyper_v2.webp",
   },
   {
     id: "hyper-awk_h04",
     hyper_code: "AWK-H04",
+    epithet: "Titan of the Abyssal Throne",
     base_collector_number: 212,
     collector_number: 904,
     set_code: "AWK-H",
@@ -85,15 +90,16 @@ export const HYPER_CARDS = [
     health: 9,
     keywords: "Overwhelm",
     description: "When deployed, your opponent sacrifices an Entity.",
-    lore: "Seated upon an obsidian throne between dead stars, its whisper unravels empires.",
+    lore: "Beneath the fractured plates it waits; one tribute is demanded for every breath the living take.",
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: false,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H04_trim.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H04_hyper_v2.webp",
   },
   {
     id: "hyper-awk_h05",
     hyper_code: "AWK-H05",
+    epithet: "Primordial Heart of Aethelgard",
     base_collector_number: 55,
     collector_number: 905,
     set_code: "AWK-H",
@@ -107,15 +113,16 @@ export const HYPER_CARDS = [
     health: 6,
     keywords: "Overwhelm",
     description: "Costs 1 less for each Glimmer Node you control.",
-    lore: "Every mountain is her shoulder; every leyline river is the pulse beneath her bark.",
+    lore: "Every mountain ridge is her shoulder; every leyline river is the emerald pulse beneath her bark.",
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: true,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H05_trim.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H05_hyper_v2.webp",
   },
   {
     id: "hyper-awk_h06",
     hyper_code: "AWK-H06",
+    epithet: "Apex Wyrm of Living Emerald",
     base_collector_number: 266,
     collector_number: 906,
     set_code: "AWK-H",
@@ -129,15 +136,16 @@ export const HYPER_CARDS = [
     health: 7,
     keywords: "None",
     description: "Whenever this Entity survives damage, it gets +2/+2.",
-    lore: "Strike scales of living emerald and the forest answers with twice the fangs.",
+    lore: "Rend its canopy-plated scales with steel or spell, and the ancient wild answers with twice the fangs.",
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: false,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H06_trim.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H06_hyper_v2.webp",
   },
   {
     id: "hyper-awk_h07",
     hyper_code: "AWK-H07",
+    epithet: "Astral Core of the Conclave",
     base_collector_number: 99,
     collector_number: 907,
     set_code: "AWK-H",
@@ -152,15 +160,16 @@ export const HYPER_CARDS = [
     keywords: "None",
     description:
       "At your End Phase, if you cast three or more Spells this turn, deal 5 damage to the enemy Nexus.",
-    lore: "A captive star suspended in brass rings, converting pure incantation into cataclysm.",
+    lore: "A captive star suspended in chronal brass—turning pure incantation into reality-rending thunder.",
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: true,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H07_trim.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H07_hyper_v2.webp",
   },
   {
     id: "hyper-awk_h08",
     hyper_code: "AWK-H08",
+    epithet: "Shatterer of the Continuum",
     base_collector_number: 84,
     collector_number: 908,
     set_code: "AWK-H",
@@ -174,11 +183,11 @@ export const HYPER_CARDS = [
     health: null,
     keywords: "None",
     description: "Return all Entities to their owners' hands.",
-    lore: "When the continuum cracks, whole armies are rewound to a thought not yet spoken.",
+    lore: "When the mirror-sky cracks, whole legions are rewound into echoes of a war not yet fought.",
     pull_rate_label: HYPER_PULL_RATE_LABEL,
     leaflet_featured: false,
     image_url:
-      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H08_trim.webp",
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H08_hyper_v2.webp",
   },
 ];
 
