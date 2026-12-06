@@ -150,18 +150,36 @@ export const UNIVERSE_SITES = [
     touchDesc:
       "On-screen Touch D-Pad & tap-to-target tactical menus.",
   },
+  {
+    id: "wiki",
+    label: "GlimmerFall Wiki",
+    tag: "WIKI & CODEX",
+    badge: "CODEX · LORE",
+    accent: "#F4E3B8",
+    visualType: "art",
+    thumb: "https://wiki.glimmerfall.online/images/codex-plate.jpg",
+    url: "https://wiki.glimmerfall.online",
+    description:
+      "Official universe encyclopedia & Codex: Covenants, 151 Entity dossiers, 322-card Oracle, Manga archive, and Master Realm OST.",
+    equipmentDesc:
+      "Desktop multi-column Codex layout, instant Ctrl+K search palette, and full Oracle filter tables.",
+    touchDesc:
+      "Slide-out mobile Codex navigation, tap-to-search palette, and responsive lore dossiers.",
+  },
 ];
 
-// Symmetric Twin-Chevron (^ top row + v bottom row) with all card artwork upright (0deg):
+// Symmetric 3 - 1 - 3 Twin-Chevron (^ top row, Wiki & Codex keystone, v bottom row):
 // Top ^ : [mmorpg (wing), tcg (peak ^), manga (wing)]
+// Mid   : [wiki (center keystone)]
 // Bot v : [idle (wing), crypts (valley v), jrpg (wing)]
 export const TWIN_CHEVRON_LAYOUT = [
-  { id: "mmorpg", slotClass: "gfp-slot-up-wing" },
-  { id: "tcg", slotClass: "gfp-slot-up-peak" },
-  { id: "manga", slotClass: "gfp-slot-up-wing" },
-  { id: "idle", slotClass: "gfp-slot-down-wing" },
-  { id: "crypts", slotClass: "gfp-slot-down-valley" },
-  { id: "jrpg", slotClass: "gfp-slot-down-wing" },
+  { id: "mmorpg", slotClass: "gfp-slot-up-wing gfp-r1c1" },
+  { id: "tcg", slotClass: "gfp-slot-up-peak gfp-r1c2" },
+  { id: "manga", slotClass: "gfp-slot-up-wing gfp-r1c3" },
+  { id: "wiki", slotClass: "gfp-slot-center gfp-r2c2" },
+  { id: "idle", slotClass: "gfp-slot-down-wing gfp-r3c1" },
+  { id: "crypts", slotClass: "gfp-slot-down-valley gfp-r3c2" },
+  { id: "jrpg", slotClass: "gfp-slot-down-wing gfp-r3c3" },
 ];
 
 export const TWIN_CHEVRON_CSS = `
@@ -215,13 +233,25 @@ export const TWIN_CHEVRON_CSS = `
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 12px;
-    row-gap: 34px;
+    row-gap: 12px;
     align-items: stretch;
   }
+  .gfp-r1c1 { grid-area: 1 / 1; }
+  .gfp-r1c2 { grid-area: 1 / 2; }
+  .gfp-r1c3 { grid-area: 1 / 3; }
+  .gfp-r2c2 { grid-area: 2 / 2; }
+  .gfp-r3c1 { grid-area: 3 / 1; }
+  .gfp-r3c2 { grid-area: 3 / 2; }
+  .gfp-r3c3 { grid-area: 3 / 3; }
   .gfp-slot-up-peak { transform: translateY(-12px); }
   .gfp-slot-up-wing { transform: translateY(10px); }
+  .gfp-slot-center { margin: -8px 0; }
   .gfp-slot-down-wing { transform: translateY(-10px); }
   .gfp-slot-down-valley { transform: translateY(12px); }
+  .gfp-world-card.is-wiki {
+    border-color: rgba(244, 227, 184, 0.42);
+    background: linear-gradient(180deg, rgba(212, 178, 115, 0.12), rgba(11, 14, 23, 0.93));
+  }
 
   .gfp-world-card {
     display: flex;
@@ -455,10 +485,11 @@ export const TWIN_CHEVRON_CSS = `
     }
     .gfp-chevron-grid {
       column-gap: 7px;
-      row-gap: 22px;
+      row-gap: 8px;
     }
     .gfp-slot-up-peak { transform: translateY(-7px); }
     .gfp-slot-up-wing { transform: translateY(5px); }
+    .gfp-slot-center { margin: -4px 0; }
     .gfp-slot-down-wing { transform: translateY(-5px); }
     .gfp-slot-down-valley { transform: translateY(7px); }
     .gfp-art-box { height: 64px; }
@@ -648,7 +679,7 @@ export function NexusSwitcherButton({ currentSiteId = "tcg", compact = false }) 
         <Compass className="w-3.5 h-3.5 text-[#F2A900]" />
         <span>Nexus</span>
         <span className="hidden lg:inline text-[10px] px-1.5 py-0.5 rounded-full bg-black/50 text-[#F2A900]">
-          6 Worlds
+          7 Worlds
         </span>
       </button>
 
@@ -675,7 +706,7 @@ export function NexusSwitcherButton({ currentSiteId = "tcg", compact = false }) 
                   />
                   <div>
                     <div className="text-[11px] uppercase tracking-[0.24em] text-[#F2A900] font-semibold">
-                      One Fractured Nexus · Six Worlds
+                      One Fractured Nexus · Seven Worlds
                     </div>
                     <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
                       GlimmerFall Universe Network
@@ -748,6 +779,10 @@ export function NexusSwitcherButton({ currentSiteId = "tcg", compact = false }) 
                         isCurrent
                           ? "border-[#F2A900]/70 bg-[#F2A900]/[0.08] shadow-[0_0_25px_rgba(242,169,0,0.12)]"
                           : "border-white/10 bg-white/[0.025] hover:border-[#F2A900]/50 hover:bg-white/[0.05]"
+                      } ${
+                        site.id === "wiki" && UNIVERSE_SITES.length === 7
+                          ? "sm:col-span-2 sm:w-[calc(50%-0.4375rem)] sm:mx-auto lg:col-span-1 lg:w-full lg:mx-0 lg:col-start-2"
+                          : ""
                       }`}
                     >
                       <RealmVisualPreview site={site} />
@@ -815,13 +850,13 @@ export function UniverseShowcaseSection() {
         <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-head uppercase tracking-[0.25em] text-[#F2A900] mb-2">
-              <Sparkles className="w-3.5 h-3.5" /> One Fractured Nexus · Six Worlds
+              <Sparkles className="w-3.5 h-3.5" /> One Fractured Nexus · Seven Worlds
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-black text-white">
               Explore the GlimmerFall Universe
             </h2>
             <p className="text-white/65 font-head text-sm mt-1 max-w-2xl">
-              Every GlimmerFall card, champion, faction, and relic spans six interconnected digital and physical experiences. Choose your play mode and step into any realm.
+              Every GlimmerFall card, champion, faction, and relic spans seven interconnected digital and physical experiences. Choose your play mode and step into any realm.
             </p>
           </div>
           <div className="flex items-center gap-2 bg-black/50 border border-white/10 rounded-xl p-1 self-start md:self-auto">
@@ -861,6 +896,10 @@ export function UniverseShowcaseSection() {
                   isCurrent
                     ? "bg-[#F2A900]/[0.08] border-[#F2A900]/50"
                     : "bg-black/45 border-white/10 hover:border-[#F2A900]/45"
+                } ${
+                  site.id === "wiki" && UNIVERSE_SITES.length === 7
+                    ? "sm:col-span-2 sm:w-[calc(50%-0.5rem)] sm:mx-auto lg:col-span-1 lg:w-full lg:mx-0 lg:col-start-2"
+                    : ""
                 }`}
               >
                 <RealmVisualPreview site={site} />
@@ -974,7 +1013,7 @@ export function UniversePortalPage({ onEnterApp } = {}) {
               </h1>
 
               <p className="mb-4 text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#F2A900]/90 font-medium">
-                One Fractured Nexus · Six Worlds
+                One Fractured Nexus · Seven Worlds
               </p>
 
               <motion.button
@@ -989,7 +1028,7 @@ export function UniversePortalPage({ onEnterApp } = {}) {
                 <ChevronRight className="h-4 w-4 text-[#F2A900] transition-transform group-hover:translate-x-1" />
               </motion.button>
 
-              {/* Twin-Chevron (^ / v) Upright Visual 6-World Showcase */}
+              {/* Symmetrical 3 - 1 - 3 Twin-Chevron (^ / v) Visual 7-World Showcase */}
               <div className="mt-5 w-full border-t border-white/10 pt-3.5">
                 <p className="mb-2 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-slate-400">
                   GlimmerFall Universe Network
@@ -997,28 +1036,25 @@ export function UniversePortalPage({ onEnterApp } = {}) {
                 <div className="gfp-chevron-stage">
                   <svg
                     className="gfp-chevron-lines"
-                    viewBox="0 0 600 320"
+                    viewBox="0 0 600 520"
                     preserveAspectRatio="none"
                     aria-hidden="true"
                   >
                     <polyline
-                      points="95,92 300,50 505,92"
+                      points="95,135 300,80 505,135"
                       fill="none"
                       stroke="rgba(242,169,0,0.34)"
                       strokeWidth="1.5"
                       strokeDasharray="4 4"
                     />
                     <polyline
-                      points="95,228 300,270 505,228"
+                      points="95,385 300,440 505,385"
                       fill="none"
                       stroke="rgba(242,169,0,0.34)"
                       strokeWidth="1.5"
                       strokeDasharray="4 4"
                     />
                   </svg>
-                  <div className="gfp-chevron-center-gem" aria-hidden="true">
-                    ✦
-                  </div>
                   <div className="gfp-chevron-grid">
                     {TWIN_CHEVRON_LAYOUT.map(({ id, slotClass }) => {
                       const site = UNIVERSE_SITES.find((s) => s.id === id);
@@ -1034,7 +1070,7 @@ export function UniversePortalPage({ onEnterApp } = {}) {
                                 setStep("screen2");
                               }
                             }}
-                            className={`gfp-world-card ${isCurrent ? "is-active" : ""}`}
+                            className={`gfp-world-card ${isCurrent ? "is-active" : ""} ${site.id === "wiki" ? "is-wiki" : ""}`}
                           >
                             <RealmVisualPreview site={site} />
                             <div className="gfp-card-meta">
