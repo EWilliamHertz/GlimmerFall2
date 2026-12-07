@@ -157,7 +157,7 @@ export const UNIVERSE_SITES = [
     badge: "CODEX · LORE",
     accent: "#F4E3B8",
     visualType: "art",
-    thumb: "https://wiki.glimmerfall.online/images/codex-plate.jpg",
+    thumb: "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/static/codex-plate.jpg",
     url: "https://wiki.glimmerfall.online",
     description:
       "Official universe encyclopedia & Codex: Covenants, 151 Entity dossiers, 322-card Oracle, Manga archive, and Master Realm OST.",

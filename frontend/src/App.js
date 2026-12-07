@@ -65,9 +65,9 @@ function Shell() {
     try {
       const params = new URLSearchParams(window.location.search);
       if (params.get("autostart") === "1") return false;
-      return sessionStorage.getItem("glimmerfall_tcg_portal_entered") !== "1";
+      return true;
     } catch {
-      return false;
+      return true;
     }
   });
 
