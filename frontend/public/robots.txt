@@ -1,0 +1,5 @@
+# GlimmerFall TCG — https://www.glimmerfalltcg.com
+User-agent: *
+Allow: /
+
+Sitemap: https://www.glimmerfalltcg.com/sitemap.xml
