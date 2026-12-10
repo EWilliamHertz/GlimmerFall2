@@ -166,17 +166,35 @@ export const UNIVERSE_SITES = [
     touchDesc:
       "Slide-out mobile Codex navigation, tap-to-search palette, and responsive lore dossiers.",
   },
+  {
+    id: "tactics",
+    label: "GlimmerFall: Tactics",
+    tag: "AUTO-BATTLER",
+    badge: "SIEGE · 8 WORLDS",
+    accent: "#EC4899",
+    visualType: "art",
+    thumb:
+      "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-art/AWK_024_art.webp",
+    url: "https://glimmerfall-tactics.web.app",
+    description:
+      "Tactical 6x4 Grid Auto-Battler & Covenant Siege Strategy featuring all 322 canonical cards and 8 Hyper Rare Bosses.",
+    equipmentDesc:
+      "Drag-and-drop 6x4 tactical grid, hover card inspect, and keyboard hotkeys (D, F, E, Space, 1-3).",
+    touchDesc:
+      "Tap-to-select & tap-tile deployment with thumb Flash Intervention bar.",
+  },
 ];
 
-// Symmetric 3 - 1 - 3 Twin-Chevron (^ top row, Wiki & Codex keystone, v bottom row):
+// Symmetric 3 - 2 - 3 Twin-Chevron (^ top row, Wiki & Tactics keystones, v bottom row):
 // Top ^ : [mmorpg (wing), tcg (peak ^), manga (wing)]
-// Mid   : [wiki (center keystone)]
+// Mid   : [wiki (left keystone), (Golden Nexus Gem), tactics (right keystone)]
 // Bot v : [idle (wing), crypts (valley v), jrpg (wing)]
 export const TWIN_CHEVRON_LAYOUT = [
   { id: "mmorpg", slotClass: "gfp-slot-up-wing gfp-r1c1" },
   { id: "tcg", slotClass: "gfp-slot-up-peak gfp-r1c2" },
   { id: "manga", slotClass: "gfp-slot-up-wing gfp-r1c3" },
-  { id: "wiki", slotClass: "gfp-slot-center gfp-r2c2" },
+  { id: "wiki", slotClass: "gfp-slot-center gfp-r2c1" },
+  { id: "tactics", slotClass: "gfp-slot-center gfp-r2c3" },
   { id: "idle", slotClass: "gfp-slot-down-wing gfp-r3c1" },
   { id: "crypts", slotClass: "gfp-slot-down-valley gfp-r3c2" },
   { id: "jrpg", slotClass: "gfp-slot-down-wing gfp-r3c3" },
@@ -239,7 +257,9 @@ export const TWIN_CHEVRON_CSS = `
   .gfp-r1c1 { grid-area: 1 / 1; }
   .gfp-r1c2 { grid-area: 1 / 2; }
   .gfp-r1c3 { grid-area: 1 / 3; }
+  .gfp-r2c1 { grid-area: 2 / 1; }
   .gfp-r2c2 { grid-area: 2 / 2; }
+  .gfp-r2c3 { grid-area: 2 / 3; }
   .gfp-r3c1 { grid-area: 3 / 1; }
   .gfp-r3c2 { grid-area: 3 / 2; }
   .gfp-r3c3 { grid-area: 3 / 3; }
@@ -679,7 +699,7 @@ export function NexusSwitcherButton({ currentSiteId = "tcg", compact = false }) 
         <Compass className="w-3.5 h-3.5 text-[#F2A900]" />
         <span>Nexus</span>
         <span className="hidden lg:inline text-[10px] px-1.5 py-0.5 rounded-full bg-black/50 text-[#F2A900]">
-          7 Worlds
+          8 Worlds
         </span>
       </button>
 
@@ -706,7 +726,7 @@ export function NexusSwitcherButton({ currentSiteId = "tcg", compact = false }) 
                   />
                   <div>
                     <div className="text-[11px] uppercase tracking-[0.24em] text-[#F2A900] font-semibold">
-                      One Fractured Nexus · Seven Worlds
+                      One Fractured Nexus · Eight Worlds
                     </div>
                     <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
                       GlimmerFall Universe Network
@@ -850,7 +870,7 @@ export function UniverseShowcaseSection() {
         <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-head uppercase tracking-[0.25em] text-[#F2A900] mb-2">
-              <Sparkles className="w-3.5 h-3.5" /> One Fractured Nexus · Seven Worlds
+              <Sparkles className="w-3.5 h-3.5" /> One Fractured Nexus · Eight Worlds
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-black text-white">
               Explore the GlimmerFall Universe
@@ -1013,7 +1033,7 @@ export function UniversePortalPage({ onEnterApp } = {}) {
               </h1>
 
               <p className="mb-4 text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#F2A900]/90 font-medium">
-                One Fractured Nexus · Seven Worlds
+                One Fractured Nexus · Eight Worlds
               </p>
 
               <motion.button

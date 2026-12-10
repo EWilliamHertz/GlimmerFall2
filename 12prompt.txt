@@ -1,0 +1,508 @@
+================================================================================
+MASTER BUILD PROMPT — GLIMMERFALL: TACTICS (8TH OFFICIAL UNIVERSE EXPERIENCE)
+Target Platform : Firebase Hosting (Project: glimmerfall-shared, Site: glimmerfall-tactics)
+Language        : English Only (Strictly all UI, lore, code, tests, and documentation)
+Context Mode    : Self-Contained Fresh Session Specification (Zero Prior Context Needed)
+================================================================================
+
+YOU ARE BUILDING AND DEPLOYING THE 8TH OFFICIAL GAME OF THE GLIMMERFALL UNIVERSE:
+"GlimmerFall: Tactics — Convergence Auto-Battler & Covenant Siege"
+Hosted live on Firebase Hosting (`https://glimmerfall-tactics.web.app`, plus custom
+domain support for `https://www.tactics.glimmerfall.online`), deeply integrated with
+all 7 existing public GlimmerFall websites through shared Firebase Auth & Firestore
+(`glimmerfall-shared`), unified 8-World Nexus Portal navigation, shared control-mode
+cookies (`gf_controls`), shared canonical 322-card + 8-Hyper-Rare CDN assets, TCG
+Starter Deck imports, Wiki Codex deep-links, Master Realm OST integration, and live
+cross-world rewards.
+
+================================================================================
+SECTION 1 — MANDATORY STANDING RULES & WORKSPACE HYGIENE
+================================================================================
+Follow these rules strictly on EVERY step of your work:
+
+1. PUBLIC DOMAINS ONLY (PRIVACY RULE):
+   NEVER print, expose, hardcode, or reference private repository names or GitHub
+   URLs anywhere in chat responses, UI components, source comments, README files,
+   or documentation. Refer ONLY to the 8 official public domains:
+     - TCG & Store     : https://www.glimmerfalltcg.com
+     - Wiki & Codex    : https://wiki.glimmerfall.online
+     - 2D MMORPG       : https://www.glimmerfall.online
+     - Season 1 Manga  : https://www.manga.glimmerfall.online
+     - Idle RPG        : https://www.idle.glimmerfall.online
+     - Crypts Roguelike: https://www.crypts.glimmerfall.online
+     - Chronicles JRPG : https://www.jrpg.glimmerfall.online
+     - Tactics (Game 8): https://glimmerfall-tactics.web.app
+
+2. KEEP `/home` CLEAN (DISK SPACE RULE):
+   Never leave bulky `node_modules/`, `dist/`, `.vite/`, or npm caches inside `/home`.
+   - Keep the clean project source directory at `/home/ewilliamhe/glimmerfall-tactics`
+     (source code, `package.json`, `index.html`, lightweight copied assets in `public/`,
+     `firebase.json`, `.firebaserc`, and unit tests only).
+   - Stage ALL `npm install`, `vitest run`, `vite build`, and `firebase deploy` runs in
+     `/tmp/glimmerfall-tactics-build` using `npm_config_cache=/tmp/npm_cache`:
+       mkdir -p /tmp/glimmerfall-tactics-build /tmp/npm_cache
+       rsync -a --delete --exclude='node_modules' --exclude='dist' \
+         /home/ewilliamhe/glimmerfall-tactics/ /tmp/glimmerfall-tactics-build/
+       cd /tmp/glimmerfall-tactics-build
+       npm_config_cache=/tmp/npm_cache npm install
+       npx vitest run
+       npm run build
+       firebase deploy --only hosting:tactics --project glimmerfall-shared
+   - Remove `/tmp/glimmerfall-tactics-build` and `/tmp/npm_cache` once deployment and
+     verification finish.
+
+3. VERIFIED AUTHOR IDENTITY (IF COMMITTING SOURCE):
+   Name:  EWilliamHertz
+   Email: 74967501+EWilliamHertz@users.noreply.github.com
+   Format: EWilliamHertz <74967501+EWilliamHertz@users.noreply.github.com>
+
+4. PRE-DEPLOY VERIFICATION:
+   Do NOT deploy or report completion until `vite build` succeeds cleanly with 0 errors,
+   all `vitest` unit/integration tests pass with 0 failures, Firebase Hosting serves
+   HTTP 200 on the deployed URL, and live runtime checks confirm zero console/page errors.
+
+================================================================================
+SECTION 2 — CANONICAL GLIMMERFALL LORE BIBLE & VISUAL DESIGN SYSTEM
+================================================================================
+2.1 COSMOLOGY & NARRATIVE
+- THE CRYSTAL HEART: The sentient geometric star-core that originally sustained a unified
+  world. When the Heart fractured during the Primordial Shattering (followed by the Nine
+  Days of Dimming), the realm broke into four floating tectonic plates hovering above an
+  astral abyss: THE FRACTURED NEXUS.
+- NEXUS OUTPOST CALDERA & STARLIGHT SANCTUARY HAVEN: Neutral convergence hubs bridging the
+  four broken plates where Champions, Couriers, and Tacticians clash over Glimmer Nodes —
+  crystallized veins of living memory and energy.
+- SEASON 1 CANONICAL ARC ("The Fractured Nexus", 10 Chapters): Survivors from each of the
+  four Plates converge toward Nexus Outpost Caldera across three movements: Chapters 1-3
+  (Embers), Chapters 4-6 (Debts), and Chapters 7-10 (Convergence).
+
+2.2 THE FOUR COVENANTS (FACTIONS) & BRAND COLORS
+1. SOLARI — Plate: Helios Spire | Theme: Solar Law, Dawn Ledger, Citadel Guardians, Aggro-Midrange
+   Accent Hex: #F2A900 (Radiant Gold) | Crest: /solari_nobg.png
+   Signature Traits: Guard shields, Nexus healing, Glimmer Node readying, sweeping solar light.
+2. UMBRI — Plate: Obsidian Veil | Theme: Ninefold Court, Graveglass memory-debt, Void Resurrection
+   Accent Hex: #9B30FF (Abyssal Violet) | Crest: /umbri_nobg.png
+   Signature Traits: Stealth, Lethal precision, Lifesteal sustain, sacrifice & Void reanimation.
+3. TERRA — Plate: Verdant Fault | Theme: Rootdeep Expanse, Living Leylines, Stone & Canopy Colossuses
+   Accent Hex: #22E07B (Emerald Vitality) | Crest: /terra_nobg.png
+   Signature Traits: Glimmer Node ramp, damage reduction, Overwhelm trample, regenerating Guard walls.
+4. AETHER — Plate: Astral Rift | Theme: Chronos Conclave, Eleven Time-Rings, Tempo & Spellcraft
+   Accent Hex: #00BFFF (Astral Cyan) | Crest: /aether_nobg.png
+   Signature Traits: Evasive flyers, Echo loops, hand-bounce tempo resets, spell-scaled bursts.
+
+2.3 CANONICAL VISUAL THEME TOKENS
+- Primary Obsidian Canvas   : #07080D
+- Elevated Glass Panels     : #0B0E17 (with subtle backdrop-blur and gold/faction borders)
+- Signature Gold Trim       : #F2A900 (highlight #FCE39D)
+- Display Typography        : Cinzel (Google Fonts) for titles, headers, and card plates
+- UI & Telemetry Typography : Inter / Plus Jakarta Sans + JetBrains Mono for stats & costs
+- Tactile Foil Aesthetics   : 24K Gold filigree frames, prismatic rainbow glint overlays on
+                              3-star / Hyper Rare bosses, zero sterile flat white screens.
+
+2.4 SEVEN CANONICAL DISCIPLINES (SHARED ACROSS MMORPG & IDLE)
+Combat | Rites | Flashes | Extraction | Forging | Binding | Weaving
+
+================================================================================
+SECTION 3 — COMPLETE 7-SITE ECOSYSTEM & PUBLIC ASSET MANIFEST
+================================================================================
+3.1 THE 7 EXISTING PUBLIC WEBSITES + GAME 8
+Always use this exact metadata in UNIVERSE_SITES so navigation matches the entire network:
+
+1. tcg    | "GlimmerFall TCG"        | tag: "TCG & STORE"    | badge: "✦ HOLO FOIL"  | #F2A900
+          | url: https://www.glimmerfalltcg.com
+          | thumb: https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_011_trim.webp
+          | thumbBg: https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-art/AWK_011_art.webp
+          | Genre: Flagship physical & digital 322-card TCG, Battle Arena, Deck Builder, Booster Sim, Store.
+          | Cross-world Quest ID: "tcg_arena_win"
+
+2. mmorpg | "GlimmerFall Online"     | tag: "2D MMORPG"      | badge: "24 ZONES · PVP"| #38BDF8
+          | url: https://www.glimmerfall.online
+          | thumb: https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-art/AWK_001_art.webp
+          | hoverThumb: /previews/mmorpg.webp
+          | Genre: 2D Pixel Action MMORPG, 24 zones, 7 Lv.99 Disciplines, Paragon 100, 3v3 Sieges, AetherSwap.
+
+3. manga  | "GlimmerFall Manga"      | tag: "SEASON 1 MANGA" | badge: "CH.01-10"     | #C084FC
+          | url: https://www.manga.glimmerfall.online
+          | thumb: https://uviycqegnbsx1wu2.public.blob.vercel-storage.com/manga/ch-01/001.jpg
+          | thumbSecondary: https://uviycqegnbsx1wu2.public.blob.vercel-storage.com/manga/ch-01/002.jpg
+          | Genre: Canonical 10-chapter serialized Season 1 web reader with OST sync.
+          | Cross-world Quest ID: "manga_ch1_read"
+
+4. idle   | "GlimmerFall Idle"       | tag: "IDLE RPG"       | badge: "LV.99 SQUADS" | #22E07B
+          | url: https://www.idle.glimmerfall.online
+          | thumb: https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-art/AWK_055_art.webp
+          | hoverThumb: /previews/idle.webp
+          | Genre: Squad-based Idle RPG (4-slot Entity teams, 7 Lv.99 disciplines, Astral Convergence prestige).
+
+5. crypts | "GlimmerFall: Crypts"    | tag: "ROGUELIKE"      | badge: "TWIN-STICK"   | #F59E0B
+          | url: https://www.crypts.glimmerfall.online
+          | thumb: https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-art/AWK_030_art.webp
+          | hoverThumb: /previews/crypts.webp
+          | Genre: Twin-stick roguelike dungeon crawler beneath the four plates.
+          | Cross-world Quest ID: "crypts_floor3_clear"
+
+6. jrpg   | "GlimmerFall Chronicles" | tag: "FF-STYLE JRPG"  | badge: "CTB · 10 CH." | #06B6D4
+          | url: https://www.jrpg.glimmerfall.online
+          | thumb: https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-art/AWK_084_art.webp
+          | hoverThumb: /previews/jrpg.webp
+          | Genre: FF-style Charge-Turn-Battle JRPG retelling Season 1 Chapters 1-10 with card relic sockets.
+
+7. wiki   | "GlimmerFall Wiki"       | tag: "WIKI & CODEX"   | badge: "CODEX · LORE" | #F4E3B8
+          | url: https://wiki.glimmerfall.online
+          | thumb: https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/static/codex-plate.jpg
+          | Genre: 184-page Universe Codex, 151 Entity Dossiers (/entities/<kebab-slug>/), 322-Card Oracle (/cards/), OST (/ost/).
+
+8. tactics| "GlimmerFall: Tactics"   | tag: "AUTO-BATTLER"   | badge: "SIEGE · 8 WORLDS"| #EC4899
+          | url: https://glimmerfall-tactics.web.app
+          | thumb: https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-art/AWK_024_art.webp
+          | Genre: Tactical 6x4 Grid Auto-Battler & Covenant Siege Strategy (THIS NEW GAME).
+
+3.2 LOCAL SOURCE DATA & COPYABLE PUBLIC ASSETS ON THIS MACHINE
+Inspect and reuse these exact files already on disk (DO NOT regenerate card data from scratch):
+- Canonical 322-Card Database (151 Entities, 82 Rites, 51 Flashes, 38 Relics):
+    `/home/ewilliamhe/GlimmerFall2/card_engine/designer_cards_322.json`
+  Exact JSON item schema (array of 322 objects):
+    {
+      "id": string (UUID),
+      "collector_number": number (1..322),
+      "set_code": "AWK",
+      "set_name": "First Edition: The Awakening",
+      "name": string,
+      "card_type": "Entity" | "Rite" | "Flash" | "Relic",
+      "faction": "Solari" | "Umbri" | "Terra" | "Aether",
+      "rarity": "Common" | "Uncommon" | "Rare" | "Mythic",
+      "cost": number,
+      "power": number | null,
+      "health": number | null,
+      "keywords": string | null,   // e.g. "Guard", "Evasive", "Lethal", "Overwhelm", "Stealth", "Lifesteal", "Shield"
+      "description": string,
+      "lore": string,
+      "image_url": "https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_XXX_trim.webp"
+    }
+  Build a lightweight generator script that compiles `designer_cards_322.json` into a clean typed
+  runtime catalog (`src/data/cardsCatalog.ts`) preserving `collector_number`, `name`, `card_type`,
+  `faction`, `rarity`, `cost`, `power`, `health`, `keywords`, `description`, `lore`, derived `slug`,
+  framed `cardUrl`, and borderless `artUrl`!
+- Canonical 8 Hyper Rare Chase Cards (AWK-H01 through AWK-H08):
+    `/home/ewilliamhe/GlimmerFall2/frontend/src/lib/hyperCards.js`
+  The 8 Hyper Rares (use as Final Act Bosses & Unlockable Supreme Avatars):
+    1. AWK-H01 | Citadel Seraph       | Solari | Entity | 7 cost | 5/7 | Evasive, Guard   | https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H01_hyper_v3.webp
+    2. AWK-H02 | Solar Flare          | Solari | Rite   | 6 cost | AoE 4 Dmg            | https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H02_hyper_v3.webp
+    3. AWK-H03 | The Nightfall King   | Umbri  | Entity | 7 cost | 7/7 | Void Reanimate   | https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H03_hyper_v3.webp
+    4. AWK-H04 | Void Leviathan       | Umbri  | Entity | 8 cost | 9/9 | Overwhelm/Sac    | https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H04_hyper_v3.webp
+    5. AWK-H05 | Gaia, The World-Soul | Terra  | Entity | 8 cost | 6/6 | Overwhelm/Nodes  | https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H05_hyper_v3.webp
+    6. AWK-H06 | Primeval Hydra       | Terra  | Entity | 7 cost | 7/7 | +2/+2 on Survive | https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H06_hyper_v3.webp
+    7. AWK-H07 | Singularity Engine   | Aether | Entity | 7 cost | 7/7 | 5 Spell-Burst    | https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H07_hyper_v3.webp
+    8. AWK-H08 | Reality Fracture     | Aether | Rite   | 6 cost | Mass Board Bounce| https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_H08_hyper_v3.webp
+- Official 4 TCG Starter Decks (40 cards each):
+    `/home/ewilliamhe/GlimmerFall2/GlimmerFall_Starter_Decks_Instructions.txt`
+  1. Solar Singularity   (Solari — SKU: GF-AWK-TD01, Showcase: Emberwing Courier)
+  2. The Graveglass Veil (Umbri  — SKU: GF-AWK-TD02, Showcase: Graveglass Oracle)
+  3. Fractured Continuum (Aether — SKU: GF-AWK-TD03, Showcase: Reality Fracture)
+  4. Gaia's Loop         (Terra  — SKU: GF-AWK-TD04, Showcase: Gaia, The World-Soul)
+- Copy lightweight public icons/previews/audio into `/home/ewilliamhe/glimmerfall-tactics/public/` from
+  `/home/ewilliamhe/GlimmerFall2/frontend/public/`:
+  - `glimmerfall-logo-256.png`, `solari_nobg.png`, `umbri_nobg.png`, `terra_nobg.png`, `aether_nobg.png`, `favicon.ico`
+  - `previews/mmorpg.webp`, `previews/idle.webp`, `previews/crypts.webp`, `previews/jrpg.webp`
+  - `audio/ambient_solari.mp3`, `ambient_umbri.mp3`, `ambient_terra.mp3`, `ambient_aether.mp3`
+  - `audio/attack.mp3`, `play.mp3`, `spell.mp3`, `nexus_hit.mp3`, `victory.mp3`, `defeat.mp3`, `draw.mp3`, `pass.mp3`
+- Shared Blob CDN Image URL Pattern (for any collector number `n` padded to 3 digits `001`..`322`):
+  - Framed Card WebP : `https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-cards/AWK_${pad3(n)}_trim.webp`
+  - Raw Art WebP     : `https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-art/AWK_${pad3(n)}_art.webp`
+  - Logo Fallback    : `https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/logos/glimmerfall-logo-256.png`
+  - Universe Backdrop: `https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/static/hero_bg-LEXvPiF25DW4GwYAIML7yqFaTveuiz.png`
+- Canonical 15-Track *Master Realm OST* (show active track & link to https://wiki.glimmerfall.online/ost/):
+  Act I (Dawn of the Shattered Sky): 01 Awakening of the Cosmos (4:12), 02 Starlight Sanctuary Haven (3:48), 03 The Fourfold Oath (5:02), 04 Sun Cathedral March (4:26)
+  Act II (Four Wounds): 05 Whispers in the Obsidian Veil (4:55), 06 Rootdeep Lullaby (3:31), 07 Mirrorgate Reverie (4:44), 08 The Fractured Nexus (6:08)
+  Act III (The Long War): 09 Ember of the Dawnforge (3:57), 10 Graveglass Waltz (4:19), 11 Bramble Warden's Vigil (5:12), 12 Chronos Ring Ascendant (4:36)
+  Act IV (Awakening): 13 CrystalEcho (3:44), 14 Caldera of the Granite Colossus (5:28), 15 Awakening of the Cosmos (Reprise) (6:15)
+
+================================================================================
+SECTION 4 — GAME DESIGN: "GLIMMERFALL: TACTICS"
+================================================================================
+Why this game completes the 8-World Universe:
+The existing 6 games cover TCG (1v1 cards), 2D Action MMORPG, Squad Idle RPG, Twin-Stick
+Roguelike, Turn-Based JRPG, plus Manga & Wiki. `GlimmerFall: Tactics` fills the missing
+genre pillar: a **Tactical 6x4 Grid Auto-Battler & Covenant Siege** where the 151 TCG Entities
+become autonomous pixel-framed combatants, the 38 Relics become forged gear items, the
+82 Rites act as strategic Act Decrees, the 51 Flashes trigger real-time mid-combat tactical
+interventions, and the 8 Hyper Rare Chase Cards reign as Convergence Bosses!
+
+4.1 CORE GAMEPLAY SYSTEMS (PURE DETERMINISTIC ENGINE + RICH CANVAS/DOM BATTLEBOARD)
+1. 6x4 TACTICAL RIFT GRID & 8-SLOT WARBAND BENCH:
+   - Rows 0-1 (+ Row 2 enemy frontline): Enemy Covenant Siege rows.
+   - Rows 2-3 (4x2 or 6x2 player zone on 6 columns x 4 rows): Player Tactical Deployment Zone.
+   - Drag-and-drop (`Equipment` mode) or Tap-to-Select -> Tap-Tile (`Touchscreen` mode) deployment
+     from the 8-slot Warband Bench up to the Commander's active Deployment Cap (starts at 3, scales
+     to 7 by investing Glimmer into "Surge Node Level").
+2. GLIMMER NODE ECONOMY & 5-CARD DRAFT SHOP:
+   - Draft Shop shows 5 Entities drawn from the active Warband Draft Pool (defaults to all 151
+     Entities, OR filtered/weighted by an imported TCG Starter Deck / Custom Deck!).
+   - Wave Income: Base 5 Glimmer + Win/Loss Streak bonus (+1/+2/+3) + Bank Interest (+1 Glimmer per
+     10 saved Glimmer, max +5 interest; raised to +6 with the Emberwing Tactician Commander unlocked
+     via `tcg_arena_win` on `www.glimmerfalltcg.com`!).
+   - Actions: Recruit Unit (1-5 Glimmer by rarity/cost), Reroll Shop (2 Glimmer, hotkey `D`),
+     Surge Node XP (+4 XP toward Deployment Cap for 4 Glimmer, hotkey `F`), Lock Shop (`L`),
+     Recall/Refund Unit (`E`).
+3. 3-STAR ASCENSION MERGING (ICONIC AUTO-BATTLER LOOP):
+   - Owning 3 copies of the same 1★ Entity anywhere on Bench + Board automatically fuses them
+     into a 2★ Ascended Unit (1.8x HP & Power, Silver Foil Border + particle burst).
+   - Owning 3 copies of a 2★ Entity fuses into a 3★ Mythic Sovereign (3.2x HP & Power, 24K Gold
+     Hyper-Foil aura + empowered ability multiplier!).
+4. 4 COVENANT SYNERGIES (2 / 4 / 6 THRESHOLDS) + 6 TACTICAL TRAITS:
+   - Covenants (based on distinct deployed Entities):
+     * Solari (2/4/6): Start combat with +150 / +350 / +700 Radiant Shield & heal Sanctuary +1 HP on wave win.
+     * Umbri  (2/4/6): +20% / +40% / +70% Lifesteal and attacks apply armor-shredding Shadow Mark.
+     * Terra  (2/4/6): +200 / +500 / +950 Max Health and regenerate 3% / 6% / 10% HP per second.
+     * Aether (2/4/6): +25% / +55% / +95% Attack & Mana Speed; Flashes refund 1 Energy on cast.
+   - Archetype Traits (derived deterministically from card keywords & descriptions):
+     * Vanguard (Guard), Aerial (Evasive), Shadowblade (Stealth/Lethal), Titan (Overwhelm),
+       Bastion (Shield), Arcanist (Rite/Spell synergy) — granting clear visual badge indicators
+       and tactical counterplay (e.g., Frontline Vanguards protect backline Arcanists while Aerial
+       assassins leap the enemy frontline!).
+5. CANONICAL 38 RELICS + 82 RITE DECREES + 51 FLASH INTERVENTIONS:
+   - RELIC FORGE (from the 38 `Relic` cards): Players loot Relics after milestone waves and attach
+     up to 2 Relics onto any deployed Entity for permanent stat & keyword boosts (e.g., `Radiant Shield`,
+     `Shadow Cloak`, `Ironwood Armor`).
+   - RITE DECREES (from the 82 `Rite` cards): At Act transitions (Waves 1, 6, 11, 16), draft 1 of 3
+     permanent Run Decrees modifying rules, economy, or Covenant scaling.
+   - REAL-TIME FLASH BAR (from the 51 `Flash` cards, Hotkeys `1-3` or Thumb Action Bar): During live
+     combat, Mana recharges so the Commander can manually aim/trigger tactical Flashes (`Chrono Shift`,
+     `Nature's Bounty`, `Aetheric Blast`, `Unmake`)! This keeps combat kinetic rather than passive.
+6. THREE COMPLETE PLAYABLE MODES:
+   - CAMPAIGN — THE FRACTURED SIEGE (4 Acts × 5 Waves = 20 Waves): Solari Helios Spire -> Umbri
+     Obsidian Veil -> Terra Verdant Fault -> Aether & Caldera Convergence. Waves 5, 10, 15, and 20
+     culminate in Boss Battles guarded by the 8 Hyper Rare Chase Cards (`AWK-H01`..`AWK-H08`) with
+     custom boss phase mechanics and 24K Gold boss frames!
+   - ENDLESS CONVERGENCE GAUNTLET: Scaling post-Wave 20 / dedicated endless ladder that posts high
+     scores and ratings to the live Firebase Top 50 International Leaderboard (`worlds/tactics/leaderboards/{uid}`).
+   - DAILY CALDERA TRIAL: Seeded deterministic UTC-date PRNG run (same starting Commander choices,
+     Relics, and enemy waves for all players worldwide each day) with daily seed badge.
+7. REAL-TIME SIMULATION ENGINE (`src/engine/combatEngine.ts`):
+   - Frame-rate independent / deterministic fixed-timestep simulation (`tickMs = 50ms`) supporting
+     `1x`, `2x`, and `4x` combat speed, clean visual unit tokens with circular/framed AWK artwork,
+     floating damage/heal numbers, projectile trails, ability mana bars, targeting lines, and Web Audio
+     SFX using `/audio/*.mp3` + Covenant-adaptive ambient music `/audio/ambient_<covenant>.mp3`.
+
+================================================================================
+SECTION 5 — DEEP TWO-WAY INTERACTIVITY ACROSS ALL 7 WEBSITES
+================================================================================
+Implement EVERY single integration below so players feel one seamless 8-world universe:
+
+5.1 UNIFIED 8-WORLD UNIVERSE PORTAL & `Nexus · 8 Worlds` SWITCHER
+- Reference implementation pattern: `/home/ewilliamhe/GlimmerFall2/frontend/src/components/UniverseNexus.jsx`
+- DEFAULT `/` ROUTE = Two-Screen 8-World Universe Portal Landing Page (bypass ONLY when URL query
+  contains `?autostart=1`):
+  * SCREEN 1 ("One Fractured Nexus · Eight Worlds"):
+    Render a **Symmetrical `3 - 2 - 3` Twin-Chevron Constellation** showing all 8 sites:
+      Row 1 (Upper ^):  `mmorpg` (left wing) | `tcg` (center peak ^)     | `manga` (right wing)
+      Row 2 (Keystones): `wiki` (left center) · [Golden Nexus Heart Gem] · `tactics` (right center, ACTIVE)
+      Row 3 (Lower v):  `idle` (left wing)   | `crypts` (center valley v)| `jrpg` (right wing)
+    Each card renders rich live artwork (`foil-card` holo spin for TCG, dual manga panels for Manga,
+    art + hover preview for games, codex plate for Wiki, AWK_024 Citadel Seraph art + SIEGE badge for
+    Tactics). Clicking `GlimmerFall: Tactics` advances smoothly to Screen 2; clicking any of the other
+    7 worlds opens that realm directly with `?controls=<equipment|touch>` appended!
+  * SCREEN 2 ("Choose How You Command"):
+    Hardware-auto-detected selector between:
+      1) `Equipment (Mouse & Keyboard)` — drag-and-drop board, hover inspect tooltips, hotkeys
+         (`D` Reroll, `F` Surge Node, `E` Sell, `Space` Fight, `1-3` Cast Flash), ZERO touch HUD clutter.
+      2) `Touchscreen (Mobile & Tablet)` — tap-to-select & tap-tile placement, large thumb-friendly
+         action bar, responsive horizontal Warband tray.
+    Includes Audio toggle + `"Enter Tactical Rift →"` primary CTA button.
+- PERSISTENT TOP-BAR `Nexus · 8 Worlds` SWITCHER BUTTON & MODAL:
+  * Always visible in the top header during gameplay (`data-testid="nexus-switcher-btn"`).
+  * Opens a modal showing all 8 worlds, highlighting `tactics` as `"Active Realm"`, and letting the
+    player toggle `Equipment` vs. `Touchscreen` or warp to any other website preserving `?controls=...`.
+- ALSO UPDATE THE EXISTING TCG NEXUS FILE ON THIS MACHINE (without breaking TCG tests):
+  * Inspect `/home/ewilliamhe/GlimmerFall2/frontend/src/components/UniverseNexus.jsx` and add the
+    8th world entry (`id: "tactics"`, `url: "https://glimmerfall-tactics.web.app"`) + update its label
+    from `7 Worlds` to `8 Worlds` with symmetric `3 - 2 - 3` Twin-Chevron layout when appropriate
+    (keeping `UniverseNexus.jsx` clean and running TCG's build/tests in `/tmp` if you touch it).
+
+5.2 SHARED CONTROL-MODE COOKIE (`gf_controls`) & QUERY PROTOCOL
+Implement verbatim so preferences roam seamlessly between `*.glimmerfall.online`, `www.glimmerfalltcg.com`,
+and `glimmerfall-tactics.web.app`:
+- Cookie Name: `gf_controls` (`"equipment"` | `"touch"`)
+  `domainAttr = host.endsWith("glimmerfall.online") ? "; domain=.glimmerfall.online" : ""`
+  `document.cookie = \`gf_controls=${clean}${domainAttr}; path=/; max-age=31536000; SameSite=Lax${secureAttr}\``
+- Also sync `localStorage.setItem("glimmerfall_control_mode", clean)` &
+  `localStorage.setItem("glimmerfall_touch_controls", clean === "touch" ? "1" : "0")` and dispatch
+  `window.dispatchEvent(new CustomEvent("gf-control-mode-change", { detail: { controlMode: clean } }))`.
+- Priority order on load: `?controls=equipment|touch` query param -> `gf_controls` cookie ->
+  `localStorage.glimmerfall_control_mode` -> hardware `pointer: coarse` / `maxTouchPoints` detection.
+- Always append `?controls=<mode>` when constructing outbound links to the other 7 websites.
+
+5.3 SHARED FIREBASE (`glimmerfall-shared`) AUTH, GLIMMER PASS & TWO-WAY CROSS-WORLD REWARDS
+Use the exact canonical Firebase configuration shared across the entire GlimmerFall network
+(NEVER create a separate Firebase project — players log in once with their Glimmer Pass!):
+
+```ts
+export const firebaseConfig = {
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyAQRVknWk24uptdf2aZb-U5M7O-C3H1Thw",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "glimmerfall-shared.firebaseapp.com",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "glimmerfall-shared",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "glimmerfall-shared.firebasestorage.app",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "154285910211",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:154285910211:web:a4f90012b5596e138ada76",
+};
+```
+
+Auth & SSO Contract (matching `/home/ewilliamhe/GlimmerFall2/frontend/src/lib/firebase.js`):
+- `WORLD_ID = "tactics"`.
+- Google OAuth (`signInWithPopup` + fallback `signInWithRedirect`) AND Email/Password registration +
+  `sendEmailVerification` gate (all Firestore writes to quests/stats/leaderboards require
+  `auth.currentUser?.emailVerified === true` per `firestore.rules`).
+- Support `?gf_sso=<customToken>` SSO auto-login query parameter on load (`signInWithCustomToken`)
+  and clean it from the URL via `history.replaceState`.
+- Sync `gf_fb_uid` cookie + non-blocking session cookie sync to `https://www.glimmerfall.online/api/firebase/session`.
+- Build a **Glimmer Pass Drawer** accessible from the header showing:
+  * Player avatar, `displayName`, verified badge, `globalLevel`, `totalXP`, `currencies.glimmer`,
+    `currencies.shards`, and live summary across ALL 8 GlimmerFall worlds!
+
+CRITICAL TWO-WAY FIRESTORE INTERACTIVITY:
+1) INBOUND CROSS-WEBSITE UNLOCKS (Tactics reads progress earned on the other websites!):
+   Subscribe in real time to `users/{uid}/quests/*`, `users/{uid}/stats/{tcg,mmorpg,idle,crypts,jrpg}`,
+   and `users/{uid}/achievements/*`:
+   - `manga_ch1_read` (completed on `www.manga.glimmerfall.online`) -> Unlocks **Solari Sun-Cathedral Board Skin** + **Fractured Survivor Banner** in Tactics!
+   - `tcg_arena_win` (completed on `www.glimmerfalltcg.com`) -> Unlocks **Emberwing Courier Tactician Commander** (+1 Max Glimmer Interest per wave + Holographic Foil Shop Frames)!
+   - `crypts_floor3_clear` (completed on `www.crypts.glimmerfall.online`) -> Unlocks **Graveglass Crypt-Lord Commander** (+15 Starting Sanctuary HP + 1 Free Relic Reforge per Act)!
+   - Presence of `stats/mmorpg`, `stats/idle`, `stats/jrpg`, `stats/tcg`, `stats/crypts` -> Activates **Cross-Realm Resonance** (+5% Bonus Score & Glimmer Shards per linked world, up to +25%) and displays a live **"Connected Realms Ledger"** showing the player's actual level/progress fetched from their other GlimmerFall games (with clickable deep-links to visit & progress missing quests!).
+   - Provide a transparent **Commander & Unlocks Armory** tab showing every cross-website unlock condition and live lock/unlock status so players immediately see how the 7 websites empower Game 8.
+
+2) OUTBOUND CROSS-WEBSITE REWARDS (Tactics writes progress back to shared Firestore!):
+   - Cloud Save & Stats (`users/{uid}/stats/tactics`):
+     Persist `worldId: "tactics"`, `wins`, `gamesPlayed`, `highestCampaignAct`, `highestEndlessWave`,
+     `bestRating`, `favoriteCovenant`, `unlockedCommanders`, and serialized `savedRunSnapshot` (allowing
+     resume across devices!).
+   - Cross-World Quest (`users/{uid}/quests/tactics_rift_conqueror`):
+     Clearing Act I Wave 5 (or reaching Wave 5 in any run) marks `status: "completed"`,
+     `worldId: "tactics"`, `rewardClaimed: true`, and atomically awards `increment(500)` to
+     `users/{uid}.currencies.glimmer` + `increment(50)` to `users/{uid}.totalXP` (usable in TCG,
+     MMORPG, Idle, and across the Glimmer Pass!).
+   - Shared Inventory Item (`users/{uid}/inventory/tactics_convergence_crest`):
+     Beating Act IV Wave 20 grants a canonical cosmetic item in shared inventory (`category: "crest"`,
+     `name: "Tactics Convergence Sovereign Crest"`, `worldId: "tactics"`).
+   - 4 Firestore Achievements (`users/{uid}/achievements/<id>` with `+25` to `+50` `totalXP` increments):
+     * `tactics_first_victory`       ("First Breach Sealed" — Clear Act I Wave 5)
+     * `tactics_three_star_ascension`("Prismatic Ascension" — Forge any 3★ Sovereign Entity)
+     * `tactics_hyper_boss_slayer`   ("Shatterer of Legends" — Defeat a 24K Gold Hyper Rare Boss)
+     * `tactics_convergence_wave_15` ("Grand Tactician of Caldera" — Reach Endless Wave 15)
+   - Live Top 50 International Leaderboard (`worlds/tactics/leaderboards/{uid}`):
+     Fields: `uid`, `displayName`, `country` (selectable ISO-2 code rendered with country flag badge),
+     `covenant`, `rating`, `bestWave`, `highestAct`, `updatedAt`. Publicly readable even when signed out!
+
+3) MANDATORY FIRESTORE RULES UPDATE (`firestore.rules`):
+   `/home/ewilliamhe/GlimmerFall2/firestore.rules` line 34 currently restricts `users/{uid}/stats/{worldId}`
+   to `worldId in ['tcg', 'mmorpg', 'manga', 'idle', 'crypts', 'jrpg']`.
+   YOU MUST update line 34 to:
+     `&& worldId in ['tcg', 'mmorpg', 'manga', 'idle', 'crypts', 'jrpg', 'tactics']`
+   and deploy it safely before testing Cloud Save:
+     `firebase deploy --only firestore:rules --project glimmerfall-shared`
+
+5.4 DIRECT TCG DECK BRIDGES, WIKI CODEX LINKS, OST & TELEMETRY
+- TCG STARTER DECK & DECK-LIST WARBAND IMPORTER / EXPORTER:
+  * "Import TCG Deck" modal inside the Army Prep & Compendium screens:
+    1) 1-Click Presets for the 4 official TCG Starter Decks (`Solar Singularity`, `The Graveglass Veil`,
+       `Fractured Continuum`, `Gaia's Loop`) weighting the Draft Shop toward those decks' Entities,
+       Relics, Rites, and Flashes!
+    2) Custom Deck Parser: paste any plain-text deck list (`3x Emberwing Courier`, `[AWK #011]`, or
+       JSON from `www.glimmerfalltcg.com/deck-builder`) — resolves matching Entities/Relics/Spells from
+       the 322-card catalog, activates a custom Warband Pool + Bonus Covenant Synergy preview, AND lets
+       players copy/export their current Tactics Warband back as a 40-card `www.glimmerfalltcg.com` decklist!
+- WIKI CODEX & TCG ORACLE DEEP-LINKS:
+  * Every Unit / Relic / Rite / Flash Inspect Drawer displays its lore quote, full stats, high-res framed
+    card toggle (Art vs. Holographic Framed Card), and two external buttons:
+    - `"Open Lore Dossier on Wiki ↗"` -> `https://wiki.glimmerfall.online/entities/${kebabSlug(card.name)}/?controls=${mode}`
+      (or `https://wiki.glimmerfall.online/cards/?controls=${mode}` for non-Entities)
+    - `"Inspect Card on TCG ↗"` -> `https://www.glimmerfalltcg.com/cards?controls=${mode}`
+- INTEGRATED MASTER REALM OST BAR:
+  * Subtle collapsible music controller playing the loopable Covenant ambient MP3s during battle with
+    current canonical Master Realm OST track label and `"Full 15-Track Score on Wiki ↗"` link to
+    `https://wiki.glimmerfall.online/ost/?controls=${mode}`.
+- NON-BLOCKING UNIVERSE TELEMETRY BEACON:
+  * On key events (`portal_enter`, `match_start`, `act_clear`, `hyper_boss_defeat`, `deck_import`),
+    send fire-and-forget `fetch("https://www.glimmerfalltcg.com/api/telemetry/event", { method: "POST",
+    headers: { "Content-Type": "application/json" }, keepalive: true, body: JSON.stringify({ source:
+    "tactics", eventType, controlMode, metadata }) }).catch(() => {})`.
+
+================================================================================
+SECTION 6 — FIREBASE HOSTING DEPLOYMENT & TEST VERIFICATION RUNBOOK
+================================================================================
+The local `firebase` CLI (`15.37.0`) is ALREADY authenticated on GCP/Firebase project `glimmerfall-shared`.
+IMPORTANT: Project `glimmerfall-shared` already has default site `glimmerfall-shared`. Use Firebase Hosting
+multi-site targets so you NEVER overwrite any other site!
+
+6.1 FIREBASE HOSTING SETUP COMMANDS
+1. Verify or create the dedicated Hosting site `glimmerfall-tactics`:
+     firebase hosting:sites:list --project glimmerfall-shared
+     # If "glimmerfall-tactics" is not listed, create it:
+     firebase hosting:sites:create glimmerfall-tactics --project glimmerfall-shared
+2. Configure `/home/ewilliamhe/glimmerfall-tactics/.firebaserc`:
+   {
+     "projects": {
+       "default": "glimmerfall-shared"
+     },
+     "targets": {
+       "glimmerfall-shared": {
+         "hosting": {
+           "tactics": [
+             "glimmerfall-tactics"
+           ]
+         }
+       }
+     }
+   }
+3. Configure `/home/ewilliamhe/glimmerfall-tactics/firebase.json`:
+   {
+     "hosting": {
+       "target": "tactics",
+       "public": "dist",
+       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+       "rewrites": [
+         { "source": "**", "destination": "/index.html" }
+       ],
+       "headers": [
+         {
+           "source": "/assets/**",
+           "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+         }
+       ]
+     }
+   }
+4. Deploy updated `firestore.rules` (first!) and Hosting target from `/tmp/glimmerfall-tactics-build`:
+     firebase deploy --only firestore:rules --project glimmerfall-shared
+     firebase deploy --only hosting:tactics --project glimmerfall-shared
+5. Note on Google OAuth Authorized Domains:
+   Confirm that `glimmerfall-tactics.web.app` (and `www.tactics.glimmerfall.online` if connected) is
+   automatically authorized under Firebase Auth (`glimmerfall-shared.firebaseapp.com` handles `.web.app`
+   by default in Firebase Auth!). Test live HTTP 200 on `https://glimmerfall-tactics.web.app`.
+
+6.2 AUTOMATED VERIFICATION REQUIREMENTS (ALL MUST PASS BEFORE FINISHING)
+1. Unit & Engine Tests (`npx vitest run`):
+   - Card catalog integrity test: verifies all 322 cards + 8 Hyper Rares load cleanly (151 Entities,
+     82 Rites, 51 Flashes, 38 Relics) with valid Blob CDN URLs.
+   - 3-Star Ascension Merge test: verifies 3× 1★ -> 2★ (1.8x stats) and 3× 2★ -> 3★ (3.2x stats)
+     preserving Relic slots cleanly.
+   - Covenant & Archetype Synergy computation test (`2/4/6` thresholds + deduped Entity counting).
+   - Economy & Interest math test (streak + base 5G/10G interest + TCG Commander +6G cap override).
+   - Deterministic combat simulation test: verifies 2v2 battle with Guard priority, Evasive bypass,
+     Lifesteal healing, Lethal instant kill, and Shield absorption finishes deterministically without NaN.
+   - TCG Deck Importer parser test: verifies parsing both Starter Decks and custom `[AWK #XXX]` lists.
+   - Control Mode cookie & query synchronization test (`gf_controls` read/write/`?controls=touch`).
+2. Production Build Check (`npm run build`):
+   - TypeScript typecheck (`tsc --noEmit`) + Vite production bundle build with 0 errors and compact
+     code-split initial JS chunk size.
+3. Live Deployed Smoke Check:
+   - Verify `curl -sI https://glimmerfall-tactics.web.app` returns `HTTP/2 200`.
+   - Open live `https://glimmerfall-tactics.web.app` in headless browser (Playwright/Chromium if installed)
+     or inspect DOM/console telemetry: confirm Screen 1 8-World Twin-Chevron renders cleanly, Screen 2
+     Equipment/Touch toggles work, entering the tactical arena loads card art without broken images,
+     starting Wave 1 combat runs smoothly, International Leaderboard reads from Firestore, and 0 console
+     or page errors occur.
+4. Cleanup:
+   - Remove temporary build folder `/tmp/glimmerfall-tactics-build` and `/tmp/npm_cache` (so `/home`
+     stays clean with zero `node_modules` or `dist` left in `/home/ewilliamhe/glimmerfall-tactics`),
+     verify `df -h /home`, and present only public URLs in your final report!
+================================================================================
+END OF MASTER PROMPT — BEGIN EXECUTION IMMEDIATELY UPON PASTING INTO FRESH CHAT
+================================================================================

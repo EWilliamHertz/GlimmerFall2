@@ -27,11 +27,11 @@ service cloud.firestore {
                .hasOnly(['displayName', 'avatar', 'emailVerified', 'lastSeenWorld', 'updatedAt']));
       allow delete: if false;
 
-      // Per-world stats across all 6 GlimmerFall realms
+      // Per-world stats across all GlimmerFall realms
       match /stats/{worldId} {
         allow read: if isOwner(uid);
         allow create, update: if isVerifiedOwner(uid)
-          && worldId in ['tcg', 'mmorpg', 'manga', 'idle', 'crypts', 'jrpg'];
+          && worldId in ['tcg', 'mmorpg', 'manga', 'idle', 'crypts', 'jrpg', 'tactics'];
         allow delete: if false;
       }
 

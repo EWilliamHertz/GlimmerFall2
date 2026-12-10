@@ -1,0 +1,408 @@
+================================================================================
+                  GLIMMERFALL TCG — FIRST EDITION: THE AWAKENING
+              OFFICIAL STARTER DECK INSTRUCTIONS & PLAYER GUIDE
+================================================================================
+
+Official Website & Digital Arena : https://www.glimmerfalltcg.com
+Official Wiki & 322-Card Oracle  : https://wiki.glimmerfall.online
+GlimmerFall Universe Network     : www.glimmerfall.online |
+                                   www.manga.glimmerfall.online |
+                                   www.idle.glimmerfall.online |
+                                   www.crypts.glimmerfall.online |
+                                   www.jrpg.glimmerfall.online
+
+--------------------------------------------------------------------------------
+1. WHAT IS INSIDE EACH STARTER DECK
+--------------------------------------------------------------------------------
+Each First Edition: The Awakening (AWK) Starter Deck is a balanced, ready-to-play
+40-card mono-faction deck built for immediate 1v1 tabletop play right out of the
+box:
+
+  * 40 Cards Total per Deck (39 Regular + 1 Holographic Foil Showcase Card)
+  * Pure Mono-Faction Synergy (Solari, Umbri, Aether, or Terra)
+  * Maximum 3 Copies of Any Card (counting Regular + Holographic Foil combined)
+  * Balanced Across All Four Decks (audited across 6,000 simulated 1v1 matches,
+    with every deck between 48.97% and 51.07% overall win rate)
+
+The Four Official Starter Decks:
+  1. Solar Singularity   (Solari — Light / Aggro-Midrange)  [SKU: GF-AWK-TD01]
+  2. The Graveglass Veil (Umbri  — Void / Control-Attrition)[SKU: GF-AWK-TD02]
+  3. Fractured Continuum (Aether — Spells / Tempo-Control)  [SKU: GF-AWK-TD03]
+  4. Gaia's Loop         (Terra  — Growth / Ramp-Protection)[SKU: GF-AWK-TD04]
+
+--------------------------------------------------------------------------------
+2. HOW TO PLAY — QUICK-START RULES
+--------------------------------------------------------------------------------
+
+OBJECTIVE
+  Each player starts with 30 Nexus Health. Reduce your opponent's Nexus to 0 HP
+  to win the match.
+
+SETUP
+  1. Each player shuffles their 40-card deck and places it in their Deck Zone.
+  2. Decide who goes first (coin flip or die roll).
+  3. Both players draw a 5-card opening hand.
+  4. Each player starts at 30 Nexus Health and 0 Glimmer Nodes.
+
+TURN SEQUENCE
+  1. AWAKENING PHASE
+     - Ready all of your exhausted Entities and Glimmer Nodes.
+     - Refill your available Energy to match your current number of Glimmer
+       Nodes.
+     - Trigger any "At your Awakening Phase" abilities (such as Graveglass
+       Oracle).
+
+  2. DRAW & CHARGE GLIMMER NODE
+     - Draw 1 card from the top of your deck.
+     - Once per turn, you may place any 1 card from your hand face-down into
+       your Resonance Row as a Glimmer Node. This permanently increases your
+       Max Energy by +1 (up to 12) and grants +1 Energy immediately this turn.
+
+  3. MAIN & COMBAT ACTIONS (IN ANY ORDER)
+     - Spend Energy to deploy Entities, play or attach Relics, cast Rites, and
+       cast Flashes.
+     - Entities enter the battlefield READY (no summoning sickness) and may
+       attack the turn they are deployed.
+     - Declare attacks with your ready Entities against the enemy Nexus or
+       opposing Entities. Exhaust an Entity when it attacks.
+     - When two Entities fight, they deal damage equal to their Power to each
+       other simultaneously. An Entity reduced to 0 Health is destroyed and
+       placed in its owner's Void (discard pile).
+     - You may weave playing cards and declaring attacks in any order during
+       your turn.
+
+  4. END PHASE
+     - End-of-turn effects resolve (such as "until End Phase" buffs expiring or
+       Ironwood Armor healing attached Entities).
+     - Pass the turn to your opponent.
+
+CARD TYPES
+  * ENTITY : Warriors, beasts, and avatars deployed to the battlefield. They
+             have Power / Health stats and enter ready to attack.
+  * RITE   : Slow spells cast during your own turn for major board, removal,
+             card-draw, or ramp effects, then placed in the Void.
+  * FLASH  : Fast spells that can be cast during EITHER player's turn whenever
+             you have enough unspent Energy (e.g., surprise combat buffs or
+             instant removal).
+  * RELIC  : Permanent artifacts that either sit on your board or attach to an
+             Entity to boost its stats and grant keywords.
+
+OFFICIAL KEYWORDS REFERENCE
+  * GUARD     : Opponents must attack a Guard Entity before they can attack your
+                Nexus or your non-Guard Entities.
+  * EVASIVE   : Bypasses Guard and can attack the enemy Nexus directly.
+  * STEALTH   : Cannot be attacked while Stealthed. Attacking breaks Stealth.
+  * LETHAL    : Any amount of damage dealt to an Entity destroys it immediately.
+  * OVERWHELM : Excess combat damage dealt past a Guard's Health spills over
+                directly to the enemy Nexus.
+  * LIFESTEAL : Damage dealt by this Entity also heals your Nexus by that amount.
+  * SHIELD    : Absorbs the first instance of damage dealt to this Entity.
+  * ECHO      : When cast, returns a copy of the spell to your hand costing 1
+                more.
+
+--------------------------------------------------------------------------------
+3. DECK 1: SOLAR SINGULARITY (SOLARI) — SKU: GF-AWK-TD01
+--------------------------------------------------------------------------------
+Faction        : Solari (Light · Aggro-Midrange)
+Holo Showcase  : 1x Emberwing Courier (HOLO)
+Box Back Cards : Emberwing Courier, Dawnblade Templar, Decree of the Sun
+Playstyle      : Fast celestial pressure, Nexus healing, Guard shields, and
+                 punishing board sweeps that close games quickly.
+
+HOW TO PLAY SOLAR SINGULARITY
+  * Early Game (Turns 1–3): Deploy Sunspire Acolyte, Firstlight Scout, and
+    Emberwing Courier to chip away at the opponent's Nexus early. Every Nexus
+    hit from Emberwing Courier readies a Glimmer Node, letting you deploy extra
+    threats or cast Judgement of the Sun ahead of schedule.
+  * Mid Game (Turns 4–5): Protect your board with Dawnblade Templar, Golden
+    Lion, Radiant Shield, and Haloed Bastion. Keep your Nexus topped off with
+    Luminous Guide and Radiant Blessing so Morningstar Knight comes down for
+    4 Energy instead of 5.
+  * Late Game (Turns 6–7): Close out stalled boards over the top with Evasive
+    heavy hitters—Sunfire Drake and Blazing Seraph—which sweep opposing blockers
+    on entry while threatening lethal Nexus damage.
+
+OPENING HAND TIPS (WHAT TO KEEP)
+  * Look for 1–2 early drops (Sunspire Acolyte, Emberwing Courier, Luminous
+    Guide) plus a mid-game anchor (Dawnblade Templar or Judgement of the Sun).
+  * Turn high-cost duplicates (Blazing Seraph, Divine Verdict, Sunfire Drake)
+    into Glimmer Nodes early if you already have steady pressure.
+
+KEY COMBOS
+  * Emberwing Courier + Radiant Shield / Haloed Bastion: Turns your 2/1 Courier
+    into a durable attacker that keeps readying Glimmer Nodes turn after turn.
+  * Luminous Guide + Sunspire Acolyte -> Morningstar Knight: Healing keeps you
+    at 30 HP so Morningstar Knight drops a full turn early as a 6/5 Overwhelm.
+  * Solari Standard Bearer + Sunspire Archon: Buffs your entire board to +2/+1,
+    turning even 1- and 2-cost Solari Entities into major threats.
+
+COMPLETE 40-CARD DECKLIST — SOLAR SINGULARITY (39 Regular + 1 Holo)
+  1x  Firstlight Scout          [AWK #013] Entity | Cost 1 | 1/2 | Evasive
+      When deployed, look at the top card of your deck. You may put it on the bottom.
+  3x  Sunspire Acolyte          [AWK #110] Entity | Cost 1 | 2/1
+      Whenever this Entity deals damage to an enemy, heal your Nexus 1.
+  2x  Emberwing Courier         [AWK #011] Entity | Cost 2 | 2/1
+  1x  Emberwing Courier (HOLO)  [AWK #011] Entity | Cost 2 | 2/1 (Holographic Foil)
+      When this Entity deals damage to a Nexus, ready one Glimmer Node you control.
+  2x  Luminous Guide            [AWK #010] Entity | Cost 2 | 1/3
+      Whenever another Solari Entity enters, heal your Nexus 1.
+  2x  Radiant Blessing          [AWK #118] Rite   | Cost 2
+      Heal your Nexus 4 and draw a card.
+  2x  Radiant Shield            [AWK #006] Relic  | Cost 2
+      Attached Entity gets +1/+2 and Guard.
+  3x  Dawnblade Templar         [AWK #003] Entity | Cost 3 | 3/3 | Guard
+  2x  Solari Standard Bearer    [AWK #131] Entity | Cost 3 | 3/3
+      Other friendly Solari Entities get +1/+0.
+  3x  Judgement of the Sun      [AWK #127] Rite   | Cost 3
+      Deal 4 damage to target enemy Entity. If it is destroyed this way, gain 2 Energy this turn.
+  2x  Haloed Bastion            [AWK #012] Relic  | Cost 3
+      Attached Entity gets +2/+2 and gains Guard.
+  3x  Golden Lion               [AWK #140] Entity | Cost 4 | 5/4 | Guard
+      When deployed, another target Solari Entity you control gets +1/+1.
+  2x  Zenith Inquisitor         [AWK #007] Entity | Cost 4 | 5/3 | Shield
+      When deployed, if you control another Solari Entity, deal 2 damage to any target.
+  2x  Decree of the Sun         [AWK #005] Rite   | Cost 4
+      Destroy all Entities with Power 4 or greater.
+  3x  Morningstar Knight        [AWK #147] Entity | Cost 5 | 6/5 | Overwhelm
+      Costs 1 less if your Nexus is at full Health.
+  2x  Sunspire Archon           [AWK #151] Entity | Cost 5 | 4/6 | Guard
+      Other friendly Entities get +1/+1.
+  2x  Divine Verdict            [AWK #152] Rite   | Cost 6
+      Destroy target Entity. Heal your Nexus equal to its Power.
+  2x  Sunfire Drake             [AWK #154] Entity | Cost 6 | 6/6 | Evasive
+      When deployed, deal 2 damage to all opposing Entities.
+  1x  Blazing Seraph            [AWK #155] Entity | Cost 7 | 7/7 | Evasive, Overwhelm
+      When deployed, deal 3 damage to all enemies.
+
+--------------------------------------------------------------------------------
+4. DECK 2: THE GRAVEGLASS VEIL (UMBRI) — SKU: GF-AWK-TD02
+--------------------------------------------------------------------------------
+Faction        : Umbri (Void · Control & Attrition)
+Holo Showcase  : 1x Graveglass Oracle (HOLO)
+Box Back Cards : Shadow Cloak, Graveglass Oracle, The Nightfall King
+Playstyle      : Lethal trades, Lifesteal sustain, hand disruption, pinpoint
+                 removal, and Void resurrection led by The Nightfall King.
+
+HOW TO PLAY THE GRAVEGLASS VEIL
+  * Early Game (Turns 1–3): Establish value and control with Gloom Bat
+    (Evasive + Lifesteal), Void Stalker (Lethal), and Soul Drain. Deploy
+    Graveglass Oracle early to recycle cards from your Void and draw an extra
+    card every Awakening Phase.
+  * Mid Game (Turns 4–5): Pick off key opposing threats with Nightblade
+    Infiltrator, Soul Tithe, Unmake (Flash), and Abyssal Grasp (which refunds
+    2 Energy when felling a 5+ Power giant). Attack the opponent's hand with
+    Gloam Reaper while Shadow Cloak shields your key engine from removal.
+  * Late Game (Turns 6–7): Outgrind any opponent using Ravenous Echo (returning
+    to hand for 1 Energy whenever another Entity dies), Sepulcher Warden, and
+    The Nightfall King—a 7/7 powerhouse that resurrects your strongest Entity
+    straight from the Void back onto the battlefield.
+
+OPENING HAND TIPS (WHAT TO KEEP)
+  * Prioritize Gloom Bat, Void Stalker, Soul Drain, and Graveglass Oracle.
+  * Hold Unmake for instant-speed disruption during your opponent's turn, or
+    use Abyssal Grasp against Terra/Solari high-Power finishers.
+
+KEY COMBOS
+  * Shadow Cloak + Graveglass Oracle: Makes your card-draw engine untargetable
+    by enemy Spells and Relics.
+  * Nightblade Infiltrator / Soul Drain -> Abyssal Hound: Destroying any Entity
+    triggers Abyssal Hound's +2/+0 bonus, turning it into a 6/3 Lifesteal swing.
+  * The Nightfall King -> Sepulcher Warden / Ravenous Echo / The Nightfall King:
+    Reanimates massive threats from the Void to overwhelm exhausted opponents.
+
+COMPLETE 40-CARD DECKLIST — THE GRAVEGLASS VEIL (39 Regular + 1 Holo)
+  2x  Shadow Cloak              [AWK #031] Relic  | Cost 1
+      Attached Entity cannot be targeted by enemy Spells or Relics.
+  3x  Void Stalker              [AWK #026] Entity | Cost 2 | 2/2 | Lethal
+  3x  Gloom Bat                 [AWK #170] Entity | Cost 2 | 2/3 | Evasive, Lifesteal
+  3x  Soul Drain                [AWK #176] Rite   | Cost 2
+      Deal 3 damage to target Entity. Heal your Nexus 3.
+  2x  Graveglass Oracle         [AWK #036] Entity | Cost 3 | 1/4
+  1x  Graveglass Oracle (HOLO)  [AWK #036] Entity | Cost 3 | 1/4 (Holographic Foil)
+      At your Awakening Phase, you may put a card from your Void on the bottom of your deck. If you do, draw a card.
+  2x  Soul Tithe                [AWK #044] Rite   | Cost 3
+      Target opponent sacrifices an Entity with the lowest Power among Entities they control.
+  3x  Abyssal Hound             [AWK #183] Entity | Cost 3 | 4/3 | Lifesteal
+      Gets +2/+0 if an Entity was destroyed this turn.
+  3x  Nightblade Infiltrator    [AWK #189] Entity | Cost 3 | 2/4 | Stealth
+      When deployed, destroy target enemy Entity with Power 2 or less.
+  2x  Ebon Duelist              [AWK #045] Entity | Cost 3 | 3/3
+      Whenever this Entity strikes or is struck, it gets +1/+0 until End Phase.
+  2x  Gloam Reaper              [AWK #049] Entity | Cost 4 | 4/3 | Stealth
+      Whenever this Entity deals damage to a Nexus, that player discards a card.
+  3x  Unmake                    [AWK #050] Flash  | Cost 4
+      Destroy target Entity. You lose 1 Health.
+  3x  Abyssal Grasp             [AWK #195] Rite   | Cost 4
+      Destroy target enemy Entity with Power 5 or greater. Gain 2 Energy this turn.
+  3x  Ravenous Echo             [AWK #041] Entity | Cost 5 | 4/4 | Lethal
+      When another Entity is destroyed, you may pay 1. If you do, return this Entity to its owner's hand.
+  2x  Sepulcher Warden          [AWK #047] Entity | Cost 6 | 3/7 | Guard
+      When deployed, return target Entity with cost 2 or less from your Void to your hand.
+  3x  The Nightfall King        [AWK #030] Entity | Cost 7 | 7/7
+      When deployed, return target Entity from your Void to play.
+
+--------------------------------------------------------------------------------
+5. DECK 3: FRACTURED CONTINUUM (AETHER) — SKU: GF-AWK-TD03
+--------------------------------------------------------------------------------
+Faction        : Aether (Spells · Tempo & Control)
+Holo Showcase  : 1x Reality Fracture (HOLO)
+Box Back Cards : Aetheric Blast, Reality Fracture, The Infinite Loop
+Playstyle      : Card advantage, Evasive flyers, bounce-tempo disruption,
+                 board resets with Reality Fracture, and extra turns.
+
+HOW TO PLAY FRACTURED CONTINUUM
+  * Early Game (Turns 1–3): Build card advantage and chip pressure with Formula
+    of Sparks, Riftblade Scout, Flowbook, and Mind Sculptor. Keep your hand
+    full so Aetheric Blast (Flash) deals massive instant-speed damage to enemy
+    attackers.
+  * Mid Game (Turns 4–5): Dictate combat tempo with Chrono Shift (Flash bounce),
+    Gravity Well (deals 2 to all enemy Entities and exhausts them), and Astral
+    Drake. Chain spells together to deploy Aether Golem at a steep discount
+    while Stormweaver pings the enemy Nexus with every spell cast.
+  * Late Game (Turns 6–7): Reset crowded enemy boards with Reality Fracture
+    (bouncing all Entities to hand, then redeploying your cheap Evasive flyers
+    first), or chain The Infinite Loop to take an extra turn and finish the
+    opponent before they can respond.
+
+OPENING HAND TIPS (WHAT TO KEEP)
+  * Look for Flowbook, Formula of Sparks, Riftblade Scout, or Mind Sculptor
+    plus either Gravity Well or Chrono Shift for mid-game control.
+  * Because Aetheric Blast scales with your hand size, avoid emptying your hand
+    unnecessarily when holding it.
+
+KEY COMBOS
+  * Flowbook -> Aetheric Blast / Aether Golem: Refills your hand to supercharge
+    Aetheric Blast and discount Aether Golem on the same turn.
+  * Stormweaver + Formula of Sparks + Chrono Shift / Flowbook: Turns every
+    tempo spell into direct Nexus burn.
+  * Reality Fracture -> Rift Titan / Evasive Flyers: Clears enemy Guards and
+    Relic-buffed giants back to hand, leaving the sky wide open.
+
+COMPLETE 40-CARD DECKLIST — FRACTURED CONTINUUM (39 Regular + 1 Holo)
+  2x  Formula of Sparks         [AWK #091] Rite   | Cost 1
+      Create two 1/1 Spark tokens with Evasive.
+  2x  Riftblade Scout           [AWK #285] Entity | Cost 2 | 2/2 | Evasive
+  3x  Flowbook                  [AWK #087] Rite   | Cost 2
+      Draw 2 cards.
+  2x  Chrono Shift              [AWK #079] Flash  | Cost 2
+      Return target Entity to its owner's hand.
+  3x  Gravity Warden            [AWK #295] Entity | Cost 3 | 2/5 | Guard
+      Opposing Entities lose Charge when deployed.
+  3x  Gravity Well              [AWK #296] Rite   | Cost 3
+      Deal 2 damage to all opposing Entities and exhaust them.
+  3x  Temporal Duelist          [AWK #298] Entity | Cost 3 | 3/3 | Evasive
+      Prevent all combat damage dealt to this Entity while it is attacking.
+  3x  Mind Sculptor             [AWK #083] Entity | Cost 3 | 2/2
+      When deployed, look at the top three cards of your deck. Put one into your hand and the rest on the bottom in any order.
+  3x  Aetheric Blast            [AWK #082] Flash  | Cost 3
+      Deal damage to target Entity equal to cards in your hand.
+  2x  Stormweaver               [AWK #078] Entity | Cost 4 | 2/4
+      Whenever you cast a Spell, deal 1 damage to the enemy Nexus.
+  3x  Astral Drake              [AWK #304] Entity | Cost 4 | 4/4 | Evasive
+      When deployed, deal 2 damage to up to two target Entities.
+  2x  Phasewing Drake           [AWK #090] Entity | Cost 5 | 4/4 | Evasive
+      When this Entity deals damage to a Nexus, return target opposing Relic to its owner's hand.
+  3x  Aether Golem              [AWK #311] Entity | Cost 5 | 4/6 | Guard
+      Costs 1 less for each Spell you cast this turn.
+  3x  Rift Titan                [AWK #313] Entity | Cost 5 | 6/5 | Overwhelm
+      When deployed, deal 3 damage to target enemy Entity.
+  1x  Reality Fracture          [AWK #084] Rite   | Cost 6
+  1x  Reality Fracture (HOLO)   [AWK #084] Rite   | Cost 6 (Holographic Foil)
+      Return all Entities to their owners' hands.
+  1x  The Infinite Loop         [AWK #081] Rite   | Cost 7
+      Take an extra turn after this turn.
+
+--------------------------------------------------------------------------------
+6. DECK 4: GAIA'S LOOP (TERRA) — SKU: GF-AWK-TD04
+--------------------------------------------------------------------------------
+Faction        : Terra (Growth · Ramp & Protection)
+Holo Showcase  : 1x Gaia, The World-Soul (HOLO)
+Box Back Cards : Mossback Forager, Primordial Growth, Gaia, The World-Soul
+Playstyle      : Accelerated Glimmer Node ramp, impenetrable Guard walls,
+                 combat tricks, and discounted Overwhelm finishers.
+
+HOW TO PLAY GAIA'S LOOP
+  * Early Game (Turns 1–3): Accelerate your Resonance Row fast using Rootbound
+    Mystic and Mossback Forager (which ramps even when destroyed in combat).
+    Protect your early life total with Sapling Defender, Canopy Ambush (Flash
+    3/3 Guard), and Nature's Bounty (+3/+3 Flash combat trick).
+  * Mid Game (Turns 4–5): Lock down the battlefield with Forest Warden (grows
+    +1/+0 every time you create a Glimmer Node), Thornweave Matron, Granite
+    Behemoth (reduces all damage taken by 1), and Ironwood Armor (+0/+4 and
+    full End Phase heal). Cast Primordial Growth to surge ahead by 2 extra
+    Glimmer Nodes while drawing a card.
+  * Late Game (Turns 6–8): Drop Gaia, The World-Soul—whose cost drops by 1 for
+    EVERY Glimmer Node you control (often costing 0–2 Energy in the mid/late
+    game!)—alongside Avalanche Herd and Seismic Stomp to trample through
+    exhausted defenses with Overwhelm.
+
+OPENING HAND TIPS (WHAT TO KEEP)
+  * Always look for Rootbound Mystic or Mossback Forager in your opening 5.
+  * Keep Forest Warden or Primordial Growth if you already have early ramp,
+    plus Nature's Bounty to win early combat trades.
+
+KEY COMBOS
+  * Rootbound Mystic / Primordial Growth + Forest Warden: Every new Glimmer
+    Node permanently buffs Forest Warden's Power while accelerating your Energy.
+  * Ironwood Armor + Granite Behemoth / Thornweave Matron: Creates a nearly
+    unbreakable Guard wall that heals back to full Health every End Phase.
+  * Primordial Growth -> Gaia, The World-Soul: Ramping to 6–8 Glimmer Nodes
+    lets you deploy multiple copies of Gaia, The World-Soul for almost no Energy.
+
+COMPLETE 40-CARD DECKLIST — GAIA'S LOOP (39 Regular + 1 Holo)
+  1x  Sapling Defender          [AWK #060] Entity | Cost 1 | 0/4 | Guard
+      This cannot strike.
+  2x  Nature's Bounty           [AWK #054] Flash  | Cost 1
+      Target Entity gets +3/+3 until End Phase.
+  2x  Rootbound Mystic          [AWK #051] Entity | Cost 2 | 1/3
+      When deployed, put the top card of your deck face-down into your Resonance Row as a Glimmer Node.
+  3x  Mossback Forager          [AWK #061] Entity | Cost 2 | 2/3
+      When this Entity is destroyed, you may put the top card of your deck face-down into your Resonance Row as a Glimmer Node.
+  3x  Bramble Stag              [AWK #072] Entity | Cost 3 | 3/4 | Evasive
+      When this Entity deals damage to a Nexus, create a 1/1 Sapling token.
+  2x  Boulderhide Charger       [AWK #062] Entity | Cost 3 | 4/2
+      When this Entity strikes, it gets +1/+0 for each Guard Entity you control.
+  2x  Canopy Ambush             [AWK #065] Flash  | Cost 3
+      Create a 3/3 Beast token with Guard.
+  2x  Seismic Stomp             [AWK #057] Rite   | Cost 3
+      Exhaust two target enemy Entities. They do not ready during their next Awakening Phase.
+  2x  Renewal Spring            [AWK #069] Rite   | Cost 3
+      Heal your Nexus 5. Then, if you control a Guard Entity, draw a card.
+  3x  Forest Warden             [AWK #058] Entity | Cost 4 | 3/5 | Guard
+      Whenever a Glimmer Node is created, this Entity gets +1/+0.
+  3x  Thornweave Matron         [AWK #067] Entity | Cost 4 | 2/6 | Guard
+      Whenever this Entity is struck, deal 1 damage to the striking Entity.
+  2x  Ironwood Armor            [AWK #056] Relic  | Cost 3
+      Attached Entity gets +0/+4 and heals all damage at your End Phase.
+  2x  Landslide Verdict         [AWK #070] Rite   | Cost 6
+      Destroy target Relic and target Entity with Power 3 or less.
+  3x  Granite Behemoth          [AWK #053] Entity | Cost 5 | 4/7 | Guard
+      Reduce all damage dealt to this Entity by 1.
+  2x  Primordial Growth         [AWK #059] Rite   | Cost 5
+      Play two cards from your hand face down as Glimmer Nodes. Draw a card.
+  2x  Stonekin Elder            [AWK #064] Entity | Cost 6 | 5/6 | Guard
+      When deployed, create a 0/4 Sapling Defender token with Guard that cannot strike.
+  1x  Avalanche Herd            [AWK #068] Entity | Cost 7 | 7/5 | Overwhelm
+      When deployed, exhaust target opposing Entity.
+  2x  Gaia, The World-Soul      [AWK #055] Entity | Cost 8 | 6/6 | Overwhelm
+  1x  Gaia, The World-Soul (HOLO)[AWK #055] Entity | Cost 8 | 6/6 | Overwhelm (Holographic Foil)
+      Costs 1 less for each Glimmer Node you control.
+
+--------------------------------------------------------------------------------
+7. UPGRADING YOUR STARTER DECK & COLLECTING
+--------------------------------------------------------------------------------
+Ready to customize your deck? Follow standard GlimmerFall deckbuilding rules:
+  * Deck Size  : 40 cards minimum (40 cards recommended for consistency)
+  * Copy Limit : Maximum 3 copies of any card by name (including Foil/Hyper)
+  * Factions   : Stay mono-faction for tight synergy, or blend two factions
+                 using cards pulled from First Edition: The Awakening Booster
+                 Packs (322-card base set + 8 bespoke 24K Gold Hyper Rare Chase
+                 Cards AWK-H01 through AWK-H08).
+
+Practice these exact four Starter Decks online in the free digital Battle Arena
+at https://www.glimmerfalltcg.com or browse all 322 cards and lore dossiers at
+https://wiki.glimmerfall.online.
+
+================================================================================
+         GlimmerFall Studios / Hatake Kommanditbolag — First Edition (AWK)
+================================================================================
