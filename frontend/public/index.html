@@ -30,7 +30,11 @@
         <title>GlimmerFall TCG</title>
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
         <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
-    </head>
+        <link rel="canonical" href="https://www.glimmerfalltcg.com/" />
+    <meta property="og:url" content="https://www.glimmerfalltcg.com/" />
+    <meta property="og:site_name" content="GlimmerFall" />
+    <meta property="og:image" content="https://wqnuijtdmorxprhl.public.blob.vercel-storage.com/glimmerfall/awk-art/AWK_001_art.webp" />
+  </head>
     <body>
         <noscript>You need to enable JavaScript to run this app.</noscript>
         <div id="root"></div>
@@ -115,5 +119,6 @@
                 },
             });
         </script>
-    </body>
+      <script src="%PUBLIC_URL%/gf-nexus.js" data-world="tcg" defer></script>
+</body>
 </html>
