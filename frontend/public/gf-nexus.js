@@ -49,7 +49,7 @@
   if (document.getElementById("gf-nexus-root")) return;
 
   var css = [
-    "#gf-nexus-root{position:fixed;right:16px;bottom:16px;z-index:2147483000;font-family:'Inter',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}",
+    "#gf-nexus-root{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;font-family:'Inter',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}",
     "#gf-nexus-btn{display:flex;align-items:center;gap:9px;height:42px;padding:0 16px 0 13px;border-radius:999px;cursor:pointer;",
     "background:rgba(7,8,13,.86);border:1px solid rgba(242,169,0,.42);color:#F4E3B8;font-size:10.5px;font-weight:600;",
     "letter-spacing:1.5px;text-transform:uppercase;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);",
@@ -58,7 +58,7 @@
     "#gf-nexus-btn:focus-visible{outline:2px solid #F2A900;outline-offset:3px}",
     "#gf-nexus-btn .gem{width:7px;height:7px;transform:rotate(45deg);background:#F2A900;box-shadow:0 0 10px 2px rgba(242,169,0,.65)}",
     "#gf-nexus-btn .lbl{display:none}@media(min-width:520px){#gf-nexus-btn .lbl{display:inline}}",
-    "#gf-nexus-panel{position:absolute;right:0;bottom:54px;width:min(330px,calc(100vw - 32px));max-height:min(74vh,540px);overflow-y:auto;",
+    "#gf-nexus-panel{position:absolute;left:0;bottom:54px;width:min(330px,calc(100vw - 32px));max-height:min(74vh,540px);overflow-y:auto;",
     "padding:14px;border-radius:16px;background:linear-gradient(180deg,rgba(11,14,23,.98),rgba(7,8,13,.98));",
     "border:1px solid rgba(242,169,0,.3);box-shadow:0 28px 60px -20px rgba(0,0,0,.95);opacity:0;transform:translateY(8px);",
     "pointer-events:none;transition:opacity .16s ease,transform .16s ease}",
